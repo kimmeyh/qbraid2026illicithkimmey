@@ -73,16 +73,33 @@ def read_scannable(path: Path) -> str:
     That is the PowerShell single-line-file bug wearing different clothes: a
     file the scanner cannot read is reported as a file with nothing in it.
     Found by the PR #120 review.
+
+    UTF-16 is chosen ONLY on a BOM or on the NUL-byte pattern UTF-16 text
+    makes. The ported order (utf-8-sig, BOM-less "utf-16", latin-1) was fail
+    open: "utf-16" decodes almost any even-length bytes without error, so a
+    cp1252 file holding a secret came back as gibberish that matched no rule
+    (security review of the seed commit, 2026-11-25;
+    test_confidentiality_decode.py).
     """
-    for encoding in ("utf-8-sig", "utf-16", "latin-1"):
+    try:
+        data = path.read_bytes()
+    except OSError as exc:
+        raise SystemExit(
+            f"UNREADABLE: {path}: {exc}\nRESULT: BLOCKED. The gate cannot "
+            "certify a file it could not read.")
+    if data[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        encodings = ("utf-16",)
+    elif len(data) >= 2 and data[1::2].count(0) > len(data) // 4:
+        encodings = ("utf-16-le",)
+    elif len(data) >= 2 and data[0::2].count(0) > len(data) // 4:
+        encodings = ("utf-16-be",)
+    else:
+        encodings = ("utf-8-sig", "cp1252", "latin-1")
+    for encoding in encodings:
         try:
-            return path.read_text(encoding=encoding)
+            return data.decode(encoding)
         except (UnicodeDecodeError, UnicodeError):
             continue
-        except OSError as exc:
-            raise SystemExit(
-                f"UNREADABLE: {path}: {exc}\nRESULT: BLOCKED. The gate cannot "
-                "certify a file it could not read.")
     raise SystemExit(
         f"UNDECODABLE: {path}\nRESULT: BLOCKED. The gate cannot certify a file "
         "it could not decode.")

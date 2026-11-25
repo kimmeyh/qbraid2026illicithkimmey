@@ -5,6 +5,8 @@
 ## 2026-11-25
 
 - D1 option 1 executed (nested clone's `.git` moved to the root); D3 option 1 executed (seed commit on `main`, `develop` created and set as the default branch); Sprint 1 branch `feature/20261124_Sprint_1` cut from `develop`.
+- Security review of the seed commit, finding 1 (#1): `block_cross_repo_write.py` now blocks any write that runs after a `cd`, `pushd` or `Set-Location` into a forbidden repository, up to the next directory change. Seven new guard cases (4 BLOCK, 3 ALLOW); the pre-fix hook allows the 4 BLOCK cases, so they can fail. A script's own writes stay out of reach; the hook documents this as a known limit.
+- Security review finding 2 (#1): `scripts/confidentiality_scan.py` decodes UTF-16 only on a BOM or a UTF-16 NUL pattern; otherwise strict UTF-8, then cp1252, then latin-1. The pre-fix scanner reported 0 HIGH on a BOM-less UTF-16 file holding an API key. New `test_confidentiality_decode.py`.
 - EvidenceBasedDB tools ported (D2 group A; master plan F7): `scripts/edb_query.py` (read-only store reader, unchanged except a provenance note) and `scripts/verify_claim.py` (the HSBC-only `QPU_RECONCILIATION.md` dropped from its authoritative list), with `test_edb_query.py` (the live-store probe no longer searches an HSBC record) and a rewritten `test_verify_claim.py` (the source tests asserted HSBC records; each case is rebuilt in a fixture git repository). New `docs/EDB_PROPOSALS.md` (the hand-over pattern, empty, with a public-repository check).
 
 ## 2026-11-24
