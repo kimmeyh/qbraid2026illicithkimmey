@@ -7,11 +7,27 @@
     "plan_doc": "docs/sprints/SPRINT_1_PLAN.md",
     "pr": null,
     "plan_approved": false,
-    "github_issues": [],
-    "task_actuals": {},
-    "task_started": {},
-    "task_issues": {},
-    "review_task": null
+    "github_issues": [
+      1
+    ],
+    "task_actuals": {
+      "S1": 3
+    },
+    "task_started": {
+      "S1": "2026-11-25T02:13:45-05:00"
+    },
+    "task_issues": {
+      "S1": [
+        1
+      ]
+    },
+    "review_task": null,
+    "task_actual_method": {
+      "S1": "gaps over 30 min and pauses subtracted"
+    },
+    "task_elapsed": {
+      "S1": 3
+    }
   },
   "last_completed_sprint": {
     "number": null,
@@ -19,5 +35,5 @@
     "main_merge_pr": null,
     "docs_triad_complete": false
   },
-  "updated": "2026-11-24"
+  "updated": "2026-11-25"
 }
