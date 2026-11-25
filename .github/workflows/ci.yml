@@ -1,0 +1,169 @@
+# Minimal CI (F16, card #52).
+#
+# PORTED 2026-11-24 from hsbc-qfraud-phase2. Job names (`test`, `full`) and the
+# guard-fires and clean-tree steps are kept: scripts/check_ci_status.py
+# --require-job full and .claude/hooks/verify_closeout_complete.py read the
+# `full` job by name. Left behind: the requirements file install (this
+# repository has none yet), the diff-coverage refusal gate (needs .coveragerc
+# and scripts/refusal_coverage.py) and the proof selector
+# (scripts/select_proofs.py). The full job runs every proof instead.
+#
+# WHY THIS EXISTS. In the source repository, Sprint 8 shipped a bug where
+# RUNNING THE TEST SUITE overwrote the committed result file that every
+# reported figure traced to with a smoke result. It was caught from
+# `git status` by luck, not by any check. The dirty-tree gate below is the
+# tripwire for that class of defect: a test that modifies tracked files is a
+# defect whether or not its assertions pass.
+#
+# Runs from a CLEAN CHECKOUT with no raw datasets and no provider credentials.
+# Tests that need those SKIP rather than fail (they carry skipif guards), so a
+# red build here always means a real regression.
+name: CI
+
+on:
+  pull_request:
+    branches: [develop]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+# TWO JOBS (Sprint 30 Task L, team lead D9, 2026-11-01: "find what does not
+# need to be in there and remove it ... Target is < 5 minutes").
+#
+#   test  every pull request push, draft or not. Every test except the red
+#         proofs (`-m "not proof and not slow"`). A red proof breaks a
+#         guarded file and reruns the guard's test in a nested pytest, which
+#         was most of the suite's time. It proves the guard CAN fail, which
+#         changes only when the guard or its test changes, so it does not
+#         need every push.
+#   full  whenever the PR is not a draft (marked ready for review, and every
+#         push after that), and on demand (workflow_dispatch). Every test
+#         except `slow`, red proofs included, so a commit pushed after ready
+#         for review still runs them (PR 74 review).
+#         `check_ci_status.py --require-job full` reads it at Phase 7.
+#
+# `conftest.py` marks a proof from its source, so a new proof leaves the
+# push job and stays in the full job with nothing to remember.
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # No requirements file exists yet. When experiments/requirements.txt
+      # is added, install it here first (`pip install -r ...`).
+      - name: Install dependencies
+        run: |
+          pip install pytest pytest-xdist
+          pip install ruff
+
+      # Lint is advisory: a style warning must not block an urgent fix.
+      # Failures are visible in the log without failing the build.
+      - name: Lint (advisory)
+        continue-on-error: true
+        run: ruff check experiments/src scripts || true
+
+      # `slow` tests need raw challenge data CI does not have.
+      # `--durations` prints the slowest tests, so the next cut is chosen
+      # from CI's own times.
+      - name: Tests
+        run: pytest experiments/src -m "not proof and not slow" -q --durations=25
+
+      # F78, Sprint 16. Until this step existed, every guard in the source
+      # repository was WINDOWS-ONLY protection: the hooks were PowerShell and
+      # this runner is ubuntu-latest, so none of them had ever executed here.
+      #
+      # The suite above proves the hooks pass their tests. This proves one
+      # actually FIRES on Linux, which is a different claim: a hook that loads
+      # and returns 0 passes every test that only checks it does not crash.
+      - name: A guard must FIRE on Linux, not merely load
+        run: |
+          set -e
+          payload='{"tool_name":"Bash","tool_input":{"command":"git stash push -m x"}}'
+          set +e
+          echo "$payload" | python .claude/hooks/block_carry_forward_stash.py
+          rc=$?
+          set -e
+          if [ "$rc" -ne 2 ]; then
+            echo "::error::The carry-forward guard did not block on Linux."
+            echo "::error::Expected exit 2, got $rc. A guard that does not fire"
+            echo "::error::is indistinguishable from no guard at all."
+            exit 1
+          fi
+          echo "Guard fired correctly on Linux (exit 2)."
+
+          # And the other direction: a read must still be allowed, or the
+          # guard blocks correct work and gets switched off.
+          allowed='{"tool_name":"Bash","tool_input":{"command":"git stash list"}}'
+          set +e
+          echo "$allowed" | python .claude/hooks/block_carry_forward_stash.py
+          rc2=$?
+          set -e
+          if [ "$rc2" -ne 0 ]; then
+            echo "::error::The guard blocked a READ (git stash list) on Linux."
+            echo "::error::Expected exit 0, got $rc2."
+            exit 1
+          fi
+          echo "Read correctly allowed on Linux (exit 0)."
+
+      # THE POINT OF THIS WORKFLOW. If the suite modified any tracked file, the
+      # build fails and names the files.
+      - name: Test run must leave the tree clean
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::The test run modified tracked files. A test that"
+            echo "::error::writes to the repository is a defect even when its"
+            echo "::error::assertions pass -- the source repository lost an"
+            echo "::error::evidence file exactly this way. Files changed:"
+            git status --porcelain
+            git diff --stat
+            exit 1
+          fi
+          echo "Working tree clean after the test run."
+
+  full:
+    if: github.event_name == 'workflow_dispatch' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # No requirements file exists yet; see the test job.
+      - name: Install dependencies
+        run: pip install pytest pytest-xdist
+
+      # Proofs run here without -n: conftest.py refuses a proof inside an
+      # xdist worker. The junit report is written outside the checkout, so
+      # the clean-tree step still holds.
+      - name: Tests, red proofs included
+        run: pytest experiments/src -m "not slow" -q --durations=25 --junitxml=${{ runner.temp }}/ci-full.xml
+
+      - name: Keep the junit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-full-junit
+          path: ${{ runner.temp }}/ci-*.xml
+
+      # A red proof breaks a file and restores it; this catches one that
+      # did not restore.
+      - name: Test run must leave the tree clean
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::The test run modified tracked files:"
+            git status --porcelain
+            git diff --stat
+            exit 1
+          fi
+          echo "Working tree clean after the test run."

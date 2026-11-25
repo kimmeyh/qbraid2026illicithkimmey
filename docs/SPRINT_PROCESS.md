@@ -1,0 +1,52 @@
+# Sprint Process (one-page overlay)
+
+**Provenance.** Adapted 2026-11-24 from hsbc-qfraud-phase2, which adapted it from spamfilter-multi. Sprint, F#, IMP, i# and PR numbers in rationale notes across the sprint docs refer to the hsbc-qfraud-phase2 history unless they say otherwise. This repository restarts at Sprint 1.
+
+The full sprint execution doc set is authoritative: **SPRINT_EXECUTION_WORKFLOW.md** (phases 1-8), **SPRINT_CHECKLIST.md** (per-boundary single-pager), **SPRINT_STOPPING_CRITERIA.md**, **SPRINT_RETROSPECTIVE.md** (16x4 protocol), **SPRINT_PLANNING.md**, **BACKLOG_REFINEMENT.md** (two passes + presentation format), **ALL_SPRINTS_MASTER_PLAN.md** (backlog + history). This page keeps only the always-loaded essentials.
+
+## Branch and push model
+
+```
+main      (stable; team lead merges develop -> main during Phase 8)
+  ^
+develop   (integration + repository default; every sprint PR targets it)
+  ^
+feature/YYYYMMDD_Sprint_N   (one branch per sprint; DRAFT PR from creation; ready only at Phase 7.7)
+```
+
+**Merges are team-lead-only, at every level**: Claude never merges any PR -- feature to develop included. Claude's responsibility ends at ready-for-review plus notification; the team lead merges and says when done.
+
+**Carry-forward (workflow 6.6):** on PR-merge notification, create the next sprint branch FROM the just-merged branch's head, never from develop; commit post-merge work there; never stash; recovery is cherry-pick. Sprint branches are never deleted. (ADR-0001; hook-enforced.)
+
+Remote: `kimmeyh/qbraid2026illicithkimmey` (https://github.com/kimmeyh/qbraid2026illicithkimmey), private, created 2026-11-24. If it is ever made public, every push, PR and comment is published from then on.
+
+## The window and the override
+
+Auto-advance (no permission-asking) runs from Phase 3.7 plan approval to the start of Phase 5 team-lead validation. **Criterion H overrides it always: every metered quantum hardware run (or any run that spends limited credits) stops for explicit approval with call count and expected cost stated.** Which devices and credits are metered for this challenge is TBD and is recorded in `docs/ENVIRONMENT.md` when known.
+
+**CI is checked at exactly two points, and NEITHER blocks the sprint** (`scripts/check_ci_status.py`): ~5 minutes after the draft PR exists (3.3.2), and on the final HEAD before `gh pr ready` (7.0). A red check at either point is handed to a background agent and the sprint continues. The close-out hook is the backstop, blocking the completion claim if CI is not green by 7.7 -- so nothing ships red, and nothing waits. A failure seen ONLY on CI is Criterion 4, not the "single test failure" Criterion 10 says to fix and move past.
+
+## Decision classes (never covered by sprint approval)
+
+1. Frozen-protocol amendments (once a preregistration or protocol is frozen: gates, budgets, splits, arms, statistics).
+2. Evidence-claim changes (beyond-tag promotion, headline reframing, unprotocoled comparisons).
+3. Scope changes (de-scoping/deferring approved work).
+4. Submitted-document changes (once the challenge has submitted documents: approval BEFORE the edit).
+Surface with the template phrasing; wait.
+
+## Standing rules
+
+- `--no-verify` is banned; the pre-commit confidentiality hook stays active.
+- Repo-root `CHECKLIST.md` is the challenge deliverable ledger, reconciled at every sprint close; ALL_SPRINTS_MASTER_PLAN.md is the sprint-scoping view.
+- Every reported number originates in a committed results file with an evidence tag.
+- Team-lead `0*` working files at repo root: commit neutrally, never read.
+
+## Sprint calendar
+
+| Sprint | Dates | Theme |
+|---|---|---|
+| 1 | TBD | TBD at Phase 1 backlog refinement |
+
+Challenge deadlines: TBD (record them here and in the master plan as soon as the challenge documents are read).
+
+Keep this table reconciled with ALL_SPRINTS_MASTER_PLAN.md at every sprint close; the master plan wins on scope, this table only mirrors it.

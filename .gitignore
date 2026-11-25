@@ -1,0 +1,62 @@
+# PORTED 2026-11-24 from hsbc-qfraud-phase2. Generic rules are kept with
+# their rationale; rules naming that repository's datasets, results folders,
+# rendered papers and private correspondence folders were dropped.
+
+.venv/
+__pycache__/
+*.pyc
+.env
+.secrets-patterns.txt
+kaggle.json
+credentials.json
+# Claude Code's per-machine settings. The source repository relied on the
+# team lead's global git ignore file for this; listed here so a clone on
+# another machine does not depend on it.
+.claude/settings.local.json
+
+# ---------------------------------------------------------------------------
+# Data (fill in for this challenge)
+#
+# Raw challenge data, generated pools and per-row predictions go here once
+# their folders exist. Ignore the CONTENTS of a folder (`folder/*`), not the
+# folder itself, or a negation below it cannot re-include anything (the
+# source's Sprint 2 MANIFEST.json defect class). Keep anything that costs
+# metered hardware time to regenerate TRACKED, with a negation and a reason.
+# ---------------------------------------------------------------------------
+
+# Non-public material. 0*.txt: team-lead working files. CLAUDE.md says commit
+# but NEVER read them, so their contents are never inspected -- which is
+# exactly why segmenting beats reviewing (source F40, Sprint 10).
+0*.txt
+
+# Approval tokens are local decisions, never published.
+.claude/.submission-edit-approved
+.claude/.amendment-verified
+# F175 (Sprint 30): tool-call timestamps written while a task timer runs,
+# read by update_sprint_status.py --finish-task. Local working state.
+.claude/activity.log
+# The activity hook's own errors, kept so --finish-task can say the log may
+# be short (PR 74 review).
+.claude/activity.err
+# F168 (Sprint 30): each agent's progress file, read on a restart.
+.claude/agent_progress/
+# update_sprint_status.py writes a temporary file, then replaces the status
+# file with it; one left by a crash is not tracked (Sprint 30 IMP-5).
+.claude/sprint_status.json.*.tmp
+# Its lock (F179, Sprint 31): one left by a killed update is removed by hand.
+.claude/sprint_status.json.lock
+
+# A run's id, kept beside its result so a resume is the same run (F165).
+**/*.run_id
+# Progress lines written while a long run is going (F105); not evidence.
+*.heartbeat
+# Smoke-run and dry-run output are placeholders, not evidence: a dry-run file
+# beside real hardware evidence is the confusion the source's F65 work existed
+# to prevent.
+*_smoke.json
+*.dryrun.json
+
+# Coverage output: CI or a local run makes these; never tracked.
+.coverage
+.coverage.*
+coverage.xml

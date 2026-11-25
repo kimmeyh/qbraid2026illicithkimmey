@@ -1,0 +1,63 @@
+# Environment: creating the venv and invoking the interpreter
+
+**Purpose**: The one place this repository records how to build its environment and how to run Python in it. Everything else references this file rather than restating a path.
+**Audience**: Claude Code sessions; the team lead.
+**Last Updated**: 2026-11-24 (adapted from hsbc-qfraud-phase2; sprint and IMP numbers below refer to that repository's history)
+
+**Why one place.** In hsbc-qfraud-phase2 the interpreter path was written out in 21 places across 16 files, and it is not discoverable from the environment: a bare `python` on this machine is a different interpreter from the one the project uses. A session got that wrong in Sprint 15, reported nine test modules as failing for a missing `sklearn`, and the dependency was installed all along. The wrong interpreter produces a plausible wrong answer rather than an error (Sprint 15 retrospective, IMP-4).
+
+## Create the environment
+
+**Windows**
+
+```
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r experiments/requirements.txt
+```
+
+**Linux, including WSL**
+
+```
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r experiments/requirements.txt
+```
+
+`experiments/requirements.txt` does not exist yet. Create it at the first task that adds a dependency; until then install `pytest pytest-xdist` directly. Python version: 3.12 unless the challenge requires another (TBD). When a result depends on library versions, add a pinned lock file (`experiments/requirements-lock.txt`) and record here which pins are load-bearing.
+
+**Then enable the tracked git hooks, once per clone, on any OS:**
+
+```
+git config core.hooksPath .githooks
+```
+
+`.githooks/pre-commit` blocks a staged `.env`, staged text matching the local `.secrets-patterns.txt`, and a commit that changes code without changing `CHANGELOG.md`. `.githooks/commit-msg` refuses a `feat:` or `fix:` commit on a sprint branch that names no sprint issue or whose task timer is not running (`scripts/check_commit_issue.py`). Git does not run a tracked hook until `core.hooksPath` is set (IMP-3, Sprint 22 retrospective). `.secrets-patterns.txt` is gitignored and is copied by hand to each clone and worktree. Without it, or with it empty, every commit is blocked, because an unscanned commit is not a clean one (F134, Sprint 24).
+
+hsbc-qfraud-phase2 also had a `.githooks/pre-push` gate (`scripts/check_pre_push.py` with `scripts/select_proofs.py`). It is not ported yet; see the master plan.
+
+**A venv is per-OS and is NOT shared.** A Windows `.venv` has `Scripts/` and `python.exe`; a Linux one has `bin/` and `python`. They are not interchangeable, so anyone moving between Windows and WSL builds a second one. `.venv/` is gitignored for that reason.
+
+## Invoke the interpreter
+
+| OS | Interpreter |
+|---|---|
+| Windows | `.venv\Scripts\python.exe` |
+| Linux, WSL | `.venv/bin/python` |
+
+So a test run is:
+
+```
+.venv\Scripts\python.exe -m pytest experiments/src -q      # Windows
+.venv/bin/python -m pytest experiments/src -q              # Linux
+```
+
+**Do not use a bare `python`** once the venv exists. It resolves to whatever is first on PATH, which on a developer machine is usually a system install with none of the pinned dependencies. The failure is a plausible import error that reads like a broken checkout.
+
+## Quantum providers and metered resources
+
+TBD for this challenge. Record here, when known: which SDKs and providers are used (for example qBraid and the devices it reaches), where credentials live (never in the repository; ADR-0002), which devices or credit pools are metered, and the default device. Every metered run stops for approval (Criterion H, `docs/SPRINT_STOPPING_CRITERIA.md`).
+
+## CI
+
+`.github/workflows/ci.yml` runs on `ubuntu-latest` with `python-version: 3.12`. When a requirements or lock file exists it installs from it, so a green CI run and a green local run are the same run.
+
+The hooks in `.claude/hooks/` are Python, not PowerShell, so they run on the Linux CI runner as well as on Windows (hsbc-qfraud-phase2 F78).

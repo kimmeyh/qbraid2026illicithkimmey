@@ -1,0 +1,62 @@
+# Sprint 1 Decisions
+
+Each decision is written here in full before it is shown. A decision shown again is pasted from this file unchanged. Facts that change after asking go in a dated "Changed since asked" note below the original. The answer is recorded under the entry.
+
+## D1. How to make this folder a git repository (2026-11-24)
+
+**What.** The folder `D:\Data\Harold\github\qbraid2026illicithkimmey` is not a git repository yet. It contains a nested folder, `qbraid2026illicithkimmey\qbraid2026illicithkimmey\`, which holds only a `.git` folder. That `.git` is a clone of the empty remote `https://github.com/kimmeyh/qbraid2026illicithkimmey` (branch `main`, no commits), created at 01:44. Who created it is unverified; no setup script or test creates it. While it exists, `git add -A` at the root fails ("does not have a commit checked out").
+
+**Why it matters.** Seven ported tests (six in `test_ci_status.py`, one in `test_pre_commit_hook.py`) need a git repository and fail until one exists. They pass in a git-initialized scratch copy. The nested clone must be resolved before the first commit.
+
+**Scope.** This decision covers the repository only. It does NOT include the first commit or the push. The pre-commit hook blocks every commit until the team lead copies `.secrets-patterns.txt` into the root (README step), so the commit and push are asked separately (D2) after D1 is answered and the file is in place.
+
+**Options.**
+
+1. Move the nested `.git` up to the root, then delete the empty nested folder. This keeps the clone's `origin` setting. Then run `git config core.hooksPath .githooks`. Kind: Prevention. Cost: about 1 minute, 1 folder moved, 1 folder deleted.
+2. Delete the nested folder with its `.git`. Then run `git init -b main`, `git remote add origin https://github.com/kimmeyh/qbraid2026illicithkimmey.git` and `git config core.hooksPath .githooks`. Kind: Prevention. Cost: about 1 minute, 1 folder deleted.
+3. Do nothing now. The team lead resolves the nested clone and runs the README activation steps. Kind: Workaround. Cost: 0 minutes for Claude.
+
+**Recommendation.** Option 1. It ends in the same state as option 2 and keeps any setting already in the clone. Both delete a folder whose origin is unverified, so neither runs without an answer.
+
+**Answer.** 1 (team lead, 2026-11-25). Done: the nested `.git` moved to the root, the empty folder deleted, `core.hooksPath` set to `.githooks`. `origin` is `https://github.com/kimmeyh/qbraid2026illicithkimmey.git`. `git check-ignore` confirms `.env`, `.secrets-patterns.txt` and `.claude/settings.local.json` are ignored.
+
+## D2. What else to port from hsbc-qfraud-phase2 (2026-11-25)
+
+**What.** The team lead asked whether more memories, architecture docs and tests applied. A triage of the source (173 test files, 15 ADRs, 27 memories) found that more applies. The team lead also confirmed that this challenge uses EvidenceBasedDB, so master plan F7 is no longer on hold.
+
+**Why it matters.** The first port took only the tests for the copied hooks and scripts. Tests for six copied scripts, and the repository-wide guards (no em dashes, no control characters, proof discipline), were left out. Without the pre-push chain, CI runs every proof (68 minutes locally against a 20-minute limit). Without `edb_query.py`, a session has no read-only path into the EvidenceBasedDB store.
+
+**Candidate set (all of option 1).**
+- A. EvidenceBasedDB tools: `scripts/edb_query.py` and `scripts/verify_claim.py` with their tests, and an `EDB_PROPOSALS.md` pattern doc (changes wanted in EvidenceBasedDB are written here and handed over as a prompt).
+- B. Tests for scripts already here: `test_agent_status`, `test_confidentiality_scan`, `test_env_check`, `test_suite_times`, `test_outlook_htm_to_md`, `test_outward_readability`, `test_us_english` (F8), `test_hooklib`, `test_injection`.
+- C. Repository guards: `test_no_control_characters`, `test_no_em_dashes`, `test_no_proofs_under_xdist`, `test_no_duplicate_proofs`, `test_guard_discipline`, `test_troubleshooting_index`, `test_changelog_currency`, `test_sprint_documents`, `test_skip_conditions`.
+- D. Pre-push chain (F4): `check_pre_push.py`, `select_proofs.py`, `refusal_coverage.py`, `test_inventory.py`, their tests, `test_ci_workflow`, the `pre-push` git hook, and `select_proofs` restored in CI.
+- E. ADRs, each with status "Proposed" until this challenge's code adopts it: preregistration freeze governance (source 0001), dataset provenance and storage (0003), leakage enforcement (0005), feature recipe registry (0006), training discipline (0007), results store (0008), single metrics implementation (0009), splits and seeds provider (0010), PDF rendering toolchain (0012), Evidence Based DB (0014), reference library (0015). These become ADR-0003 to ADR-0013 here.
+
+**Not in any option** (each needs a module that does not exist yet, numpy or scipy, or is HSBC-only): the metrics, sample-size, strict-JSON, metered-call and results-store library tests (F2 and F6, after the venv exists); `test_learning_docs` (until learning docs exist); the ADRs for the CVQBoost proxy (0002) and the QFE twin (0013); every dataset, hardware, QCi, paper and submission test.
+
+**Options.**
+
+1. Port A, B, C, D and E. Kind: Prevention. Cost: about 90 to 120 minutes, about 45 files; the local suite grows by about 30 test files.
+2. Port A, B and C. Leave D and E on the master plan. Kind: Workaround (CI keeps running every proof). Cost: about 45 minutes, about 25 files.
+3. Port A only (EvidenceBasedDB tools). Kind: Workaround. Cost: about 20 minutes, about 6 files.
+
+**Recommendation.** Option 1. D removes the CI timeout risk, and E records design rules (leakage, splits, single metrics) that are cheaper to adopt before the first experiment than after.
+
+**Answer.** (pending)
+
+## D3. First commit and push (2026-11-25)
+
+**What.** The tree is ready for its first commit. `.secrets-patterns.txt` is in place, so the pre-commit hook can run. README activation steps 6 and 7 make a first commit on `main`, then `develop` as the default branch.
+
+**Why it matters.** A baseline commit before more porting keeps the D2 port as a separate, reviewable diff. Pushing and changing the default branch are outward-facing actions on the private remote.
+
+**Options.**
+
+1. Run `git status --short` and account for every entry. Commit the current tree to `main` with the message `chore: seed sprint process from hsbc-qfraud-phase2`. Push `main`. Create `develop` from it and push it. Set `develop` as the GitHub default branch. Kind: Prevention. Cost: about 5 minutes.
+2. Commit to `main` locally only. No push, no `develop`. Kind: Workaround. Cost: about 2 minutes.
+3. No commit until the D2 port is done. Kind: Workaround. Cost: 0 minutes now; one larger first diff.
+
+**Recommendation.** Option 1. The repository is private, the scan hook is active, and a baseline makes the D2 diff reviewable.
+
+**Answer.** (pending)
