@@ -67,7 +67,7 @@ None yet. Sprint 1 is in Phase 1 (Backlog Refinement).
 **F7. Learning documents and their guard (~60m) Priority 60**
 - Phase: Foundations
 - Platform: docs
-- Create `docs/learning/` with the three reader-level documents (laymen, ML expert, QC expert) in the hsbc-qfraud-phase2 format, and port `test_learning_docs.py`; decide whether to port `scripts/edb_query.py` (read-only EvidenceBasedDB queries).
+- Create `docs/learning/` with the three reader-level documents (laymen, ML expert, QC expert) in the hsbc-qfraud-phase2 format, and port `test_learning_docs.py`. The team lead confirmed on 2026-11-25 that this challenge uses EvidenceBasedDB; `scripts/edb_query.py`, `scripts/verify_claim.py` and `docs/EDB_PROPOSALS.md` were ported that day (SPRINT_1_DECISIONS D2 group A), so only the learning documents and their guard remain.
 - Depends on: F1.
 
 **F8. US English guard (~20m) Priority 70**

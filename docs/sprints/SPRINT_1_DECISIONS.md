@@ -43,6 +43,21 @@ Each decision is written here in full before it is shown. A decision shown again
 
 **Recommendation.** Option 1. D removes the CI timeout risk, and E records design rules (leakage, splits, single metrics) that are cheaper to adopt before the first experiment than after.
 
+**Answer.** "d2/ a" (team lead, 2026-11-25). The options were numbered 1 to 3, so "a" has two readings: group A only (option 3), or the first option (option 1, all groups). Group A is in both, so it was done first: `edb_query.py`, `verify_claim.py`, their tests and `docs/EDB_PROPOSALS.md`. Groups B to E wait for D4.
+
+## D4. Which reading of the D2 answer "a" (2026-11-25)
+
+**What.** The D2 answer "a" maps to two different scopes. Group A is done. The rest depends on which was meant.
+
+**Why it matters.** The two readings differ by about 40 files and 70 to 100 minutes. Groups B to E are listed in full under D2 above.
+
+**Options.**
+
+1. "a" meant option 1: port groups B, C, D and E now. Kind: Prevention. Cost: about 70 to 100 minutes, about 40 files.
+2. "a" meant group A only: stop here. B to E stay on the master plan (F3, F4, F8 and new ADR candidates in `docs/adr/README.md`). Kind: Workaround (CI keeps running every proof). Cost: about 5 minutes to record them.
+
+**Recommendation.** Option 1, for the reasons under D2.
+
 **Answer.** (pending)
 
 ## D3. First commit and push (2026-11-25)
@@ -59,4 +74,4 @@ Each decision is written here in full before it is shown. A decision shown again
 
 **Recommendation.** Option 1. The repository is private, the scan hook is active, and a baseline makes the D2 diff reviewable.
 
-**Answer.** (pending)
+**Answer.** 1 (team lead, 2026-11-25). Done: commit `6c1c293` on `main` (76 files, every entry accounted for, the pre-commit scan passed), `main` and `develop` pushed, `develop` set as the GitHub default branch (confirmed with `gh repo view`).

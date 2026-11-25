@@ -2,6 +2,11 @@
 
 **Policy.** An entry is written in the SAME commit as the change it describes. `.githooks/pre-commit` blocks a commit that changes code (`*.py`, `scripts/`, `.claude/hooks/`, `.githooks/`) without changing this file. Phase 8.1.1 of `docs/SPRINT_EXECUTION_WORKFLOW.md` reconciles it against git history every delivery cycle, because a same-commit policy lapsed silently for eight days in hsbc-qfraud-phase2. Newest first. US English.
 
+## 2026-11-25
+
+- D1 option 1 executed (nested clone's `.git` moved to the root); D3 option 1 executed (seed commit on `main`, `develop` created and set as the default branch); Sprint 1 branch `feature/20261124_Sprint_1` cut from `develop`.
+- EvidenceBasedDB tools ported (D2 group A; master plan F7): `scripts/edb_query.py` (read-only store reader, unchanged except a provenance note) and `scripts/verify_claim.py` (the HSBC-only `QPU_RECONCILIATION.md` dropped from its authoritative list), with `test_edb_query.py` (the live-store probe no longer searches an HSBC record) and a rewritten `test_verify_claim.py` (the source tests asserted HSBC records; each case is rebuilt in a fixture git repository). New `docs/EDB_PROPOSALS.md` (the hand-over pattern, empty, with a public-repository check).
+
 ## 2026-11-24
 
 - Repository set up from the team lead's hsbc-qfraud-phase2 sprint process, at Sprint 1 Phase 1 (Backlog Refinement).
