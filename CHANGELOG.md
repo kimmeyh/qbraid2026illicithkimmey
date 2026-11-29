@@ -2,6 +2,10 @@
 
 **Policy.** An entry is written in the SAME commit as the change it describes. `.githooks/pre-commit` blocks a commit that changes code (`*.py`, `scripts/`, `.claude/hooks/`, `.githooks/`) without changing this file. Phase 8.1.1 of `docs/SPRINT_EXECUTION_WORKFLOW.md` reconciles it against git history every delivery cycle, because a same-commit policy lapsed silently for eight days in hsbc-qfraud-phase2. Newest first. US English.
 
+## 2026-11-29
+
+- `docs/testing/F180_TEST_INVENTORY.md` generated with `scripts/test_inventory.py --local`, from one local junit report merged from the parallel non-proof run, the serial non-proof run and two proof runs. The CI columns stay blank until a CI full-job report exists. `test_test_inventory.py` needs the document.
+
 ## 2026-11-28
 
 - D4 option 1 executed: D2 groups B to E ported from hsbc-qfraud-phase2. Each ported test keeps its source cases; a change is marked `PORTED 2026-11-28` in the file, with the reason.
