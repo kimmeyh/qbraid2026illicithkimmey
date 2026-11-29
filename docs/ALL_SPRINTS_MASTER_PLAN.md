@@ -36,7 +36,7 @@ None yet. Sprint 1 is in Phase 1 (Backlog Refinement).
 - Platform: docs
 - Fill "Challenge facts" above, the sprint calendar in `docs/SPRINT_PROCESS.md`, `CHECKLIST.md` deliverables, and the metered-resource section of `docs/ENVIRONMENT.md`.
 - This enables every later estimate and Criterion H; it prevents planning against invented deadlines.
-- Depends on: the team lead providing or pointing at the challenge documents.
+- Depends on: the team lead providing or pointing at the challenge documents. The first is `docs/challenge/challenge_page.txt` (the hackathon page link and the team lead's notes on the chosen challenge; Sprint 1 D6, 2026-11-29).
 
 **F2. Python environment and requirements file (~30m) Priority 12**
 - Phase: Foundations

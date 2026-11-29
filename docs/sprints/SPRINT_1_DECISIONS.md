@@ -74,7 +74,9 @@ Each decision is written here in full before it is shown. A decision shown again
 
 **Recommendation.** Option 1. It is the first step of F2, it leaves the shared interpreter alone, and it removes one of the three push blockers.
 
-**Answer.** (pending)
+**Changed since written (2026-11-29).** The test inventory blocker is gone: `docs/testing/F180_TEST_INVENTORY.md` was generated and committed in `f588737`. Two push blockers remain: this decision and D6.
+
+**Answer.** 1, with Python 3.14 (team lead, 2026-11-29): the venv is made from `C:\Python314\python.exe`, not `C:\python312`.
 
 ## D6. The untracked challenge file at the root (2026-11-28)
 
@@ -89,6 +91,22 @@ Each decision is written here in full before it is shown. A decision shown again
 3. Add its exact name to `.gitignore`. It stays on this machine only, and F1 cannot cite it. Kind: Workaround. Cost: about 1 minute.
 
 **Recommendation.** Option 2. The repository is private, the pre-commit scan checks the file, and F1 and later sprints can cite a stable path.
+
+**Answer.** 2 (team lead, 2026-11-29). Done: moved, and cited from master plan F1.
+
+## D7. Which Python version CI runs (2026-11-29)
+
+**What.** D5 was answered with Python 3.14 for the local venv. `.github/workflows/ci.yml` runs `python-version: "3.12"` in both jobs. `docs/ENVIRONMENT.md` says a green CI run and a green local run are the same run, and with two versions that is not true.
+
+**Why it matters.** A test that passes on 3.14 and fails on 3.12, or the reverse, reads as a CI-only or local-only defect. In hsbc-qfraud-phase2, a gap between CI and local runs kept CI red for all of Sprint 18. The fix is cheapest now, before the first push and before any library is pinned (F2).
+
+**Options.**
+
+1. Change `python-version` to `"3.14"` in both CI jobs, and change the `ENVIRONMENT.md` CI line to match. Kind: Prevention (one version everywhere). Cost: about 3 minutes, 2 files. Risk: a 3.14 wheel may be missing for a library F2 adds later; F2 finds that out at install time.
+2. Keep CI on 3.12, and record in `ENVIRONMENT.md` that local is 3.14 and CI is 3.12. Kind: Workaround. Cost: about 2 minutes, 1 file.
+3. Run both CI jobs on 3.12 and 3.14 (a version matrix). Kind: Prevention. Cost: about 5 minutes, 2 files, and double the CI minutes on every push.
+
+**Recommendation.** Option 1. It gives one version locally and in CI at no extra CI cost, and F2 can change both together if a library needs it.
 
 **Answer.** (pending)
 

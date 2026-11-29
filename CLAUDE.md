@@ -22,7 +22,7 @@ End decision-point and milestone replies with the footer line. **Generate it wit
 <venv python> scripts/status_footer.py
 ```
 
-The interpreter is per-OS; `docs/ENVIRONMENT.md` is the single place it is recorded (until the venv exists, `python scripts/status_footer.py`). Output:
+The interpreter is per-OS; `docs/ENVIRONMENT.md` is the single place it is recorded (on Windows, `.venv\Scripts\python.exe`, Python 3.14, created 2026-11-29). Output:
 
 ```
 11/24/2026 1:38am | Sprint 1 Phase 1.0 Backlog Refinement

@@ -1,0 +1,131 @@
+Link to 2026 Quantum Applications Hackathon - qBraid, the National Quantum Algorithm Center (NQAC) and the Polsky Center are running the 2026 Quantum Applications Hackathon as part of Quantum Developer Day. Quantum startups take on a real industry problem supplied by an industry end user and propose a working quantum or quantum+AI solution against it.
+https://account.qbraid.com/hackathons/2026/quantum-applications#challenges
+
+---
+Information from page regarding the challenge I would like to participate in (all contained on the above linked page):
+Challenge 3
+Challenge partner: Northern Trust
+Detecting illicit money movement in high-value payments
+Objective
+
+Develop an idea to demonstrate potential quantum advantage for detecting fraudulent or illicit money movement in high-value payment flows where such events are extremely rare. Hybrid approaches, in which a quantum component augments a classical transaction-monitoring pipeline, are welcome.
+
+Financial services firms move money for customers, business owners and institutional investors through private and business banking, treasury management and cash management services. At least two threats concentrate in these payment flows:
+
+Payment fraud. Through account takeover and business email compromise, a criminal impersonates a client, advisor or counterparty in order to redirect a wire.
+Money laundering. Illicit funds pass through a chain of accounts to conceal their origin, often crossing banks and national borders.
+Both are rare relative to legitimate activity and high in value per event. Both are also more visible in the pattern of relationships between accounts than in any single transaction, through patterns such as fan-out, fan-in, cycles and rapid layering. Detection is therefore a graph problem with extreme class imbalance. Incomplete labels compound the difficulty, because many illicit transactions in real data are never detected.
+
+Quantum methods can contribute at various points, such as:
+
+quantum classifiers for rare-event detection;
+quantum generative models that augment scarce positive examples; and
+quantum optimization for locating suspicious subgraph patterns in large transaction networks.
+References
+
+Altman, E. et al. (2023). Realistic synthetic financial transactions for anti-money laundering models. NeurIPS 2023 Datasets and Benchmarks Track.
+Grossi, M. et al. (2022). Mixed quantum–classical method for fraud detection with quantum feature selection. IEEE Transactions on Quantum Engineering.
+Herman, D. et al. (2023). Quantum computing for finance. Nature Reviews Physics, 5, 450–465.
+Dataset
+
+IBM Transactions for Anti-Money Laundering (AML)
+
+How to enter
+Register on Discord, pick a challenge, then submit slides and a working prototype.
+
+Register your team
+1
+Join the qBraid Discord
+
+Open the #hackathon-registration channel.
+
+2
+Every team member registers
+
+Each member fills out the private registration form linked in the channel.
+
+3
+Post your team
+
+One person per team opens a post with the team name, members and GitHub usernames.
+
+4
+Pick one challenge
+
+Each team selects one of the three challenges and submits a single proposal for it.
+
+Join the qBraid Discord
+What to submit
+A 5–8 slide presentation that:
+
+Proposes an application approach that addresses the selected problem.
+Justifies why a quantum, quantum-AI hybrid or quantum sensing approach offers potential advantage over classical methods.
+Sets out a research roadmap describing how the approach will be developed, validated and scaled.
+An application prototype in a private GitHub repository, which is then shared with the judges.
+
+Benchmarking results that demonstrate application performance are welcome but not required.
+
+Submissions are due December 2, 11:59 PM CT. Submission instructions are posted in the Discord.
+
+Judging and prizes
+A panel of industry and technical judges reviews every entry against three questions.
+
+1
+Quantum advantage
+Did the team propose a plausible approach to demonstrate how quantum would have advantage over classical methods for addressing the problem?
+
+2
+Real-world impact
+Did the team articulate how this approach would have a meaningful impact on the real-world problem?
+
+3
+Realistic roadmap
+Did the team articulate a realistic roadmap for assessing its approach?
+
+$1,000
+
+Awarded to the winning team.
+
+Quantum Developer Day
+
+The winning team presents its approach at Quantum Developer Day on December 7.
+
+2027 showcase
+
+Winners and runners-up can showcase their approaches through the NQAC's member network and other events in 2027.
+
+Eligibility and rules
+The competition invites quantum startups to show how quantum applications, quantum-AI hybrid applications and quantum sensing can address real-world industry problems.
+
+Who can enter
+Quantum startups from pre-seed through Series C. The submitting startup must be a legal entity, and it serves as the lead entrant.
+
+Team partners
+Teams may include partners from academia, students, other quantum companies or other organizations that strengthen the proposal.
+
+No cap on teams
+The competition is open to all eligible startups. Duality Accelerator startups receive priority consideration.
+
+Your IP stays yours
+Teams retain all IP rights to their challenge solutions, but must allow the judges to view their solutions solely for grading.
+
+Use any tools
+Every team can opt in to qBraid licenses and credits for QPUs, GPUs, CPUs and other resources. Teams can use whatever tools they prefer.
+
+References and datasets
+The references and datasets for each challenge are illustrative: background on the problem and a starting point for analysis. Teams are free to use other datasets, literature and resources.
+
+Common questions
+Anything else? Ask in the qBraid Discord, where teams register.
+
+Can students or researchers take part?
+Yes, as partners on a startup-led team. The startup serves as the lead entrant.
+
+Do we have to use qBraid or the listed datasets?
+No. Use whatever tools and data fit your approach. qBraid licenses and compute credits are there for every team that opts in.
+
+Can we enter more than one challenge?
+No. Each team picks one challenge and submits a single proposal for it.
+
+Are benchmarks required?
+No. Benchmarking results that show application performance are welcome but not required.

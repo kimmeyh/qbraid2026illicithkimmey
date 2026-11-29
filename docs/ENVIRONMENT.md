@@ -11,18 +11,25 @@
 **Windows**
 
 ```
-py -3.12 -m venv .venv
+py -3.14 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r experiments/requirements.txt
 ```
 
 **Linux, including WSL**
 
 ```
-python3.12 -m venv .venv
+python3.14 -m venv .venv
 .venv/bin/python -m pip install -r experiments/requirements.txt
 ```
 
-`experiments/requirements.txt` does not exist yet. Create it at the first task that adds a dependency; until then install `pytest pytest-xdist` directly. Python version: 3.12 unless the challenge requires another (TBD). When a result depends on library versions, add a pinned lock file (`experiments/requirements-lock.txt`) and record here which pins are load-bearing.
+`experiments/requirements.txt` does not exist yet (master plan F2). Until it does, install the four test packages CI installs, with CI's pins:
+
+```
+.venv\Scripts\python.exe -m pip install "pytest>=8.0" "pytest-xdist>=3.8"
+.venv\Scripts\python.exe -m pip install "coverage>=7.17" "diff-cover>=11.0"
+```
+
+Python version: 3.14 (team lead, Sprint 1 D5, 2026-11-29). The Windows venv was made from `C:\Python314\python.exe` on 2026-11-29. CI still runs 3.12 (see "CI" below). When a result depends on library versions, add a pinned lock file (`experiments/requirements-lock.txt`) and record here which pins are load-bearing.
 
 **Then enable the tracked git hooks, once per clone, on any OS:**
 
@@ -34,7 +41,7 @@ git config core.hooksPath .githooks
 
 `.githooks/pre-push` refuses a push whose tree no passing `scripts/select_proofs.py --tests` run tested, with the tree committed (only `.claude/sprint_status.json` may differ) and a base the remote branch already contains. Run `select_proofs.py --tests --base origin/<branch>` after the last commit, then push; for a branch's first push, use the default base, `origin/develop`. A push of commits already on the remote branch or on `origin/develop` (a tag, for example) needs no run (hsbc-qfraud-phase2 Sprint 32 i2; `scripts/check_pre_push.py`; ported 2026-11-28). There is no override flag.
 
-`experiments/src/test_refusal_coverage.py` runs `coverage` and `diff-cover`, which CI installs. Until the venv and requirements file exist (master plan F2), a local interpreter without `diff-cover` fails that file.
+`experiments/src/test_refusal_coverage.py` runs `coverage` and `diff-cover`, which CI installs and the venv has. An interpreter without `diff-cover`, or with `coverage` older than 7.10 (which ignores `.coveragerc`'s `patch = subprocess`), fails that file: use the venv.
 
 **A venv is per-OS and is NOT shared.** A Windows `.venv` has `Scripts/` and `python.exe`; a Linux one has `bin/` and `python`. They are not interchangeable, so anyone moving between Windows and WSL builds a second one. `.venv/` is gitignored for that reason.
 

@@ -5,6 +5,8 @@
 ## 2026-11-29
 
 - `docs/testing/F180_TEST_INVENTORY.md` generated with `scripts/test_inventory.py --local`, from one local junit report merged from the parallel non-proof run, the serial non-proof run and two proof runs. The CI columns stay blank until a CI full-job report exists. `test_test_inventory.py` needs the document.
+- D5 option 1, with Python 3.14 (team lead): `.venv` made from `C:\Python314\python.exe`, with CI's four test packages. `docs/ENVIRONMENT.md` and `CLAUDE.md` name it as the interpreter. D7 (which Python version CI runs) recorded.
+- D6 option 2: the challenge notes file moved from the root to `docs/challenge/challenge_page.txt`, and master plan F1 cites it.
 
 ## 2026-11-28
 
