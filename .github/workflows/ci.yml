@@ -61,10 +61,11 @@ jobs:
         with:
           fetch-depth: 0   # diff-cover compares with origin/develop
 
+      # No `cache: pip`: setup-python's pip cache keys on a requirements
+      # file, and this repository has none yet (master plan F2).
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
 
       # No requirements file exists yet. When experiments/requirements.txt
       # is added, install it here (`pip install -r ...`) in place of these
@@ -173,11 +174,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
 
-      # No requirements file exists yet; see the test job.
+      # No requirements file exists yet; see the test job. coverage and
+      # diff-cover are here too: test_refusal_coverage.py runs them.
       - name: Install dependencies
-        run: pip install "pytest>=8.0" "pytest-xdist>=3.8"
+        run: pip install "pytest>=8.0" "pytest-xdist>=3.8" "coverage>=7.17" "diff-cover>=11.0"
 
       # The junit reports give the test inventory its per-file CI times
       # (source Sprint 31 Task B); they are uploaded even when a test fails.

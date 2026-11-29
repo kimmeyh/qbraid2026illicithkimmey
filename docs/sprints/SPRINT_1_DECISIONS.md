@@ -62,9 +62,9 @@ Each decision is written here in full before it is shown. A decision shown again
 
 ## D5. Where the diff-coverage test packages are installed (2026-11-28)
 
-**What.** The ported `experiments/src/test_refusal_coverage.py` runs `coverage` and `diff-cover`. CI installs both (`coverage>=7.17`, `diff-cover>=11.0`, the source's pins). This machine's interpreter, `C:\python312`, has `coverage` 7.9.2 and no `diff-cover`, so one test in that file fails locally. `.coveragerc`'s `patch = subprocess` also needs a newer `coverage` than 7.9.2. This repository has no venv yet (master plan F2).
+**What.** The ported `experiments/src/test_refusal_coverage.py` runs `coverage` and `diff-cover`. CI installs both (`coverage>=7.17`, `diff-cover>=11.0`, the source's pins). This machine's interpreter, `C:\python312`, has `coverage` 7.9.2 and no `diff-cover`, so one test in that file fails locally. `.coveragerc`'s `patch = subprocess` is also not read by 7.9.2: measured, it prints `CoverageWarning: Unrecognized option '[run] patch='`. This repository has no venv yet (master plan F2).
 
-**Why it matters.** The ported `.githooks/pre-push` refuses a push whose tree no passing `scripts/select_proofs.py --tests` run tested. This branch's first push selects `test_refusal_coverage.py`, because the file is new. While the test fails locally, the gate refuses that push. Another session was running pytest on `C:\python312` when this was written.
+**Why it matters.** The ported `.githooks/pre-push` refuses a push whose tree no passing `scripts/select_proofs.py --tests` run tested. This branch's first push selects `test_refusal_coverage.py`, because the file is new. While the test fails locally, the gate refuses that push. This is one of three push blockers. The other two are the test inventory document, which Claude generates after the full suite run, and the untracked file in D6. Another session was running pytest on `C:\python312` when this was written.
 
 **Options.**
 
@@ -72,7 +72,23 @@ Each decision is written here in full before it is shown. A decision shown again
 2. Install `diff-cover>=11.0` and upgrade `coverage` to 7.17 or later in `C:\python312`. Kind: Workaround (it changes a shared interpreter, which other repositories and sessions use). Cost: about 2 minutes, no files.
 3. Install nothing. `test_refusal_coverage.py` fails locally, and the pre-push gate refuses this branch's first push until F2. Kind: Workaround. Cost: 0 minutes now.
 
-**Recommendation.** Option 1. It is the first step of F2, it leaves the shared interpreter alone, and it unblocks the push.
+**Recommendation.** Option 1. It is the first step of F2, it leaves the shared interpreter alone, and it removes one of the three push blockers.
+
+**Answer.** (pending)
+
+## D6. The untracked challenge file at the root (2026-11-28)
+
+**What.** `Link to 2026 Quantum Applications H.txt` appeared untracked at the repository root after 2026-11-25. Its first lines hold the qBraid 2026 Quantum Applications Hackathon page link and the team lead's notes on the chosen challenge (Challenge 3). It is the input to master plan F1. Claude has read only its first 600 characters.
+
+**Why it matters.** `scripts/select_proofs.py --tests` refuses to record a run while any file other than `.claude/sprint_status.json` is changed or untracked. So while this file stays untracked, the pre-push gate refuses every push. Each option below ends that state. The file is the team lead's, so where it goes is their choice.
+
+**Options.**
+
+1. Commit it unchanged at the root, under its current name. Kind: Prevention. Cost: about 1 minute.
+2. Move it to `docs/challenge/challenge_page.txt` and commit it there. F1 cites it at that path. Kind: Prevention (a path with no spaces for commands). Cost: about 1 minute.
+3. Add its exact name to `.gitignore`. It stays on this machine only, and F1 cannot cite it. Kind: Workaround. Cost: about 1 minute.
+
+**Recommendation.** Option 2. The repository is private, the pre-commit scan checks the file, and F1 and later sprints can cite a stable path.
 
 **Answer.** (pending)
 
