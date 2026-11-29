@@ -51,13 +51,6 @@ None yet. Sprint 1 is in Phase 1 (Backlog Refinement).
 - Trigger: the first committed result file. Prevents a test silently rewriting evidence.
 - Depends on: a results-store decision (see F6).
 
-**F4. Pre-push gate and proof selection (~90m) Priority 40**
-- Phase: Foundations
-- Platform: N/A
-- Port `.githooks/pre-push`, `scripts/check_pre_push.py`, `scripts/select_proofs.py` (with its `ALWAYS` list rewritten for this repository), `scripts/refusal_coverage.py` and `scripts/test_inventory.py` as one unit (the gate has no override, so a partial port refuses every push).
-- Trigger: the suite takes more than a few minutes, so per-change test selection pays.
-- Depends on: F2.
-
 **F6. Results store, provenance and outcome records (~120m) Priority 50**
 - Phase: Foundations
 - Platform: N/A
@@ -69,11 +62,6 @@ None yet. Sprint 1 is in Phase 1 (Backlog Refinement).
 - Platform: docs
 - Create `docs/learning/` with the three reader-level documents (laymen, ML expert, QC expert) in the hsbc-qfraud-phase2 format, and port `test_learning_docs.py`. The team lead confirmed on 2026-11-25 that this challenge uses EvidenceBasedDB; `scripts/edb_query.py`, `scripts/verify_claim.py` and `docs/EDB_PROPOSALS.md` were ported that day (SPRINT_1_DECISIONS D2 group A), so only the learning documents and their guard remain.
 - Depends on: F1.
-
-**F8. US English guard (~20m) Priority 70**
-- Phase: Foundations
-- Platform: docs
-- Port `test_us_english.py` (the list `scripts/us_english_fix.py` applies), exempting submitted documents once they exist.
 
 ### HOLD Items (trigger not reached yet)
 

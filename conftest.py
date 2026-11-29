@@ -95,6 +95,9 @@ def is_proof(item) -> bool:
 SERIAL_FILES = frozenset({
     "test_ci_status.py", "test_cross_repo_write_guard.py",
     "test_pre_commit_hook.py",
+    # Ported 2026-11-28 (D4 option 1); serial in the source list too.
+    "test_confidentiality_scan.py", "test_guard_discipline.py",
+    "test_injection.py",
 })
 
 

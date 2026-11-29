@@ -32,7 +32,9 @@ git config core.hooksPath .githooks
 
 `.githooks/pre-commit` blocks a staged `.env`, staged text matching the local `.secrets-patterns.txt`, and a commit that changes code without changing `CHANGELOG.md`. `.githooks/commit-msg` refuses a `feat:` or `fix:` commit on a sprint branch that names no sprint issue or whose task timer is not running (`scripts/check_commit_issue.py`). Git does not run a tracked hook until `core.hooksPath` is set (IMP-3, Sprint 22 retrospective). `.secrets-patterns.txt` is gitignored and is copied by hand to each clone and worktree. Without it, or with it empty, every commit is blocked, because an unscanned commit is not a clean one (F134, Sprint 24).
 
-hsbc-qfraud-phase2 also had a `.githooks/pre-push` gate (`scripts/check_pre_push.py` with `scripts/select_proofs.py`). It is not ported yet; see the master plan.
+`.githooks/pre-push` refuses a push whose tree no passing `scripts/select_proofs.py --tests` run tested, with the tree committed (only `.claude/sprint_status.json` may differ) and a base the remote branch already contains. Run `select_proofs.py --tests --base origin/<branch>` after the last commit, then push; for a branch's first push, use the default base, `origin/develop`. A push of commits already on the remote branch or on `origin/develop` (a tag, for example) needs no run (hsbc-qfraud-phase2 Sprint 32 i2; `scripts/check_pre_push.py`; ported 2026-11-28). There is no override flag.
+
+`experiments/src/test_refusal_coverage.py` runs `coverage` and `diff-cover`, which CI installs. Until the venv and requirements file exist (master plan F2), a local interpreter without `diff-cover` fails that file.
 
 **A venv is per-OS and is NOT shared.** A Windows `.venv` has `Scripts/` and `python.exe`; a Linux one has `bin/` and `python`. They are not interchangeable, so anyone moving between Windows and WSL builds a second one. `.venv/` is gitignored for that reason.
 

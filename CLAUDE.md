@@ -63,7 +63,9 @@ Git hooks (`.githooks/`, enabled once per clone with `git config core.hooksPath 
 - `pre-commit` -- blocks staged `.env`, staged text matching `.secrets-patterns.txt` (a missing or empty patterns file blocks too), and code changes without a `CHANGELOG.md` change.
 - `commit-msg` -- a `feat:` or `fix:` commit on a sprint branch names its sprint issue (or `PR <n> review`) and its task timer is running (`scripts/check_commit_issue.py`).
 
-Not ported yet (master plan F3-F9): the evidence-immutability conftest guard, the pre-push proof gate, the submitted-document and frozen-protocol edit hooks.
+- `pre-push` -- refuses a push whose tree no passing `scripts/select_proofs.py --tests` run tested (`scripts/check_pre_push.py`; no override flag). Run `select_proofs.py --tests --base origin/<branch>` after the last commit, or the default base `origin/develop` for a branch's first push (`docs/ENVIRONMENT.md`).
+
+Not ported yet (master plan F3, F5): the evidence-immutability conftest guard, the submitted-document and frozen-protocol edit hooks.
 
 ## Standing rules (see docs/SPRINT_PROCESS.md for the full set)
 

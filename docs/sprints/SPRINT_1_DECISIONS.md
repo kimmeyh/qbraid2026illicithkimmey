@@ -58,6 +58,22 @@ Each decision is written here in full before it is shown. A decision shown again
 
 **Recommendation.** Option 1, for the reasons under D2.
 
+**Answer.** 1 (team lead, 2026-11-28). Groups B, C, D and E are ported on `feature/20261124_Sprint_1`.
+
+## D5. Where the diff-coverage test packages are installed (2026-11-28)
+
+**What.** The ported `experiments/src/test_refusal_coverage.py` runs `coverage` and `diff-cover`. CI installs both (`coverage>=7.17`, `diff-cover>=11.0`, the source's pins). This machine's interpreter, `C:\python312`, has `coverage` 7.9.2 and no `diff-cover`, so one test in that file fails locally. `.coveragerc`'s `patch = subprocess` also needs a newer `coverage` than 7.9.2. This repository has no venv yet (master plan F2).
+
+**Why it matters.** The ported `.githooks/pre-push` refuses a push whose tree no passing `scripts/select_proofs.py --tests` run tested. This branch's first push selects `test_refusal_coverage.py`, because the file is new. While the test fails locally, the gate refuses that push. Another session was running pytest on `C:\python312` when this was written.
+
+**Options.**
+
+1. Create `.venv` in this repository with `C:\python312\python.exe -m venv .venv`. Install `pytest>=8.0`, `pytest-xdist>=3.8`, `coverage>=7.17` and `diff-cover>=11.0` into it. Record `.venv\Scripts\python.exe` as the interpreter in `docs/ENVIRONMENT.md`. F2 keeps the requirements file and the project libraries. Kind: Prevention (this repository's tools stop depending on a shared interpreter). Cost: about 5 minutes, 1 doc.
+2. Install `diff-cover>=11.0` and upgrade `coverage` to 7.17 or later in `C:\python312`. Kind: Workaround (it changes a shared interpreter, which other repositories and sessions use). Cost: about 2 minutes, no files.
+3. Install nothing. `test_refusal_coverage.py` fails locally, and the pre-push gate refuses this branch's first push until F2. Kind: Workaround. Cost: 0 minutes now.
+
+**Recommendation.** Option 1. It is the first step of F2, it leaves the shared interpreter alone, and it unblocks the push.
+
 **Answer.** (pending)
 
 ## D3. First commit and push (2026-11-25)

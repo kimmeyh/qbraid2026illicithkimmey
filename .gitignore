@@ -60,3 +60,12 @@ credentials.json
 .coverage
 .coverage.*
 coverage.xml
+
+# Files written while the pre-push gate runs (hsbc-qfraud-phase2 Sprint 34
+# i2). The gate refuses a dirty tree and does not count a run whose tree
+# changed; ignored files are not seen, so drafts and notes go here and are
+# moved into place after the run.
+/wip/
+
+# diff-cover report written by CI's push job; never tracked.
+diff-cover.json
