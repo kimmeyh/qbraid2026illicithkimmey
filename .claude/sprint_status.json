@@ -22,7 +22,8 @@
       "R": 3,
       "D": 11,
       "E": 26,
-      "F": 62
+      "F": 62,
+      "R2": 4
     },
     "task_started": {
       "S1": "2026-11-25T02:13:45-05:00",
@@ -64,7 +65,8 @@
       "R": "gaps over 30 min and pauses subtracted",
       "D": "gaps over 30 min and pauses subtracted",
       "E": "gaps over 30 min and pauses subtracted",
-      "F": "gaps over 30 min and pauses subtracted"
+      "F": "gaps over 30 min and pauses subtracted",
+      "R2": "gaps over 30 min and pauses subtracted"
     },
     "task_elapsed": {
       "S1": 3,
@@ -72,7 +74,8 @@
       "R": 3,
       "D": 11,
       "E": 26,
-      "F": 62
+      "F": 62,
+      "R2": 4
     },
     "task_estimates": {
       "C": 30,
