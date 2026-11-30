@@ -67,3 +67,24 @@ def test_a_utf8_file_is_read(tmp_path):
 def test_a_clean_file_has_no_high_finding(tmp_path):
     """The companion: the fixes above must not make every file a finding."""
     assert not _high(tmp_path, "café menu\n".encode("cp1252"))
+
+
+def test_an_unreadable_file_blocks(tmp_path):
+    """A path that cannot be read blocks the gate; it is never certified
+    as clean. A directory raises OSError on read on Windows and on Linux.
+    Added 2026-11-30 (PR 8 review): CI's diff-coverage gate found this
+    refusal untested. Proven red by `test_the_unreadable_refusal_can_fail`."""
+    with pytest.raises(SystemExit, match="UNREADABLE"):
+        cs.read_scannable(tmp_path)
+
+
+def test_the_unreadable_refusal_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    script = ROOT / "scripts" / "confidentiality_scan.py"
+    this = Path(__file__).resolve()
+    assert_can_fail(
+        [Mutation(script, "    except OSError as exc:\n        raise SystemExit(\n",
+                  "    except OSError as exc:\n        return \"\"\n"
+                  "        raise SystemExit(\n", expect_occurrences=1)],
+        lambda: run_pytest(f"{this}::test_an_unreadable_file_blocks", ROOT),
+        "an unreadable file read as empty")

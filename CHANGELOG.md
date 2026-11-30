@@ -4,6 +4,8 @@
 
 ## 2026-11-30
 
+- PR 8 review (CI): the diff-coverage gate failed `2675da4` on one untested refusal, `scripts/confidentiality_scan.py`'s UNREADABLE block from the #1 fix. New `test_an_unreadable_file_blocks` (a directory path raises OSError on Windows and Linux), with its red proof.
+
 - Sprint 1 Task C (F2, #4): `experiments/requirements.txt` holds the four test packages and numpy, pandas, pyarrow and networkx, each with a Python 3.14 wheel and a floor at the version installed and tested. Both CI jobs install from it, with the pip cache keyed on it; `docs/ENVIRONMENT.md` says so.
 
 - Sprint 1 Phase 1 backlog refinement: the master plan's challenge facts are filled from `docs/challenge/challenge_page.txt` (Challenge 3, Northern Trust; due December 2, 11:59 PM CT; a 5 to 8 slide deck and a prototype in a private repository). The backlog is reordered for the deadline, with new items F10 to F26; F6 is split (F12 is its first part), and the F9 trigger is re-read against the slide-deck deliverable.
