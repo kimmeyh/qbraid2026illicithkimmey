@@ -2,7 +2,7 @@
 
 **Purpose**: Trace every raw data file to its source. The files themselves are gitignored (`data/raw/*`); this manifest is tracked. `experiments/src/test_data_manifest.py` checks each SHA-256 below against the file on disk when the file is present, and skips when it is absent (CI has no data).
 **Audience**: Anyone reproducing a result; the judges.
-**Last Updated**: 2026-11-30 (Sprint 1 Task D, master plan F11)
+**Last Updated**: 2026-11-30 (first download)
 
 ## IBM Transactions for Anti-Money Laundering (AML)
 
@@ -27,4 +27,4 @@ The byte counts match the sizes Kaggle's file listing reported before the downlo
 - `HI-Small_accounts.csv`: Bank Name, Bank ID, Account Number, Entity ID, Entity Name.
 - `HI-Small_Patterns.txt`: laundering attempts as blocks, each opened by a line such as `BEGIN LAUNDERING ATTEMPT - FAN-OUT:  Max 16-degree Fan-Out` and followed by its transactions in the CSV row format.
 
-The row counts, illicit rate and time span are measured by `experiments/src/profile_data.py` (F14) into `experiments/results/data_profile.json`; they are not restated here.
+The row counts, illicit rate and time span are measured by `experiments/src/profile_data.py` into `experiments/results/data_profile.json`; they are not restated here.
