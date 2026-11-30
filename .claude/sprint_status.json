@@ -19,13 +19,19 @@
     "task_actuals": {
       "S1": 3,
       "C": 19,
-      "R": 3
+      "R": 3,
+      "D": 11,
+      "E": 26,
+      "F": 62
     },
     "task_started": {
       "S1": "2026-11-25T02:13:45-05:00",
       "C": "2026-11-30T14:44:08-05:00",
       "R": "2026-11-30T15:05:07-05:00",
-      "D": "2026-11-30T15:07:38-05:00"
+      "D": "2026-11-30T15:07:38-05:00",
+      "E": "2026-11-30T15:37:22-05:00",
+      "B": "2026-11-30T15:48:01-05:00",
+      "F": "2026-11-30T16:08:04-05:00"
     },
     "task_issues": {
       "S1": [
@@ -54,17 +60,34 @@
     "task_actual_method": {
       "S1": "gaps over 30 min and pauses subtracted",
       "C": "gaps over 30 min and pauses subtracted",
-      "R": "gaps over 30 min and pauses subtracted"
+      "R": "gaps over 30 min and pauses subtracted",
+      "D": "gaps over 30 min and pauses subtracted",
+      "E": "gaps over 30 min and pauses subtracted",
+      "F": "gaps over 30 min and pauses subtracted"
     },
     "task_elapsed": {
       "S1": 3,
       "C": 19,
-      "R": 3
+      "R": 3,
+      "D": 11,
+      "E": 26,
+      "F": 62
     },
     "task_estimates": {
       "C": 30,
       "R": 15,
-      "D": 30
+      "D": 30,
+      "E": 45,
+      "B": 30,
+      "F": 45
+    },
+    "task_parallel": {
+      "B": [
+        "E"
+      ]
+    },
+    "task_paused": {
+      "B": "2026-11-30T15:50:47-05:00"
     }
   },
   "last_completed_sprint": {

@@ -2,12 +2,35 @@
 
 **Purpose**: The live ledger of what the challenge requires and its status. Reconciled at every sprint close (`docs/SPRINT_CHECKLIST.md` Phase 7). `docs/ALL_SPRINTS_MASTER_PLAN.md` is the sprint-scoping view over it; this file wins on deliverable truth.
 **Audience**: The team lead; Claude Code sessions.
-**Last Updated**: 2026-11-24 (created; empty until the challenge documents are read, master plan F1)
+**Last Updated**: 2026-11-30 (Sprint 1 Task B, F1; the challenge facts are from `docs/challenge/challenge_page.txt`)
+
+Challenge: 2026 Quantum Applications Hackathon (qBraid, NQAC, Polsky Center), Challenge 3 (partner: Northern Trust), "Detecting illicit money movement in high-value payments".
+
+## Deadline
+
+- [ ] Submit by **December 2, 2026, 11:59 PM CT** (December 3, 12:59 AM Eastern). Submission instructions are posted in the qBraid Discord (Task A, F10).
 
 ## Deliverables
 
-- [ ] TBD: list each required deliverable, its format and limits, and its deadline (master plan F1).
+- [ ] **Slide deck, 5 to 8 slides** that (a) proposes an application approach to the selected problem, (b) justifies why a quantum or quantum-AI hybrid approach offers potential advantage over classical methods, and (c) sets out a research roadmap: how the approach will be developed, validated and scaled. Draft outline: `docs/slides/OUTLINE_DRAFT.md`. Cards: F19, F20, F21. Format: PENDING the Discord instructions (Task A).
+- [ ] **Application prototype in a private GitHub repository**, shared with the judges. This repository is private (`docs/SPRINT_PROCESS.md`). Cards: F15, F17, F22. Sharing method: PENDING the Discord instructions (Task A).
+- [ ] Benchmarking results that show application performance: optional ("welcome but not required"). Card: F18.
+
+## Judging questions (each deliverable is checked against all three)
+
+- [ ] Quantum advantage: a plausible approach to show how quantum would have an advantage over classical methods for this problem.
+- [ ] Real-world impact: how the approach would have a meaningful impact on the real-world problem.
+- [ ] Realistic roadmap: a realistic roadmap for assessing the approach.
 
 ## Eligibility and submission requirements
 
-- [ ] TBD.
+- [ ] The lead entrant is a quantum startup, pre-seed through Series C, and a legal entity. Team partners (academia, students, other companies) are allowed. PENDING the team lead (Task A, F10).
+- [ ] Every team member registered on the qBraid Discord (#hackathon-registration, private form per member). PENDING the team lead (Task A).
+- [ ] One person posted the team: name, members and GitHub usernames. PENDING the team lead (Task A).
+- [ ] One challenge only, one proposal: Challenge 3.
+- [ ] The judges can view the solution for grading; the team keeps its IP.
+- [ ] qBraid credits: opt in or not. PENDING the team lead (Task A); recorded in `docs/ENVIRONMENT.md` "Quantum providers and metered resources".
+
+## Data
+
+- [x] IBM Transactions for AML, HI-Small, downloaded and traced in `data/MANIFEST.md` (license CDLA-Sharing-1.0). Sprint 1 Task D, F11.

@@ -47,8 +47,16 @@ Surface with the template phrasing; wait.
 
 | Sprint | Dates | Theme |
 |---|---|---|
-| 1 | TBD | TBD at Phase 1 backlog refinement |
+| 1 | 2026-11-24 to 2026-11-30 | Entry, Data and Split (F10, F1, F2, F11, F12, F14) |
+| 2 (planned) | 2026-12-01 | Classical baseline (F15; F12 and F14 done in Sprint 1) |
+| 3 (planned) | 2026-12-01 | Quantum approach ADR, simulator prototype, benchmark (F16, F17, F18) |
+| 4 (planned) | 2026-12-02 | Advantage argument, slide deck, roadmap (F19, F20, F21) |
+| 5 (planned) | 2026-12-02 | Judge README, pre-share review, submit (F22, F23, F24) |
 
-Challenge deadlines: TBD (record them here and in the master plan as soon as the challenge documents are read).
+Planned rows follow D8 option 2 (SPRINT_1_DECISIONS.md); each sprint's own Phase 1 refinement confirms its scope.
+
+Challenge deadlines (from `docs/challenge/challenge_page.txt`; the master plan's "Challenge facts" hold the full list):
+- Submission: **December 2, 2026, 11:59 PM CT** (December 3, 12:59 AM Eastern). Slides and a working prototype in a private GitHub repository shared with the judges; instructions are posted in the qBraid Discord (F10).
+- Quantum Developer Day, where the winning team presents: December 7, 2026.
 
 Keep this table reconciled with ALL_SPRINTS_MASTER_PLAN.md at every sprint close; the master plan wins on scope, this table only mirrors it.
