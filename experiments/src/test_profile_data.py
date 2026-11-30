@@ -1,0 +1,130 @@
+"""The split and the excluded features are what docs/PROTOCOL_SPLIT.md says
+(master plan F14, Sprint 1 Task F).
+
+The rule tests run on small frames everywhere, CI included. The check that
+the committed profile's boundaries are reproducible from the raw file runs
+only where the data is present. Proven red by
+`test_the_split_rule_can_fail`, which breaks each term of the rule in turn.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+SRC = Path(__file__).resolve().parent
+ROOT = SRC.parents[1]
+THIS = Path(__file__).resolve()
+MODULE = SRC / "profile_data.py"
+sys.path.insert(0, str(SRC))
+import profile_data as pdx  # noqa: E402
+
+
+def _ts(minutes):
+    base = pd.Timestamp("2022-09-01 00:00")
+    return pd.Series([base + pd.Timedelta(minutes=m) for m in minutes])
+
+
+def test_the_boundaries_sit_at_60_and_80_percent_of_the_sorted_rows():
+    ts = _ts([9, 0, 1, 2, 3, 4, 5, 6, 7, 8])  # out of order on purpose
+    t1, t2 = pdx.boundaries(ts)
+    assert (t1, t2) == (_ts([6])[0], _ts([8])[0])
+
+
+def test_each_row_goes_to_its_split_by_time():
+    ts = _ts(range(10))
+    split = pdx.assign(ts, *pdx.boundaries(ts))
+    assert list(split) == ["train"] * 6 + ["validation"] * 2 + ["test"] * 2
+
+
+def test_a_boundary_timestamp_goes_to_the_later_split():
+    ts = _ts([0, 1, 2, 3, 4, 5, 5, 5, 6, 7])  # 5 straddles the 60% point
+    t1, t2 = pdx.boundaries(ts)
+    split = pdx.assign(ts, t1, t2)
+    assert t1 == _ts([5])[0]
+    assert set(split[ts == t1]) == {"validation"}
+
+
+def test_account_ids_and_the_label_are_never_features():
+    cols = ["Timestamp", "From Bank", "Account", "To Bank", "Account.1",
+            "Amount Paid", "Is Laundering"]
+    assert pdx.feature_columns(cols) == ["Timestamp", "From Bank", "To Bank",
+                                         "Amount Paid"]
+
+
+def test_too_few_rows_are_refused():
+    with pytest.raises(ValueError, match="at least 3"):
+        pdx.boundaries(_ts([0, 1]))
+
+
+def test_the_pattern_file_is_counted_by_type(tmp_path):
+    p = tmp_path / "p.txt"
+    p.write_text("BEGIN LAUNDERING ATTEMPT - CYCLE:  Max 3 hops\n"
+                 "2022/09/01 00:06,1,A,2,B,1.0,Euro,1.0,Euro,ACH,1\n"
+                 "END LAUNDERING ATTEMPT - CYCLE\n\n"
+                 "BEGIN LAUNDERING ATTEMPT - FAN-IN:  Max 2-degree Fan-In\n"
+                 "2022/09/01 00:07,1,A,2,B,1.0,Euro,1.0,Euro,ACH,1\n"
+                 "2022/09/01 00:08,1,C,2,B,1.0,Euro,1.0,Euro,ACH,1\n"
+                 "END LAUNDERING ATTEMPT - FAN-IN\n\n"
+                 "BEGIN LAUNDERING ATTEMPT - STACK\n"
+                 "2022/09/01 00:09,1,D,2,E,1.0,Euro,1.0,Euro,ACH,1\n"
+                 "END LAUNDERING ATTEMPT - STACK\n", encoding="utf-8")
+    assert pdx.pattern_types(p) == {"attempts_by_type": {"CYCLE": 1,
+                                                         "FAN-IN": 1,
+                                                         "STACK": 1},
+                                    "attempts": 3,
+                                    "transactions_in_attempts": 4}
+
+
+PROFILE = ROOT / "experiments" / "results" / "data_profile.json"
+
+
+@pytest.mark.skipif(not pdx.TRANS.exists(),
+                    reason="the IBM AML files are gitignored and absent "
+                           "here (CI); see data/MANIFEST.md")
+def test_the_committed_boundaries_are_reproducible_from_the_raw_file():
+    doc = json.loads(PROFILE.read_text(encoding="utf-8"))
+    df = pdx.load()
+    t1, t2 = pdx.boundaries(df["ts"])
+    assert (str(t1), str(t2)) == (doc["t1"], doc["t2"])
+    split = pdx.assign(df["ts"], t1, t2)
+    for name in pdx.SPLITS:
+        assert int((split == name).sum()) == doc["splits"][name]["rows"]
+
+
+def test_the_split_rule_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+
+    def test(name):
+        return lambda: run_pytest(f"{THIS}::{name}", ROOT)
+
+    for old, new, target, label in [
+            ("TRAIN_END = 0.6\n", "TRAIN_END = 0.5\n",
+             "test_the_boundaries_sit_at_60_and_80_percent_of_the_sorted_rows",
+             "the train boundary moved"),
+            ("VALID_END = 0.8\n", "VALID_END = 0.9\n",
+             "test_the_boundaries_sit_at_60_and_80_percent_of_the_sorted_rows",
+             "the validation boundary moved"),
+            ('    ordered = ts.sort_values(kind="stable")'
+             '.reset_index(drop=True)\n',
+             "    ordered = ts.reset_index(drop=True)\n",
+             "test_the_boundaries_sit_at_60_and_80_percent_of_the_sorted_rows",
+             "boundaries read from unsorted rows"),
+            ("    out[ts < t1] = \"train\"\n", "    out[ts <= t1] = \"train\"\n",
+             "test_a_boundary_timestamp_goes_to_the_later_split",
+             "a boundary timestamp put in the earlier split"),
+            ('EXCLUDED = ("Account", "Account.1")\n',
+             'EXCLUDED = ("Account",)\n',
+             "test_account_ids_and_the_label_are_never_features",
+             "the destination account ID used as a feature"),
+            ("    if n < 3:\n", "    if False:\n",
+             "test_too_few_rows_are_refused", "a split of too few rows"),
+            ('BEGIN = re.compile(r"^BEGIN LAUNDERING ATTEMPT - ([A-Z-]+)")\n',
+             'BEGIN = re.compile(r"^BEGIN LAUNDERING ATTEMPT - ([^:]+):")\n',
+             "test_the_pattern_file_is_counted_by_type",
+             "a pattern type with no colon detail missed")]:
+        assert_can_fail([Mutation(MODULE, old, new, expect_occurrences=1)],
+                        test(target), label)
