@@ -22,12 +22,7 @@ python3.14 -m venv .venv
 .venv/bin/python -m pip install -r experiments/requirements.txt
 ```
 
-`experiments/requirements.txt` does not exist yet (master plan F2). Until it does, install the four test packages CI installs, with CI's pins:
-
-```
-.venv\Scripts\python.exe -m pip install "pytest>=8.0" "pytest-xdist>=3.8"
-.venv\Scripts\python.exe -m pip install "coverage>=7.17" "diff-cover>=11.0"
-```
+`experiments/requirements.txt` (master plan F2, Sprint 1 Task C) holds the test packages and the project libraries. Both CI jobs install from the same file with `pip install -r experiments/requirements.txt`, so a CI run and a local run use the same libraries. A card that adds a library adds it to this file in the same commit.
 
 Python version: 3.14 (team lead, Sprint 1 D5, 2026-11-29). The Windows venv was made from `C:\Python314\python.exe` on 2026-11-29. CI runs 3.14 too (see "CI" below). When a result depends on library versions, add a pinned lock file (`experiments/requirements-lock.txt`) and record here which pins are load-bearing.
 
@@ -67,6 +62,6 @@ TBD for this challenge. Record here, when known: which SDKs and providers are us
 
 ## CI
 
-`.github/workflows/ci.yml` runs on `ubuntu-latest` with `python-version: 3.14`, the local venv's version (Sprint 1 D7, 2026-11-29). When a requirements or lock file exists it installs from it, so a green CI run and a green local run are the same run.
+`.github/workflows/ci.yml` runs on `ubuntu-latest` with `python-version: 3.14`, the local venv's version (Sprint 1 D7, 2026-11-29). Both jobs install from `experiments/requirements.txt` (Sprint 1 Task C), so a green CI run and a green local run are the same run.
 
 The hooks in `.claude/hooks/` are Python, not PowerShell, so they run on the Linux CI runner as well as on Windows (hsbc-qfraud-phase2 F78).

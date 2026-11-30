@@ -3,9 +3,8 @@
 # PORTED 2026-11-24 from hsbc-qfraud-phase2. Job names (`test`, `full`) and the
 # guard-fires and clean-tree steps are kept: scripts/check_ci_status.py
 # --require-job full and .claude/hooks/verify_closeout_complete.py read the
-# `full` job by name. The requirements file install is replaced by the four
-# test packages the source pinned (this repository has no requirements file
-# yet). The diff-coverage refusal gate and the proof selector were ported
+# `full` job by name. Both jobs install experiments/requirements.txt, as the
+# source did (Sprint 1 Task C, master plan F2). The diff-coverage refusal gate and the proof selector were ported
 # 2026-11-28 (D4 option 1), with .coveragerc, scripts/refusal_coverage.py and
 # scripts/select_proofs.py.
 #
@@ -61,19 +60,20 @@ jobs:
         with:
           fetch-depth: 0   # diff-cover compares with origin/develop
 
-      # No `cache: pip`: setup-python's pip cache keys on a requirements
-      # file, and this repository has none yet (master plan F2).
-      # 3.14 matches the local venv (Sprint 1 D5 and D7, 2026-11-29).
+      # 3.14 matches the local venv (Sprint 1 D5 and D7, 2026-11-29). The
+      # pip cache keys on the requirements file (Sprint 1 Task C).
       - uses: actions/setup-python@v5
         with:
           python-version: "3.14"
+          cache: pip
+          cache-dependency-path: experiments/requirements.txt
 
-      # No requirements file exists yet. When experiments/requirements.txt
-      # is added, install it here (`pip install -r ...`) in place of these
-      # pins, which are the source's.
+      # experiments/requirements.txt (Sprint 1 Task C) holds the test
+      # packages and the project libraries; the local venv installs the
+      # same file. ruff is a lint tool, not a project dependency.
       - name: Install dependencies
         run: |
-          pip install "pytest>=8.0" "pytest-xdist>=3.8" "coverage>=7.17" "diff-cover>=11.0"
+          pip install -r experiments/requirements.txt
           pip install ruff
 
       # Lint is advisory: a style warning must not block an urgent fix.
@@ -175,11 +175,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.14"
+          cache: pip
+          cache-dependency-path: experiments/requirements.txt
 
-      # No requirements file exists yet; see the test job. coverage and
-      # diff-cover are here too: test_refusal_coverage.py runs them.
+      # The same file as the test job; it includes coverage and
+      # diff-cover, which test_refusal_coverage.py runs.
       - name: Install dependencies
-        run: pip install "pytest>=8.0" "pytest-xdist>=3.8" "coverage>=7.17" "diff-cover>=11.0"
+        run: pip install -r experiments/requirements.txt
 
       # The junit reports give the test inventory its per-file CI times
       # (source Sprint 31 Task B); they are uploaded even when a test fails.
