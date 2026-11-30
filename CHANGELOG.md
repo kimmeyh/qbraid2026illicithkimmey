@@ -2,6 +2,10 @@
 
 **Policy.** An entry is written in the SAME commit as the change it describes. `.githooks/pre-commit` blocks a commit that changes code (`*.py`, `scripts/`, `.claude/hooks/`, `.githooks/`) without changing this file. Phase 8.1.1 of `docs/SPRINT_EXECUTION_WORKFLOW.md` reconciles it against git history every delivery cycle, because a same-commit policy lapsed silently for eight days in hsbc-qfraud-phase2. Newest first. US English.
 
+## 2026-11-30
+
+- Sprint 1 Phase 1 backlog refinement: the master plan's challenge facts are filled from `docs/challenge/challenge_page.txt` (Challenge 3, Northern Trust; due December 2, 11:59 PM CT; a 5 to 8 slide deck and a prototype in a private repository). The backlog is reordered for the deadline, with new items F10 to F26; F6 is split (F12 is its first part), and the F9 trigger is re-read against the slide-deck deliverable.
+
 ## 2026-11-29
 
 - `docs/testing/F180_TEST_INVENTORY.md` generated with `scripts/test_inventory.py --local`, from one local junit report merged from the parallel non-proof run, the serial non-proof run and two proof runs. The CI columns stay blank until a CI full-job report exists. `test_test_inventory.py` needs the document.
