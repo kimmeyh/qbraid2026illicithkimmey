@@ -4,6 +4,8 @@
 
 ## 2026-11-30
 
+- Sprint 1 Task D (F11, #5): the IBM AML HI-Small files (transactions, accounts, patterns) downloaded with the Kaggle CLI into `data/raw/ibm_aml/`, ignored by a new `data/raw/*` rule written and checked before the download (`data/processed/*` too, for F14). New tracked `data/MANIFEST.md`: source, license (CDLA-Sharing-1.0, from the Kaggle metadata), paper, sizes and SHA-256. New `test_data_manifest.py` checks each file's size and hash where the data is present, with a red proof, and skips with the reason where it is absent. Test inventory regenerated.
+
 - PR 8 review (CI): the diff-coverage gate failed `2675da4` on one untested refusal, `scripts/confidentiality_scan.py`'s UNREADABLE block from the #1 fix. New `test_an_unreadable_file_blocks` (a directory path raises OSError on Windows and Linux), with its red proof.
 
 - Sprint 1 Task C (F2, #4): `experiments/requirements.txt` holds the four test packages and numpy, pandas, pyarrow and networkx, each with a Python 3.14 wheel and a floor at the version installed and tested. Both CI jobs install from it, with the pip cache keyed on it; `docs/ENVIRONMENT.md` says so.
