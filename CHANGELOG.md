@@ -5,6 +5,8 @@
 ## 2026-11-30
 
 - Sprint 1 Phase 1 backlog refinement: the master plan's challenge facts are filled from `docs/challenge/challenge_page.txt` (Challenge 3, Northern Trust; due December 2, 11:59 PM CT; a 5 to 8 slide deck and a prototype in a private repository). The backlog is reordered for the deadline, with new items F10 to F26; F6 is split (F12 is its first part), and the F9 trigger is re-read against the slide-deck deliverable.
+- New `docs/slides/OUTLINE_DRAFT.md`: what the entry tries to show, the evidence behind the framing, and draft bullets for seven slides, the starting draft for F19 to F21 (team lead, 2026-11-30).
+- D8 answered option 2: Sprint 1 is F10, F1, F2, F11, F12 and F14. Draft `docs/sprints/SPRINT_1_PLAN.md` (200 minutes estimated from the cards), awaiting approval.
 
 ## 2026-11-29
 

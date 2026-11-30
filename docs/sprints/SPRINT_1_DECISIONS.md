@@ -110,6 +110,22 @@ Each decision is written here in full before it is shown. A decision shown again
 
 **Answer.** 1 (team lead, 2026-11-29). Done: both CI jobs and `docs/ENVIRONMENT.md` name 3.14.
 
+## D8. Sprint 1 scope (2026-11-30)
+
+**What.** Phase 1 refinement is done; the backlog is in `docs/ALL_SPRINTS_MASTER_PLAN.md` (committed in `33ed62a`). The team lead selects the Sprint 1 items. Submissions are due December 2, 11:59 PM CT (December 3, 12:59 AM Eastern), about 72 hours after this was written.
+
+**Why it matters.** The two deliverables (a 5 to 8 slide deck and a working prototype) sit behind F10, F11, F14 and F15. The total estimate for F10 to F24 is about 815 minutes (13.6 hours) before calibration; the inherited rows ran at about 0.5 to 0.7 of estimate, so about 7 to 10 hours of work, plus each sprint's process overhead. Five sprints of 1 to 2 hours fit before the deadline only if each one starts soon after the last closes. F10 is first because eligibility (a startup legal entity as lead entrant) is the one fact that can end the entry.
+
+**Options.**
+
+1. Sprint 1 = F10, F1, F2, F11 (about 110 minutes estimated). Sprint 2 = F12, F14, F15; Sprint 3 = F16, F17, F18; Sprint 4 = F19, F20, F21; Sprint 5 = F22, F23, F24. Kind: Prevention (eligibility and data are settled before any experiment). Cost: about 110 minutes, 1 to 2 hours actual.
+2. Sprint 1 = F10, F1, F2, F11, F12, F14 (about 200 minutes estimated), so Sprint 1 ends with the data profiled and the split committed. Later sprints as option 1, without F12 and F14. Kind: Prevention. Cost: about 200 minutes, over the 1 to 2 hour sprint target.
+3. Sprint 1 = F10, F11, F14, F15 (about 185 minutes estimated): straight to data and the classical baseline; F1 and F2 move to Sprint 2. Kind: Workaround (libraries are installed by hand until F2, and CI and local runs can differ). Cost: about 185 minutes.
+
+**Recommendation.** Option 1. It fits the 1 to 2 hour sprint target, settles the entry risk first, and Sprint 2 starts on data that is already in place.
+
+**Answer.** 2 (team lead, 2026-11-30). Sprint 1 = F10, F1, F2, F11, F12, F14.
+
 ## D3. First commit and push (2026-11-25)
 
 **What.** The tree is ready for its first commit. `.secrets-patterns.txt` is in place, so the pre-commit hook can run. README activation steps 6 and 7 make a first commit on `main`, then `develop` as the default branch.

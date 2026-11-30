@@ -32,6 +32,8 @@ None yet. Sprint 1 is in Phase 1 (Backlog Refinement).
 
 ## Next Sprint Candidates
 
+**Sprint 1 selection** (D8 option 2, team lead, 2026-11-30): F10, F1, F2, F11, F12, F14. Plan: `docs/sprints/SPRINT_1_PLAN.md`.
+
 Refined 2026-11-30 (Sprint 1 Phase 1). The deadline (December 2, 11:59 PM CT) reorders everything: items that produce the two deliverables come first, and process items that guard evidence come only where a deliverable needs them. Estimates use the inherited hsbc-qfraud-phase2 rows in `docs/VELOCITY_LOG.md` (docs and tooling ran at about 0.5 to 0.7 of estimate there); the experiment cards are `[no-history]` for this dataset.
 
 ### Foundations
