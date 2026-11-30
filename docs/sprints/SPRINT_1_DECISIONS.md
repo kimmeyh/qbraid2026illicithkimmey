@@ -108,7 +108,7 @@ Each decision is written here in full before it is shown. A decision shown again
 
 **Recommendation.** Option 1. It gives one version locally and in CI at no extra CI cost, and F2 can change both together if a library needs it.
 
-**Answer.** (pending)
+**Answer.** 1 (team lead, 2026-11-29). Done: both CI jobs and `docs/ENVIRONMENT.md` name 3.14.
 
 ## D3. First commit and push (2026-11-25)
 

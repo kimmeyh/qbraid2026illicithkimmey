@@ -70,6 +70,7 @@ Not ported yet (master plan F3, F5): the evidence-immutability conftest guard, t
 ## Standing rules (see docs/SPRINT_PROCESS.md for the full set)
 
 - All PR merges are the team lead's action, at every level. Claude never merges.
+- Pushes of the sprint branch are automatic in every phase: commit, run the pre-push gate, push, without asking (`docs/SPRINT_PROCESS.md` "Branch and push model", team lead 2026-11-29).
 - Metered quantum hardware runs (and any run that spends limited credits) ALWAYS stop for explicit per-block approval with call count and expected cost stated (Criterion H).
 - Team-lead `0*` working files at repo root: commit with a neutral message, never read.
 - `--no-verify` is banned; the pre-commit confidentiality hook stays active.

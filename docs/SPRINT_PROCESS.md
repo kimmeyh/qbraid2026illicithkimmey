@@ -14,6 +14,8 @@ develop   (integration + repository default; every sprint PR targets it)
 feature/YYYYMMDD_Sprint_N   (one branch per sprint; DRAFT PR from creation; ready only at Phase 7.7)
 ```
 
+**Pushes are automatic, in every phase** (team lead, 2026-11-29, Sprint 1). After a commit on the sprint branch, run the pre-push gate (`select_proofs.py --tests`, `docs/ENVIRONMENT.md`) and push. Do not ask first, and do not wait to be asked. `SPRINT_EXECUTION_WORKFLOW.md` rule 1 already puts pushes within standing approval inside the auto-advance window; this extends it to the phases before and after the window. It does not cover merges, `gh pr ready` before 7.7, force pushes, or pushes to `main` or `develop`. (In Sprint 1 Phase 1, a session held five commits locally because it read "push only when asked" into the rules, which never said that.)
+
 **Merges are team-lead-only, at every level**: Claude never merges any PR -- feature to develop included. Claude's responsibility ends at ready-for-review plus notification; the team lead merges and says when done.
 
 **Carry-forward (workflow 6.6):** on PR-merge notification, create the next sprint branch FROM the just-merged branch's head, never from develop; commit post-merge work there; never stash; recovery is cherry-pick. Sprint branches are never deleted. (ADR-0001; hook-enforced.)
