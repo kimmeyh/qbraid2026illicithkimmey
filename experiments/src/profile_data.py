@@ -75,9 +75,17 @@ def assign(ts: pd.Series, t1, t2) -> pd.Series:
     return out
 
 
+# The raw timestamp is not a feature value either (docs/PROTOCOL_SPLIT.md
+# section 5): laundering runs on after legitimate activity falls off, so a
+# model given the date would learn "late means illicit". Time enters only
+# through ordering and features computed from it.
+NOT_VALUES = (TIME, LABEL)
+
+
 def feature_columns(columns) -> list[str]:
-    """The columns a model may use: all but the account IDs and the label."""
-    return [c for c in columns if c not in EXCLUDED and c != LABEL]
+    """The raw columns a model may use as values: all but the account IDs,
+    the raw timestamp and the label."""
+    return [c for c in columns if c not in EXCLUDED and c not in NOT_VALUES]
 
 
 def pattern_types(path: Path = PATTERNS) -> dict:

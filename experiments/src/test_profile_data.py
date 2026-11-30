@@ -48,11 +48,16 @@ def test_a_boundary_timestamp_goes_to_the_later_split():
     assert set(split[ts == t1]) == {"validation"}
 
 
+COLS = ["Timestamp", "From Bank", "Account", "To Bank", "Account.1",
+        "Amount Paid", "Is Laundering"]
+
+
 def test_account_ids_and_the_label_are_never_features():
-    cols = ["Timestamp", "From Bank", "Account", "To Bank", "Account.1",
-            "Amount Paid", "Is Laundering"]
-    assert pdx.feature_columns(cols) == ["Timestamp", "From Bank", "To Bank",
-                                         "Amount Paid"]
+    assert pdx.feature_columns(COLS) == ["From Bank", "To Bank", "Amount Paid"]
+
+
+def test_the_raw_timestamp_is_never_a_feature():
+    assert "Timestamp" not in pdx.feature_columns(COLS)
 
 
 def test_too_few_rows_are_refused():
@@ -120,6 +125,9 @@ def test_the_split_rule_can_fail():
              'EXCLUDED = ("Account",)\n',
              "test_account_ids_and_the_label_are_never_features",
              "the destination account ID used as a feature"),
+            ("NOT_VALUES = (TIME, LABEL)\n", "NOT_VALUES = (LABEL,)\n",
+             "test_the_raw_timestamp_is_never_a_feature",
+             "the raw timestamp used as a feature"),
             ("    if n < 3:\n", "    if False:\n",
              "test_too_few_rows_are_refused", "a split of too few rows"),
             ('BEGIN = re.compile(r"^BEGIN LAUNDERING ATTEMPT - ([A-Z-]+)")\n',
