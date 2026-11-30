@@ -4,6 +4,8 @@
 
 ## 2026-11-30
 
+- Sprint 1 Task E (F12, F6 part 1, #6): new `experiments/src/provenance.py`, ported from hsbc-qfraud-phase2 and cut to `record`, `new_run_id`, `write_result` and `problems` (resumable runs stay in F6 part 2). Every result carries generator, commit, clean-tree flag, seeds, library versions (from `experiments/requirements.txt`), UTC time and run id; `write_result` refuses a scored result (`test_metrics`) without integer tp, fp, tn, fn per operating point, another run's file without a stated reason, a copied run id and a malformed one. New `test_provenance.py`: one test per required field and per refusal, each proven red.
+
 - Sprint 1 Task D (F11, #5): the IBM AML HI-Small files (transactions, accounts, patterns) downloaded with the Kaggle CLI into `data/raw/ibm_aml/`, ignored by a new `data/raw/*` rule written and checked before the download (`data/processed/*` too, for F14). New tracked `data/MANIFEST.md`: source, license (CDLA-Sharing-1.0, from the Kaggle metadata), paper, sizes and SHA-256. New `test_data_manifest.py` checks each file's size and hash where the data is present, with a red proof, and skips with the reason where it is absent. Test inventory regenerated.
 
 - PR 8 review (CI): the diff-coverage gate failed `2675da4` on one untested refusal, `scripts/confidentiality_scan.py`'s UNREADABLE block from the #1 fix. New `test_an_unreadable_file_blocks` (a directory path raises OSError on Windows and Linux), with its red proof.
