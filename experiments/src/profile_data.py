@@ -46,6 +46,15 @@ SPLITS = ("train", "validation", "test")
 # first profile run, 2026-11-30, before it was committed).
 BEGIN = re.compile(r"^BEGIN LAUNDERING ATTEMPT - ([A-Z-]+)")
 END = "END LAUNDERING ATTEMPT"
+# A pattern transaction line has the transaction CSV's 11 fields; any other
+# non-blank line is counted apart, so a stray line cannot pass as one
+# (fresh-eyes review O26, 2026-11-30).
+FIELDS = 11
+# The tail: from this time on, the generator's background activity has
+# stopped and only laundering-pattern continuations remain, all in test
+# (docs/PROTOCOL_SPLIT.md section 5; fresh-eyes review O6, O14). Test is
+# also scored without it.
+TAIL_START = pd.Timestamp("2022-09-11 00:00")
 
 
 def load(path: Path = TRANS) -> pd.DataFrame:
@@ -91,16 +100,32 @@ def feature_columns(columns) -> list[str]:
 def pattern_types(path: Path = PATTERNS) -> dict:
     """Laundering attempts per type, and the transactions they hold."""
     types: Counter = Counter()
-    rows = 0
+    rows = other = 0
     for line in path.read_text(encoding="utf-8").splitlines():
         m = BEGIN.match(line)
         if m:
             types[m.group(1)] += 1
-        elif line and not line.startswith(END):
+        elif not line.strip() or line.startswith(END):
+            continue
+        elif len(line.split(",")) == FIELDS:
             rows += 1
+        else:
+            other += 1
     return {"attempts_by_type": dict(sorted(types.items())),
             "attempts": sum(types.values()),
-            "transactions_in_attempts": rows}
+            "transactions_in_attempts": rows,
+            "unrecognized_lines": other}
+
+
+def _rate(illicit: int, rows: int):
+    """Illicit per 1,000 rows; None for no rows (O27)."""
+    return round(1000 * illicit / rows, 3) if rows else None
+
+
+def _counts(part: pd.DataFrame) -> dict:
+    k = int(part[LABEL].sum())
+    return {"rows": int(len(part)), "illicit": k,
+            "illicit_per_1000": _rate(k, len(part))}
 
 
 def profile(df: pd.DataFrame) -> dict:
@@ -111,19 +136,24 @@ def profile(df: pd.DataFrame) -> dict:
     per_split = {}
     for name in SPLITS:
         part = df[split == name]
-        k = int(part[LABEL].sum())
         per_split[name] = {
-            "rows": int(len(part)),
-            "illicit": k,
-            "illicit_per_1000": round(1000 * k / len(part), 3),
+            **_counts(part),
             "first": str(part["ts"].min()),
-            "last": str(part["ts"].max())}
+            "last": str(part["ts"].max()),
+            # O4, O5: a format can sit in one split only, and its illicit
+            # rate can shift across splits.
+            "by_payment_format": {
+                f: _counts(g) for f, g in part.groupby("Payment Format")}}
+    test = df[split == "test"]
+    tail = test[test["ts"] >= TAIL_START]
+    self_transfer = ((df["From Bank"] == df["To Bank"])
+                     & (df["Account"] == df["Account.1"]))
     per_day = df.groupby(df["ts"].dt.date)[LABEL].agg(["size", "sum"])
     return {
         "dataset": "IBM AML HI-Small (data/MANIFEST.md)",
         "rows": n,
         "illicit": illicit,
-        "illicit_per_1000": round(1000 * illicit / n, 3),
+        "illicit_per_1000": _rate(illicit, n),
         "first": str(df["ts"].min()),
         "last": str(df["ts"].max()),
         "rows_per_day": {str(d): int(r) for d, r in per_day["size"].items()},
@@ -138,7 +168,16 @@ def profile(df: pd.DataFrame) -> dict:
         "t1": str(t1),
         "t2": str(t2),
         "splits": per_split,
-        "excluded_features": list(EXCLUDED),
+        "tail_start": str(TAIL_START),
+        "test_tail": {**_counts(tail),
+                      "payment_formats": sorted(tail["Payment Format"].unique())},
+        "test_without_tail": _counts(test[test["ts"] < TAIL_START]),
+        "self_transfers": _counts(df[self_transfer]),
+        "duplicate_rows": int(df.drop(columns="ts").duplicated().sum()),
+        "distinct_from_banks": int(df["From Bank"].nunique()),
+        "distinct_to_banks": int(df["To Bank"].nunique()),
+        # O9, O30: every column that never enters a model as a value.
+        "excluded_features": list(EXCLUDED) + list(NOT_VALUES),
         "feature_columns": feature_columns([c for c in df.columns
                                             if c != "ts"]),
     }

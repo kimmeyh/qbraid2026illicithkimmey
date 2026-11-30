@@ -76,12 +76,47 @@ def test_the_pattern_file_is_counted_by_type(tmp_path):
                  "END LAUNDERING ATTEMPT - FAN-IN\n\n"
                  "BEGIN LAUNDERING ATTEMPT - STACK\n"
                  "2022/09/01 00:09,1,D,2,E,1.0,Euro,1.0,Euro,ACH,1\n"
+                 "a stray note line\n"
                  "END LAUNDERING ATTEMPT - STACK\n", encoding="utf-8")
     assert pdx.pattern_types(p) == {"attempts_by_type": {"CYCLE": 1,
                                                          "FAN-IN": 1,
                                                          "STACK": 1},
                                     "attempts": 3,
-                                    "transactions_in_attempts": 4}
+                                    "transactions_in_attempts": 4,
+                                    "unrecognized_lines": 1}
+
+
+def test_an_empty_split_has_no_rate():
+    assert pdx._rate(0, 0) is None
+    assert pdx._rate(1, 1000) == 1.0
+
+
+def _frame():
+    """Ten rows a minute apart, then two rows in the tail; rows 2 and 11
+    illicit, row 0 a self-transfer."""
+    times = [f"2022/09/01 00:0{m}" for m in range(10)] + [
+        "2022/09/11 00:00", "2022/09/12 05:00"]
+    df = pd.DataFrame({
+        "Timestamp": times,
+        "From Bank": ["1"] * 12, "Account": ["A"] + ["B"] * 11,
+        "To Bank": ["1"] * 12, "Account.1": ["A"] + ["C"] * 11,
+        "Amount Paid": [1.0] * 12,
+        "Payment Currency": ["Euro"] * 12, "Receiving Currency": ["Euro"] * 12,
+        "Payment Format": ["Reinvestment"] + ["ACH"] * 11,
+        "Is Laundering": [0, 0, 1] + [0] * 8 + [1]})
+    df["ts"] = pd.to_datetime(df["Timestamp"], format=pdx.TIME_FORMAT)
+    return df
+
+
+def test_the_profile_separates_the_tail_and_lists_every_exclusion():
+    doc = pdx.profile(_frame())
+    assert doc["test_tail"]["rows"] == 2 and doc["test_tail"]["illicit"] == 1
+    assert doc["test_without_tail"]["rows"] == doc["splits"]["test"]["rows"] - 2
+    assert doc["excluded_features"] == ["Account", "Account.1", "Timestamp",
+                                        "Is Laundering"]
+    assert doc["self_transfers"]["rows"] == 1
+    assert doc["splits"]["train"]["by_payment_format"]["Reinvestment"] == {
+        "rows": 1, "illicit": 0, "illicit_per_1000": 0.0}
 
 
 PROFILE = ROOT / "experiments" / "results" / "data_profile.json"
@@ -133,6 +168,14 @@ def test_the_split_rule_can_fail():
             ('BEGIN = re.compile(r"^BEGIN LAUNDERING ATTEMPT - ([A-Z-]+)")\n',
              'BEGIN = re.compile(r"^BEGIN LAUNDERING ATTEMPT - ([^:]+):")\n',
              "test_the_pattern_file_is_counted_by_type",
-             "a pattern type with no colon detail missed")]:
+             "a pattern type with no colon detail missed"),
+            ("        elif len(line.split(\",\")) == FIELDS:\n",
+             "        elif True:\n",
+             "test_the_pattern_file_is_counted_by_type",
+             "a stray line counted as a transaction"),
+            ("    tail = test[test[\"ts\"] >= TAIL_START]\n",
+             "    tail = test[test[\"ts\"] > TAIL_START]\n",
+             "test_the_profile_separates_the_tail_and_lists_every_exclusion",
+             "the first tail minute left out of the tail")]:
         assert_can_fail([Mutation(MODULE, old, new, expect_occurrences=1)],
                         test(target), label)
