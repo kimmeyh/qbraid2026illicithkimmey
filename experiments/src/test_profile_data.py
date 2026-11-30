@@ -119,6 +119,18 @@ def test_the_profile_separates_the_tail_and_lists_every_exclusion():
         "rows": 1, "illicit": 0, "illicit_per_1000": 0.0}
 
 
+def test_a_missing_data_file_is_refused(tmp_path, monkeypatch):
+    """No profile is written without the raw file. Added 2026-11-30 (PR 8
+    review): CI's diff-coverage gate found this refusal untested."""
+    monkeypatch.setattr(pdx, "TRANS", tmp_path / "absent.csv")
+
+    def _fail(*_a, **_k):
+        raise AssertionError("a profile was written without the data")
+    monkeypatch.setattr(pdx.provenance, "write_result", _fail)
+    with pytest.raises(SystemExit, match="REFUSING"):
+        pdx.main()
+
+
 PROFILE = ROOT / "experiments" / "results" / "data_profile.json"
 
 
@@ -176,6 +188,9 @@ def test_the_split_rule_can_fail():
             ("    tail = test[test[\"ts\"] >= TAIL_START]\n",
              "    tail = test[test[\"ts\"] > TAIL_START]\n",
              "test_the_profile_separates_the_tail_and_lists_every_exclusion",
-             "the first tail minute left out of the tail")]:
+             "the first tail minute left out of the tail"),
+            ("    if not TRANS.exists():\n", "    if False:\n",
+             "test_a_missing_data_file_is_refused",
+             "a profile attempted without the data")]:
         assert_can_fail([Mutation(MODULE, old, new, expect_occurrences=1)],
                         test(target), label)

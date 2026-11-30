@@ -122,6 +122,29 @@ def test_a_malformed_run_id_is_refused(tmp_path, no_replace):
         _write(tmp_path / "r.json", run_id="run-1")
 
 
+def test_a_value_json_cannot_hold_is_refused(tmp_path, no_replace):
+    """Added 2026-11-30 (PR 8 review): CI's diff-coverage gate found this
+    refusal untested."""
+    with pytest.raises(TypeError, match="not JSON serializable"):
+        _write(tmp_path / "r.json", {"value": object()})
+    assert not (tmp_path / "r.json").exists()
+
+
+def test_a_file_that_reads_back_wrong_is_refused(tmp_path, monkeypatch):
+    """The temporary file is read back before it takes the result's place;
+    a mismatch leaves no result and no temporary file. Added 2026-11-30
+    (PR 8 review), as above."""
+    real = pv.Path.read_text
+
+    def _garbled(self, *a, **k):
+        return "{}" if self.name.endswith(".tmp") else real(self, *a, **k)
+    monkeypatch.setattr(pv.Path, "read_text", _garbled)
+    with pytest.raises(OSError, match="did not read back"):
+        _write(tmp_path / "r.json")
+    assert not (tmp_path / "r.json").exists()
+    assert not (tmp_path / "r.json.tmp").exists()
+
+
 def test_the_same_run_may_rewrite_its_result(tmp_path):
     rid = pv.new_run_id()
     _write(tmp_path / "r.json", {"value": 1}, run_id=rid)
@@ -181,3 +204,13 @@ def test_each_field_and_refusal_can_fail():
                               "    if False:\n", expect_occurrences=1)],
                     test("test_a_blank_reason_is_refused"),
                     "a blank replace reason")
+    assert_can_fail([Mutation(PROV, "    raise TypeError(f\"{type(value)"
+                              ".__name__} is not JSON serializable\")\n",
+                              "    return str(value)\n",
+                              expect_occurrences=1)],
+                    test("test_a_value_json_cannot_hold_is_refused"),
+                    "a value JSON cannot hold written as text")
+    assert_can_fail([Mutation(PROV, "        if back != json.loads(text):\n",
+                              "        if False:\n", expect_occurrences=1)],
+                    test("test_a_file_that_reads_back_wrong_is_refused"),
+                    "a garbled temporary file put in place")
