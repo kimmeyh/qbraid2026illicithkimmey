@@ -2,7 +2,7 @@
 
 **Sprint**: 1 (F10, F1, F2, F11, F12, F14). **PR**: #8. **Held**: 2026-11-30 to 2026-12-01, after the Phase 6 reviews (pr-review-toolkit and Copilot) and their fixes (`e72ecf9`).
 
-The team lead gave one combined line per category for the Product Owner, Scrum Master and Lead Developer roles (2026-11-30). It is recorded verbatim under each role. Categories 13, 14 and 16 had no entry in that feedback; they are marked so, and item i8 asks how to record them. Claude's lines come from the step 2 draft, which was written in `wip/` (gitignored) rather than `docs/sprints/drafts/` because a pre-push gate was running and the gate rule forbids new files in the tree.
+The team lead gave one combined line per category for the Product Owner, Scrum Master and Lead Developer roles (2026-11-30). It is recorded verbatim under each role. Categories 13, 14 and 16 had no entry in that feedback; by the team lead's answer to item i8 (option a), they read `No issues -- expectations met.` Claude's lines come from the step 2 draft, which was written in `wip/` (gitignored) rather than `docs/sprints/drafts/` because a pre-push gate was running and the gate rule forbids new files in the tree.
 
 ## Sprint 1 Retrospective Feedback
 
@@ -92,16 +92,16 @@ The team lead gave one combined line per category for the Product Owner, Scrum M
 
 ### 13. Minor Function Updates for the Next Sprint Plan
 
-- **Product Owner**: No entry in the team lead's feedback (2026-11-30); see item i8.
-- **Scrum Master**: No entry in the team lead's feedback (2026-11-30); see item i8.
-- **Lead Developer**: No entry in the team lead's feedback (2026-11-30); see item i8.
+- **Product Owner**: No issues -- expectations met. (recorded by item i8, option a, 2026-12-01)
+- **Scrum Master**: No issues -- expectations met. (recorded by item i8, option a, 2026-12-01)
+- **Lead Developer**: No issues -- expectations met. (recorded by item i8, option a, 2026-12-01)
 - **Claude Code Development Team**: [DEV] Run the diff-coverage refusal check in the local pre-push gate -- target: Sprint 2 plan, est: 45m (item i1).
 
 ### 14. Function Updates for the Future Backlog
 
-- **Product Owner**: No entry in the team lead's feedback (2026-11-30); see item i8.
-- **Scrum Master**: No entry in the team lead's feedback (2026-11-30); see item i8.
-- **Lead Developer**: No entry in the team lead's feedback (2026-11-30); see item i8.
+- **Product Owner**: No issues -- expectations met. (recorded by item i8, option a, 2026-12-01)
+- **Scrum Master**: No issues -- expectations met. (recorded by item i8, option a, 2026-12-01)
+- **Lead Developer**: No issues -- expectations met. (recorded by item i8, option a, 2026-12-01)
 - **Claude Code Development Team**: [DEV] A missing hook file is named instead of blocking every tool silently -- estimated: 30m, priority: 90, depends on: none (item i2).
 
 ### 15. Assigned Coding Agents Quality
@@ -113,9 +113,9 @@ The team lead gave one combined line per category for the Product Owner, Scrum M
 
 ### 16. Questions to be discussed before ending the sprint
 
-- **Product Owner**: No entry in the team lead's feedback (2026-11-30); see item i8.
-- **Scrum Master**: No entry in the team lead's feedback (2026-11-30); see item i8.
-- **Lead Developer**: No entry in the team lead's feedback (2026-11-30); see item i8.
+- **Product Owner**: No issues -- expectations met. (recorded by item i8, option a, 2026-12-01)
+- **Scrum Master**: No issues -- expectations met. (recorded by item i8, option a, 2026-12-01)
+- **Lead Developer**: No issues -- expectations met. (recorded by item i8, option a, 2026-12-01)
 - **Claude Code Development Team**: With about 1.5 days left, should Sprint 2 take the quantum approach ADR (F16) beside the baseline (F15), so the advantage argument and roadmap (F19, F21) can start sooner? (Item i7.)
 
 ## Review findings by class
@@ -241,7 +241,15 @@ Phase 6 reviews: pr-review-toolkit (4 findings), Copilot (4 findings), CI's diff
 
 ## Improvement Decisions
 
-Pending the team lead's answer.
+Team lead's answer, verbatim (2026-12-01): "i1. e i2. e i3. e i4. e i5. e i6. e i7. will decide at backlog refinement i8. a"
 
 | # (i1-in) | Title | Alternative taken (a-z) | Effort | Decision (now/backlog/skip) |
 |---|---|---|---|---|
+| i1 | Run the diff-coverage refusal check in the local pre-push gate | e | 0 | skip, tracked (master plan "Tracked, not scheduled") |
+| i2 | A missing hook file is named instead of blocking every tool silently | e | 0 | skip, tracked |
+| i3 | The Stop hook holds back a reply that has no generated footer | e | 0 | skip, tracked |
+| i4 | A task timer is started before the task's work | e | 0 | skip, tracked |
+| i5 | Push at task boundaries, not after every fix | e | 0 | skip, tracked |
+| i6 | Repository-relative paths in committed documents | e | 0 | skip, tracked |
+| i7 | Sprint 2 scope | none | 0 | decided at Sprint 2 backlog refinement |
+| i8 | How to record categories 13, 14 and 16 for the team lead's roles | a | 2m | now (applied in this file) |

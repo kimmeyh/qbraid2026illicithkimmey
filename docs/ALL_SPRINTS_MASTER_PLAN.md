@@ -17,8 +17,8 @@ Structure adapted 2026-11-24 from hsbc-qfraud-phase2's ALL_SPRINTS_MASTER_PLAN.m
 - Deliverables: (1) a 5 to 8 slide presentation that proposes the approach, justifies the potential quantum advantage over classical methods, and sets out a research roadmap (develop, validate, scale); (2) an application prototype in a private GitHub repository, shared with the judges. Benchmarking results are welcome but not required.
 - Judging: three questions: plausible quantum advantage approach; meaningful real-world impact; realistic roadmap.
 - Eligibility: quantum startups from pre-seed through Series C; the submitting startup must be a legal entity and is the lead entrant. Teams register on the qBraid Discord (#hackathon-registration, a form per member, one team post with members and GitHub usernames). One challenge per team. Status for this entry: unverified (F10).
-- Quantum resources: teams can opt in to qBraid licenses and credits for QPUs, GPUs and CPUs; any tools are allowed. Which are metered for this entry: unknown until the team lead opts in (Criterion H applies to every metered run).
-- Dataset: IBM Transactions for Anti-Money Laundering (AML), the synthetic AMLworld data of Altman et al. 2023 (EDB: altman-2024-realistic-synthetic-financial-transactions-anti). The page says datasets and references are illustrative; others are allowed. License: not read yet (F11).
+- Quantum resources: teams can opt in to qBraid licenses and credits for QPUs, GPUs and CPUs; any tools are allowed. This entry opts in (team lead, 2026-11-30; `docs/ENVIRONMENT.md`); the credit amount is not known yet. Criterion H applies to every metered run.
+- Dataset: IBM Transactions for Anti-Money Laundering (AML), the synthetic AMLworld data of Altman et al. 2023 (EDB: altman-2024-realistic-synthetic-financial-transactions-anti). The page says datasets and references are illustrative; others are allowed. License: CDLA-Sharing-1.0, as the Kaggle metadata states it (`data/MANIFEST.md`, F11).
 - Page references: Altman et al. 2023; Grossi et al. 2022 (EDB: grossi-2022-mixed-quantum-classical-method-fraud); Herman et al. 2023 (EDB: herman-2023-quantum-computing-finance).
 
 ## Past Sprint Summary
@@ -28,7 +28,20 @@ Structure adapted 2026-11-24 from hsbc-qfraud-phase2's ALL_SPRINTS_MASTER_PLAN.m
 
 ## Last Completed Sprint
 
-None yet. Sprint 1 is in Phase 1 (Backlog Refinement).
+**Sprint 1, Entry, Data and Split** (F10, F1, F2, F11, F12, F14), PR #8, retrospective 2026-12-01 (`docs/sprints/SPRINT_1_RETROSPECTIVE.md`). Merge is the team lead's action. The summary doc is created at Sprint 2 planning (3.2.1); shipped cards are pruned from the list below at 8.2.
+
+## Tracked, not scheduled (Sprint 1 retrospective)
+
+Option e, "skip for this sprint, but track it, in case it recurs" (team lead, 2026-12-01). If one recurs, it comes back to a retrospective with the new occurrence as evidence. Full items: `docs/sprints/SPRINT_1_RETROSPECTIVE.md`.
+
+- i1. Run the diff-coverage refusal check in the local pre-push gate (3 occurrences in Sprint 1).
+- i2. A missing hook file is named instead of blocking every tool silently (1, drive loss).
+- i3. The Stop hook holds back a reply that has no generated footer (2).
+- i4. A task timer is started before the task's work (1, R3).
+- i5. Push at task boundaries, not after every fix (11 gate runs in Sprint 1).
+- i6. Repository-relative paths in committed documents (2 Copilot findings, PR 8). F23's pre-share review does not check for local paths today.
+
+Sprint 2 scope (Sprint 1 retrospective i7): decided at Sprint 2 backlog refinement. Options recorded there: F15 and F16 together, F15 alone, or F15, F16 and F21.
 
 ## Next Sprint Candidates
 

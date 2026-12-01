@@ -2,12 +2,20 @@
 
 **Purpose**: Recorded estimate-vs-actual per task, feeding SPRINT_PLANNING.md estimation. Record at task completion (from `.claude/sprint_status.json` `task_actuals`); recompute patterns at retro Category 3; add one row per task at retrospective step 7.
 **Audience**: Sprint planning sessions.
-**Last Updated**: 2026-11-24 (created; inherited rows copied from hsbc-qfraud-phase2)
+**Last Updated**: 2026-12-01 (Sprint 1 rows, retrospective step 7; created 2026-11-24 with inherited rows copied from hsbc-qfraud-phase2)
 
 ## This repository
 
 | Sprint | Task | Type | Estimate | Actual | Ratio | Note |
 |---|---|---|---|---|---|---|
+| 1 | C (F2 requirements and CI install) | tooling | 30m | 19m | 0.63 | |
+| 1 | D (F11 dataset and manifest) | tooling+docs | 30m | 11m | 0.37 | |
+| 1 | E (F12 results provenance) | code | 45m | 26m | 0.58 | hsbc-qfraud-phase2 signature reused |
+| 1 | B (F1 challenge facts in the ledgers) | docs | 30m | 8m | 0.27 | 216m elapsed; paused 3.5 hours waiting on Task A |
+| 1 | F (F14 profile, split and protocol) | code+analysis | 45m | 62m | 1.38 | `[no-history]`; fresh-eyes rework, three profile runs before commit |
+| 1 | R (PR 8 review: CI refusal fix) | code | 15m | 3m | 0.20 | |
+| 1 | R2 (PR 8 review: CI refusal fix) | code | 20m | 4m | 0.20 | |
+| 1 | R3 (PR 8 review: toolkit and Copilot) | code | 30m | 2m (timer) | n/a | timer started after the work; about 40m reconstructed from tool times, not measured (retrospective i4) |
 
 ## Inherited calibration rows (hsbc-qfraud-phase2, Sprints 2-34)
 

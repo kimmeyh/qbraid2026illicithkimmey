@@ -2,6 +2,10 @@
 
 **Policy.** An entry is written in the SAME commit as the change it describes. `.githooks/pre-commit` blocks a commit that changes code (`*.py`, `scripts/`, `.claude/hooks/`, `.githooks/`) without changing this file. Phase 8.1.1 of `docs/SPRINT_EXECUTION_WORKFLOW.md` reconciles it against git history every delivery cycle, because a same-commit policy lapsed silently for eight days in hsbc-qfraud-phase2. Newest first. US English.
 
+## 2026-12-01
+
+- Sprint 1 retrospective (`docs/sprints/SPRINT_1_RETROSPECTIVE.md`): the team lead's feedback recorded verbatim, the Development Team feedback, the review findings by class, and items i1 to i8 with the team lead's disposition. i1 to i6 are skipped and tracked in the master plan's new "Tracked, not scheduled" list; i7 (Sprint 2 scope) is decided at Sprint 2 backlog refinement; i8 records categories 13, 14 and 16 as no issues. Step 7: `docs/VELOCITY_LOG.md` has its first rows for this repository (R3's timer figure is marked wrong); the master plan's Last Completed Sprint names Sprint 1, and its challenge facts now state the credits opt-in and the data license. `CHECKLIST.md` was walked; Sprint 1 completes no deliverable item, so it is unchanged.
+
 ## 2026-11-30
 
 - PR 8 review (pr-review-toolkit and Copilot): `feature_columns` now excludes the parsed `ts` column that `load` adds (`DERIVED`), so `feature_columns(load().columns)` cannot pass the date to a model; a test for a timestamp at t2; red proofs for the t2 tie rule, the `ts` exclusion and the malformed run-id refusal; two cross-repository guard cases pin that a `cd` after `&&` or `||` is caught (it already was; Copilot's finding was checked and did not reproduce). `docs/PROTOCOL_SPLIT.md` section 4 now states what `write_result` enforces today, and F15 gains the criterion that it refuses a scored result missing either operating point or either test set. `CLAUDE.md` lists the generated evidence files excluded from review. The Sprint 1 plan status reads approved.
