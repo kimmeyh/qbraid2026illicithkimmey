@@ -3,10 +3,10 @@
 # PORTED 2026-11-24 from hsbc-qfraud-phase2. Job names (`test`, `full`) and the
 # guard-fires and clean-tree steps are kept: scripts/check_ci_status.py
 # --require-job full and .claude/hooks/verify_closeout_complete.py read the
-# `full` job by name. Left behind: the requirements file install (this
-# repository has none yet), the diff-coverage refusal gate (needs .coveragerc
-# and scripts/refusal_coverage.py) and the proof selector
-# (scripts/select_proofs.py). The full job runs every proof instead.
+# `full` job by name. Both jobs install experiments/requirements.txt, as the
+# source did (Sprint 1 Task C, master plan F2). The diff-coverage refusal gate and the proof selector were ported
+# 2026-11-28 (D4 option 1), with .coveragerc, scripts/refusal_coverage.py and
+# scripts/select_proofs.py.
 #
 # WHY THIS EXISTS. In the source repository, Sprint 8 shipped a bug where
 # RUNNING THE TEST SUITE overwrote the committed result file that every
@@ -30,37 +30,50 @@ on:
 # need to be in there and remove it ... Target is < 5 minutes").
 #
 #   test  every pull request push, draft or not. Every test except the red
-#         proofs (`-m "not proof and not slow"`). A red proof breaks a
-#         guarded file and reruns the guard's test in a nested pytest, which
-#         was most of the suite's time. It proves the guard CAN fail, which
-#         changes only when the guard or its test changes, so it does not
-#         need every push.
+#         proofs (`-m "not proof and not slow"`), then the diff-coverage
+#         refusal gate. A red proof breaks a guarded file and reruns the
+#         guard's test in a nested pytest, which was most of the suite's
+#         time. It proves the guard CAN fail, which changes only when the
+#         guard or its test changes, so it does not need every push.
+#         It ran on drafts only until PR 92's review: then a push after
+#         ready for review, the HEAD that is merged, skipped the gate.
 #   full  whenever the PR is not a draft (marked ready for review, and every
-#         push after that), and on demand (workflow_dispatch). Every test
-#         except `slow`, red proofs included, so a commit pushed after ready
-#         for review still runs them (PR 74 review).
+#         push after that), and on demand (workflow_dispatch). Every
+#         non-proof test, then the red proofs of the files the branch
+#         changed plus a rotating 5% sample (Sprint 31 D17), so a commit
+#         pushed after ready for review still runs them (PR 74 review).
 #         `check_ci_status.py --require-job full` reads it at Phase 7.
 #
 # `conftest.py` marks a proof from its source, so a new proof leaves the
 # push job and stays in the full job with nothing to remember.
+# `test_ci_workflow.py` fails if either job's selection changes.
 jobs:
   test:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    # 12 from the source's Sprint 31 (F177 change c): measuring coverage
+    # slows the tests. Not yet measured on this repository's runner.
     timeout-minutes: 12
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # diff-cover compares with origin/develop
 
+      # 3.14 matches the local venv (Sprint 1 D5 and D7, 2026-11-29). The
+      # pip cache keys on the requirements file (Sprint 1 Task C).
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: experiments/requirements.txt
 
-      # No requirements file exists yet. When experiments/requirements.txt
-      # is added, install it here first (`pip install -r ...`).
+      # experiments/requirements.txt (Sprint 1 Task C) holds the test
+      # packages and the project libraries; the local venv installs the
+      # same file. ruff is a lint tool, not a project dependency.
       - name: Install dependencies
         run: |
-          pip install pytest pytest-xdist
+          pip install -r experiments/requirements.txt
           pip install ruff
 
       # Lint is advisory: a style warning must not block an urgent fix.
@@ -71,9 +84,14 @@ jobs:
 
       # `slow` tests need raw challenge data CI does not have.
       # `--durations` prints the slowest tests, so the next cut is chosen
-      # from CI's own times.
+      # from CI's own times. pytest.ini's testpaths names experiments/src.
+      # COVERAGE_PROCESS_START makes every Python process measure itself
+      # (.coveragerc, F177 change c), the tests' subprocesses included.
       - name: Tests
-        run: pytest experiments/src -m "not proof and not slow" -q --durations=25
+        env:
+          COVERAGE_PROCESS_START: ${{ github.workspace }}/.coveragerc
+          COVERAGE_DATA_DIR: ${{ github.workspace }}
+        run: pytest -m "not proof and not slow" -q --durations=25
 
       # F78, Sprint 16. Until this step existed, every guard in the source
       # repository was WINDOWS-ONLY protection: the hooks were PowerShell and
@@ -127,29 +145,61 @@ jobs:
           fi
           echo "Working tree clean after the test run."
 
+      # F177 change c (Sprint 31 D8), narrowed by D16 option 1: a changed
+      # REFUSAL line (raise, a one-line `if bad: raise`, sys.exit,
+      # SystemExit, print("REFUSING ...")) in the evidence code, the
+      # scripts or the hooks that no test ran fails the job. Coverage is by
+      # branch (F194): `--branch-coverage` reports a line with a branch no
+      # test took, so a one-line refusal whose raise no test takes fails
+      # too, though its condition ran; every other untested changed line is
+      # listed and does not fail. It runs LAST, so its red cannot skip the
+      # guard and clean-tree steps above (it did on d2cb10a in the source).
+      - name: Diff coverage
+        run: |
+          coverage combine --keep -q
+          coverage xml -q -o coverage.xml
+          diff-cover coverage.xml --compare-branch=origin/develop --branch-coverage --format json:diff-cover.json --include 'experiments/src/*.py' 'scripts/*.py' '.claude/hooks/*.py'
+          python scripts/refusal_coverage.py diff-cover.json
+
   full:
     if: github.event_name == 'workflow_dispatch' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
+    # 20 in the source after Task L. Not yet measured here.
     timeout-minutes: 20
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # select_proofs.py compares with origin/develop
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: experiments/requirements.txt
 
-      # No requirements file exists yet; see the test job.
+      # The same file as the test job; it includes coverage and
+      # diff-cover, which test_refusal_coverage.py runs.
       - name: Install dependencies
-        run: pip install pytest pytest-xdist
+        run: pip install -r experiments/requirements.txt
 
-      # Proofs run here without -n: conftest.py refuses a proof inside an
-      # xdist worker. The junit report is written outside the checkout, so
-      # the clean-tree step still holds.
-      - name: Tests, red proofs included
-        run: pytest experiments/src -m "not slow" -q --durations=25 --junitxml=${{ runner.temp }}/ci-full.xml
+      # The junit reports give the test inventory its per-file CI times
+      # (source Sprint 31 Task B); they are uploaded even when a test fails.
+      # They are written outside the checkout, so the clean-tree step still
+      # holds.
+      - name: Tests
+        run: pytest -m "not proof and not slow" -q --durations=25 --junitxml=${{ runner.temp }}/ci-full.xml
 
-      - name: Keep the junit report
+      # Sprint 31 D17 option 1 (c): the red proofs of the files this branch
+      # changed (own test, named file), plus this sprint's 5% rotating
+      # sample, so every proof file runs at least once in 20 sprints. A
+      # proof tests its test, so it shows nothing new unless its files
+      # changed.
+      - name: Red proofs, selected and sampled
+        if: success() || failure()
+        run: python scripts/select_proofs.py --sample --run -- --junitxml=${{ runner.temp }}/ci-proofs.xml
+
+      - name: Keep the junit reports
         if: always()
         uses: actions/upload-artifact@v4
         with:

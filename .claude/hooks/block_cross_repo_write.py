@@ -36,6 +36,17 @@ Cmdlets are anchored to a command position for the same reason, so a quoted grep
 pattern cannot match.
 
 Reads are deliberately NOT blocked: cat, grep, git log, git show, Read.
+
+A DIRECTORY CHANGE INTO A SIBLING makes any later write in that command a
+cross-repository write, up to the next directory change (security review of
+this repository's seed commit, 2026-11-25: `cd <sibling> && echo x > f`
+passed every earlier check).
+
+KNOWN LIMIT: a script's own writes are invisible here. `python x.py` run
+inside a sibling, or a script that opens a sibling path itself, is not
+inspected; blocking every interpreter call would also block reading
+EvidenceBasedDB, which is allowed. This guard catches the accident, not a
+determined bypass; the standing rule in CLAUDE.md still applies to scripts.
 """
 from __future__ import annotations
 
@@ -147,7 +158,54 @@ def check_command(cmd: str) -> str | None:
             if (re.search(rf"cd\s+[\"']?[^\"';&|]*{r}", cmd, re.IGNORECASE) or
                     re.search(rf"git\s+-C\s+[\"']?[^\"';&|]*{r}", cmd, re.IGNORECASE)):
                 return f"A git write runs inside '{repo}':\n  {cmd}"
+
+        # ANY write after a directory change into the sibling, up to the next
+        # directory change. The checks above need the sibling's name in the
+        # write itself, so `cd <sibling> && echo x > notes.md` passed them
+        # (security review of this repository's seed commit, 2026-11-25).
+        for segment in _segments_inside(cmd, r):
+            if _writes(segment):
+                return (f"A write runs inside '{repo}' after a directory "
+                        f"change into it:\n  {cmd}")
     return None
+
+
+# A directory change: cd, pushd, Set-Location or its alias sl, at a command
+# position so a quoted grep pattern cannot match.
+CHDIR = re.compile(
+    r"(?:^|[;&|(]\s*)(?:cd|pushd|Set-Location|sl)\s+(?:-\w+\s+)?"
+    r"(\"[^\"]*\"|'[^']*'|[^\s;&|)]+)", re.IGNORECASE | re.MULTILINE)
+
+# Redirects that write nowhere: the null device and stream merges.
+NULL_REDIRECT = re.compile(
+    r"\d?>>?\s*(?:/dev/null|\$null|NUL\b)|\d?>&\d", re.IGNORECASE)
+
+GENERIC_WRITES = [
+    re.compile(r">", re.IGNORECASE),
+    re.compile(r"(?:^|[;&|]\s*)(?:cp|mv|rm|tee|touch|mkdir|rmdir|ln)\b",
+               re.IGNORECASE | re.MULTILINE),
+    re.compile(r"\bsed\s+-i", re.IGNORECASE),
+    re.compile(r"(?:^|[;&|]\s*)(?:Set-Content|Out-File|Add-Content|New-Item|"
+               r"Remove-Item|Copy-Item|Move-Item|Rename-Item)\b",
+               re.IGNORECASE | re.MULTILINE),
+    GIT_WRITE,
+]
+
+
+def _segments_inside(cmd: str, repo_re: str) -> list[str]:
+    """The parts of cmd that run with a forbidden repository as the cwd."""
+    changes = list(CHDIR.finditer(cmd))
+    out = []
+    for i, m in enumerate(changes):
+        if re.search(repo_re, m.group(1), re.IGNORECASE):
+            end = changes[i + 1].start() if i + 1 < len(changes) else len(cmd)
+            out.append(cmd[m.end():end])
+    return out
+
+
+def _writes(segment: str) -> bool:
+    segment = NULL_REDIRECT.sub(" ", segment)
+    return any(p.search(segment) for p in GENERIC_WRITES)
 
 
 def main() -> int:

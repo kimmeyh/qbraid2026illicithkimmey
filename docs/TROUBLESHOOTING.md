@@ -32,7 +32,7 @@ Measured instances: a `--force` grep that matched the comment saying the flag mu
 
 **Symptom: a source-scanning guard fails on a module that does not do what the guard says it does.** *(inherited)*
 The guard matched a call pattern as text, and the module named the call in a docstring or comment. CI ran red on eight commits.
-→ Scan code with comments and docstrings blanked, line numbers kept (hsbc-qfraud-phase2 `experiments/src/source_scan.py`, `code_text(src)`; port it with the first source-scan guard).
+→ Scan code with comments and docstrings blanked, line numbers kept (hsbc-qfraud-phase2's source_scan module under experiments/src, `code_text(src)`; port it with the first source-scan guard).
 
 **Symptom: a test skips instead of failing, and the suite reads green.** *(inherited)*
 "Could not check" rendering as "clean". A skip is legitimate only when the fixture is genuinely unavailable, and the message must say nothing was checked. `pytest.ini` sets `-rs` so every skip reason prints.
@@ -85,8 +85,8 @@ A here-string closer was indented. It must sit at column 0.
 ## Hooks
 
 **Symptom: EVERY Edit/Write (or every Bash) call is blocked right after `.claude/settings.json` changed.** (2026-11-24, this repository's setup)
-A hook registered in `settings.json` points at a file that does not exist. `python <missing file>` exits 2, which is the hook BLOCK code, so the missing hook blocks every matching tool call. Claude Code reloads `settings.json` live, so this bites in the same session.
-→ Register a hook only after its file exists; `experiments/src/test_hook_registration.py` checks every registered path. To recover, fix `settings.json` with a tool the broken matcher does not cover.
+A hook registered in `.claude/settings.json` points at a file that does not exist. `python <missing file>` exits 2, which is the hook BLOCK code, so the missing hook blocks every matching tool call. Claude Code reloads `.claude/settings.json` live, so this bites in the same session.
+→ Register a hook only after its file exists; `experiments/src/test_hook_registration.py` checks every registered path. To recover, fix `.claude/settings.json` with a tool the broken matcher does not cover.
 
 **Symptom: a reply is held back with "The closing footer line was typed, not generated".** *(inherited)*
 The reply ended with a status-footer line that no `status_footer.py` run in the same turn printed -- typed by hand, carried forward from an earlier turn, or edited after generation.

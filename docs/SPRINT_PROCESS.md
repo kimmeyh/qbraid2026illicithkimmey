@@ -14,6 +14,8 @@ develop   (integration + repository default; every sprint PR targets it)
 feature/YYYYMMDD_Sprint_N   (one branch per sprint; DRAFT PR from creation; ready only at Phase 7.7)
 ```
 
+**Pushes are automatic, in every phase** (team lead, 2026-11-29, Sprint 1). After a commit on the sprint branch, run the pre-push gate (`select_proofs.py --tests`, `docs/ENVIRONMENT.md`) and push. Do not ask first, and do not wait to be asked. `SPRINT_EXECUTION_WORKFLOW.md` rule 1 already puts pushes within standing approval inside the auto-advance window; this extends it to the phases before and after the window. It does not cover merges, `gh pr ready` before 7.7, force pushes, or pushes to `main` or `develop`. (In Sprint 1 Phase 1, a session held five commits locally because it read "push only when asked" into the rules, which never said that.)
+
 **Merges are team-lead-only, at every level**: Claude never merges any PR -- feature to develop included. Claude's responsibility ends at ready-for-review plus notification; the team lead merges and says when done.
 
 **Carry-forward (workflow 6.6):** on PR-merge notification, create the next sprint branch FROM the just-merged branch's head, never from develop; commit post-merge work there; never stash; recovery is cherry-pick. Sprint branches are never deleted. (ADR-0001; hook-enforced.)
@@ -45,8 +47,16 @@ Surface with the template phrasing; wait.
 
 | Sprint | Dates | Theme |
 |---|---|---|
-| 1 | TBD | TBD at Phase 1 backlog refinement |
+| 1 | 2026-11-24 to 2026-11-30 | Entry, Data and Split (F10, F1, F2, F11, F12, F14) |
+| 2 (planned) | 2026-12-01 | Classical baseline (F15; F12 and F14 done in Sprint 1) |
+| 3 (planned) | 2026-12-01 | Quantum approach ADR, simulator prototype, benchmark (F16, F17, F18) |
+| 4 (planned) | 2026-12-02 | Advantage argument, slide deck, roadmap (F19, F20, F21) |
+| 5 (planned) | 2026-12-02 | Judge README, pre-share review, submit (F22, F23, F24) |
 
-Challenge deadlines: TBD (record them here and in the master plan as soon as the challenge documents are read).
+Planned rows follow D8 option 2 (SPRINT_1_DECISIONS.md); each sprint's own Phase 1 refinement confirms its scope.
+
+Challenge deadlines (from `docs/challenge/challenge_page.txt`; the master plan's "Challenge facts" hold the full list):
+- Submission: **December 2, 2026, 11:59 PM CT** (December 3, 12:59 AM Eastern). Slides and a working prototype in a private GitHub repository shared with the judges; instructions are posted in the qBraid Discord (F10).
+- Quantum Developer Day, where the winning team presents: December 7, 2026.
 
 Keep this table reconciled with ALL_SPRINTS_MASTER_PLAN.md at every sprint close; the master plan wins on scope, this table only mirrors it.
