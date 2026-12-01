@@ -48,8 +48,18 @@ def test_a_boundary_timestamp_goes_to_the_later_split():
     assert set(split[ts == t1]) == {"validation"}
 
 
+def test_a_timestamp_at_t2_goes_to_test():
+    """Added 2026-11-30 (PR 8 review): the tie test above covers t1 only."""
+    ts = _ts([0, 1, 2, 3, 4, 5, 6, 7, 7, 8])  # 7 straddles the 80% point
+    t1, t2 = pdx.boundaries(ts)
+    split = pdx.assign(ts, t1, t2)
+    assert t2 == _ts([7])[0]
+    assert set(split[ts == t2]) == {"test"}
+
+
+# `ts` is the column `load` adds (PR 8 review).
 COLS = ["Timestamp", "From Bank", "Account", "To Bank", "Account.1",
-        "Amount Paid", "Is Laundering"]
+        "Amount Paid", "Is Laundering", "ts"]
 
 
 def test_account_ids_and_the_label_are_never_features():
@@ -58,6 +68,10 @@ def test_account_ids_and_the_label_are_never_features():
 
 def test_the_raw_timestamp_is_never_a_feature():
     assert "Timestamp" not in pdx.feature_columns(COLS)
+
+
+def test_the_parsed_timestamp_is_never_a_feature():
+    assert "ts" not in pdx.feature_columns(COLS)
 
 
 def test_too_few_rows_are_refused():
@@ -191,6 +205,12 @@ def test_the_split_rule_can_fail():
              "the first tail minute left out of the tail"),
             ("    if not TRANS.exists():\n", "    if False:\n",
              "test_a_missing_data_file_is_refused",
-             "a profile attempted without the data")]:
+             "a profile attempted without the data"),
+            ('    out[ts >= t2] = "test"\n', '    out[ts > t2] = "test"\n',
+             "test_a_timestamp_at_t2_goes_to_test",
+             "a t2 timestamp put in validation"),
+            ('DERIVED = ("ts",)\n', "DERIVED = ()\n",
+             "test_the_parsed_timestamp_is_never_a_feature",
+             "the parsed timestamp used as a feature")]:
         assert_can_fail([Mutation(MODULE, old, new, expect_occurrences=1)],
                         test(target), label)

@@ -89,12 +89,17 @@ def assign(ts: pd.Series, t1, t2) -> pd.Series:
 # model given the date would learn "late means illicit". Time enters only
 # through ordering and features computed from it.
 NOT_VALUES = (TIME, LABEL)
+# Columns `load` adds. `ts` is the raw timestamp parsed, so it is excluded
+# for the same reason (PR 8 review: `feature_columns(load().columns)` let
+# it through).
+DERIVED = ("ts",)
 
 
 def feature_columns(columns) -> list[str]:
-    """The raw columns a model may use as values: all but the account IDs,
-    the raw timestamp and the label."""
-    return [c for c in columns if c not in EXCLUDED and c not in NOT_VALUES]
+    """The columns a model may use as values: all but the account IDs, the
+    raw or parsed timestamp and the label. Accepts `load()`'s columns."""
+    return [c for c in columns
+            if c not in EXCLUDED and c not in NOT_VALUES and c not in DERIVED]
 
 
 def pattern_types(path: Path = PATTERNS) -> dict:
@@ -178,8 +183,7 @@ def profile(df: pd.DataFrame) -> dict:
         "distinct_to_banks": int(df["To Bank"].nunique()),
         # O9, O30: every column that never enters a model as a value.
         "excluded_features": list(EXCLUDED) + list(NOT_VALUES),
-        "feature_columns": feature_columns([c for c in df.columns
-                                            if c != "ts"]),
+        "feature_columns": feature_columns(df.columns),
     }
 
 

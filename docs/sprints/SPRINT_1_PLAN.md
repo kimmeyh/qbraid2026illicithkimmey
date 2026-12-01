@@ -3,7 +3,7 @@
 **Sprint**: 1
 **Branch**: `feature/20261124_Sprint_1`
 **Scope**: D8 option 2 (team lead, 2026-11-30): F10, F1, F2, F11, F12, F14. Defined scope: nothing else is in this sprint (`docs/SPRINT_PLANNING.md` "Defined-scope rule").
-**Status**: DRAFT, awaiting team-lead approval (Phase 3.7).
+**Status**: APPROVED by the team lead 2026-11-30 (Phase 3.7), "as amended"; executed; Manual Validation answered 2026-11-30.
 
 ## Objective
 

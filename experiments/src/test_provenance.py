@@ -214,3 +214,9 @@ def test_each_field_and_refusal_can_fail():
                               "        if False:\n", expect_occurrences=1)],
                     test("test_a_file_that_reads_back_wrong_is_refused"),
                     "a garbled temporary file put in place")
+    # PR 8 review: this refusal had a test but no proof.
+    assert_can_fail([Mutation(PROV, "    if not isinstance(run_id, str) or "
+                              "not RUN_ID.fullmatch(run_id):\n",
+                              "    if False:\n", expect_occurrences=1)],
+                    test("test_a_malformed_run_id_is_refused"),
+                    "a malformed run id")

@@ -129,6 +129,13 @@ CASES = [
      {"tool_name": "PowerShell",
       "tool_input": {"command": f"Set-Location '{HERE}/{OTHER}'; "
                                 "Set-Content -Path a.txt -Value x"}}),
+    # PR 8 Copilot review: a cd after && or || is a directory change too.
+    ("cd into a sibling after &&, then a redirect", BLOCK,
+     {"tool_name": "Bash",
+      "tool_input": {"command": f"true && cd {HERE}/{SIBLING} && echo x > f"}}),
+    ("cd into a sibling after ||, then touch", BLOCK,
+     {"tool_name": "Bash",
+      "tool_input": {"command": f"false || cd {HERE}/{SIBLING} || touch f"}}),
     ("quoted cd into a sibling then rm", BLOCK,
      {"tool_name": "Bash",
       "tool_input": {"command": f'cd "{HERE}/{SIBLING}" && rm -f old.md'}}),

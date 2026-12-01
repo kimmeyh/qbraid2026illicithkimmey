@@ -115,6 +115,7 @@ Refined 2026-11-30 (Sprint 1 Phase 1). The deadline (December 2, 11:59 PM CT) re
 - Platform: dataset (IBM AML, HI-Small)
 - Graph features (fan-in, fan-out, degree, simple cycles, time-windowed counts) plus a gradient-boosted classifier; report minority-class F1 and PR-AUC on the F14 test split. The dataset paper's best HI-Small minority F1 was 63.23 (GFP+XGBoost; EDB: altman-baseline-f1-far-below-perfect-no-ceiling), which places this baseline. Reuse hsbc-qfraud-phase2's baseline harness where it fits (read on request).
 - This is the classical pipeline the quantum part augments; the challenge's "hybrid" framing needs it.
+- Before the first scored result is written: `provenance.write_result` refuses a scored result that lacks confusion counts at both operating points (0.5 and the validation-chosen threshold) on both test sets (full test and test without the tail), as `docs/PROTOCOL_SPLIT.md` section 4 requires; one test per missing point and set, each proven red. (Sprint 1 PR 8 review: today's check is narrower.)
 - Depends on: F14, F12.
 
 **F16. Quantum approach decision, ADR (~45m) Priority 44**
