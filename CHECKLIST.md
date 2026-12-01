@@ -8,12 +8,12 @@ Challenge: 2026 Quantum Applications Hackathon (qBraid, NQAC, Polsky Center), Ch
 
 ## Deadline
 
-- [ ] Submit by **December 2, 2026, 11:59 PM CT** (December 3, 12:59 AM Eastern). Submission instructions are posted in the qBraid Discord (Task A, F10).
+- [ ] Submit by **December 2, 2026, 11:59 PM CT** (December 3, 12:59 AM Eastern). Submission instructions are posted in the qBraid Discord; the team lead posts them here before submission (Task A item A3, deferred by the team lead 2026-11-30).
 
 ## Deliverables
 
-- [ ] **Slide deck, 5 to 8 slides** that (a) proposes an application approach to the selected problem, (b) justifies why a quantum or quantum-AI hybrid approach offers potential advantage over classical methods, and (c) sets out a research roadmap: how the approach will be developed, validated and scaled. Draft outline: `docs/slides/OUTLINE_DRAFT.md`. Cards: F19, F20, F21. Format: PENDING the Discord instructions (Task A).
-- [ ] **Application prototype in a private GitHub repository**, shared with the judges. This repository is private (`docs/SPRINT_PROCESS.md`). Cards: F15, F17, F22. Sharing method: PENDING the Discord instructions (Task A).
+- [ ] **Slide deck, 5 to 8 slides** that (a) proposes an application approach to the selected problem, (b) justifies why a quantum or quantum-AI hybrid approach offers potential advantage over classical methods, and (c) sets out a research roadmap: how the approach will be developed, validated and scaled. Draft outline: `docs/slides/OUTLINE_DRAFT.md`. Cards: F19, F20, F21. Format: PENDING the Discord instructions (A3, before submission).
+- [ ] **Application prototype in a private GitHub repository**, shared with the judges. This repository is private (`docs/SPRINT_PROCESS.md`). Cards: F15, F17, F22. Sharing method: PENDING the Discord instructions (A3, before submission).
 - [ ] Benchmarking results that show application performance: optional ("welcome but not required"). Card: F18.
 
 ## Judging questions (each deliverable is checked against all three)
@@ -24,12 +24,12 @@ Challenge: 2026 Quantum Applications Hackathon (qBraid, NQAC, Polsky Center), Ch
 
 ## Eligibility and submission requirements
 
-- [ ] The lead entrant is a quantum startup, pre-seed through Series C, and a legal entity. Team partners (academia, students, other companies) are allowed. PENDING the team lead (Task A, F10).
-- [ ] Every team member registered on the qBraid Discord (#hackathon-registration, private form per member). PENDING the team lead (Task A).
-- [ ] One person posted the team: name, members and GitHub usernames. PENDING the team lead (Task A).
+- [x] The lead entrant is a quantum startup, pre-seed through Series C, and a legal entity. Team partners (academia, students, other companies) are allowed. Confirmed by the team lead 2026-11-30 (Task A, F10).
+- [x] Every team member registered on the qBraid Discord (#hackathon-registration, private form per member). Done, team lead 2026-11-30.
+- [x] One person posted the team: name, members and GitHub usernames. Done, team lead 2026-11-30.
 - [ ] One challenge only, one proposal: Challenge 3.
 - [ ] The judges can view the solution for grading; the team keeps its IP.
-- [ ] qBraid credits: opt in or not. PENDING the team lead (Task A); recorded in `docs/ENVIRONMENT.md` "Quantum providers and metered resources".
+- [x] qBraid credits: OPT IN (team lead 2026-11-30, Task A); recorded in `docs/ENVIRONMENT.md` "Quantum providers and metered resources".
 
 ## Data
 

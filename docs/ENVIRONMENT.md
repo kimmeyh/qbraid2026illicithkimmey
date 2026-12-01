@@ -60,7 +60,7 @@ So a test run is:
 
 Every metered run stops for approval with its call count and expected cost stated (Criterion H, `docs/SPRINT_STOPPING_CRITERIA.md`). Credentials never live in the repository (ADR-0002).
 
-- **Provider offered by the challenge**: qBraid. Teams can opt in to qBraid licenses and credits for QPUs, GPUs and CPUs (challenge page). Whether this entry opts in: PENDING the team lead (Sprint 1 Task A, F10). Until an opt-in is recorded here, no qBraid credit pool exists for this entry and no metered run is planned (F25 is on HOLD).
+- **Provider offered by the challenge**: qBraid. Teams can opt in to qBraid licenses and credits for QPUs, GPUs and CPUs (challenge page). This entry OPTS IN (team lead, 2026-11-30, Sprint 1 Task A, F10). The credit amount is not known yet; it is recorded here when qBraid grants it. The opt-in is not approval to run: every metered run still stops for approval per block (Criterion H). F25 stays on HOLD until F18 shows a result worth a hardware check.
 - **SDK and simulator**: chosen by the F16 ADR (Sprint 3), and added to `experiments/requirements.txt` by that card. Simulator runs on this machine are not metered.
 - **Default device**: none; set when the F16 ADR names one and the opt-in exists.
 - **Data source credentials**: the Kaggle CLI reads the team lead's local Kaggle credentials (outside the repository; never read by Claude). Kaggle downloads are not metered.

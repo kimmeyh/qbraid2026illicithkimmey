@@ -4,6 +4,8 @@
 
 ## 2026-11-30
 
+- Sprint 1 Manual Validation answers recorded (Tasks A and B, F10 and F1, #2 and #3): the lead entrant is eligible; Discord registration and the team post are done; the entry opts in to qBraid credits (`docs/ENVIRONMENT.md`; Criterion H unchanged); the split protocol and the data license are confirmed. The submission instructions (A3) are deferred by the team lead to before submission; `CHECKLIST.md` keeps the slide format and judge-sharing method PENDING.
+
 - PR 8 review (CI, second time): the diff-coverage gate failed `9fd05fa` on three untested refusals added this sprint: `provenance.write_result`'s TypeError for a value JSON cannot hold and its read-back OSError, and `profile_data.main`'s refusal when the raw file is absent. Each now has a test, proven red. The per-term rule asked for these in the commits that added them; the miss goes to the retrospective. Test inventory regenerated from the Phase 5 local runs. CI's first full-job run (`workflow_dispatch`, 2026-11-30) took about 3.5 minutes, 37 proofs included, against its 20-minute limit.
 
 - Sprint 1 Task B (F1, #3), the part that does not wait on Task A: `CHECKLIST.md` lists the deadline, both deliverables, the three judging questions, the eligibility and registration items and the data; `docs/SPRINT_PROCESS.md` "Sprint calendar" has the deadline and the planned Sprints 2 to 5; `docs/ENVIRONMENT.md` "Quantum providers and metered resources" records qBraid as the offered provider, no opt-in yet and no metered run planned. The items marked PENDING wait on the team lead's Task A answers.

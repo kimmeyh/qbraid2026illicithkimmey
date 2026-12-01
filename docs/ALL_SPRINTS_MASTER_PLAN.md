@@ -183,7 +183,7 @@ Refined 2026-11-30 (Sprint 1 Phase 1). The deadline (December 2, 11:59 PM CT) re
 - Phase: Experiments
 - Platform: quantum device (via qBraid credits)
 - One small, approved block of the F17 component on hardware, with call count and expected cost stated before the run (Criterion H).
-- Trigger: the team lead opts in to qBraid credits (F10) and F18 shows a result worth a hardware check.
+- Trigger: the team lead opts in to qBraid credits (F10; done, opted in 2026-11-30) and F18 shows a result worth a hardware check.
 
 **F26. Quantum Developer Day presentation (~unknown) Priority HOLD**
 - Phase: External

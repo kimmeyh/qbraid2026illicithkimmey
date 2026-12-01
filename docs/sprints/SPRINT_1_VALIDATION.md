@@ -15,6 +15,15 @@
    - Bank IDs stay in as features (the authors excluded only account IDs), and every baseline is also scored without them.
 6. **Spot-check the data manifest.** Open `D:\Data\Harold\github\qbraid2026illicithkimmey\data\MANIFEST.md`. Confirm the source and the license (CDLA-Sharing-1.0) are acceptable for a judged entry.
 
+## Answers (team lead, 2026-11-30)
+
+`a1. yes a2. done a3. will post at a later time, before submission a4. opt in a5. ok a6. ok`
+
+- A1: the lead entrant is eligible. A2: registration and the team post are done.
+- A3: deferred by the team lead; the submission instructions are posted before submission. `CHECKLIST.md` keeps the slide format and the judge-sharing method PENDING until then.
+- A4: opt in to qBraid credits, recorded in `docs/ENVIRONMENT.md`. Criterion H still applies to every metered run.
+- A5: the split protocol is confirmed as written. A6: the data source and license are confirmed.
+
 ## For information (no action needed)
 
 ### Acceptance criteria, walked line by line
