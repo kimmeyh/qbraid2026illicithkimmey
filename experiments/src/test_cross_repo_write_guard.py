@@ -118,6 +118,39 @@ CASES = [
      {"tool_name": "Bash",
       "tool_input": {"command": f"cat {HERE}/{PHASE2}/.claude/hooks/hooklib.py"}}),
 
+    # --- 2026-11-25 security review: writes after a cd into a sibling ------
+    ("redirect after cd into a sibling", BLOCK,
+     {"tool_name": "Bash",
+      "tool_input": {"command": f"cd {HERE}/{SIBLING} && echo x > notes.md"}}),
+    ("touch after pushd into a sibling", BLOCK,
+     {"tool_name": "Bash",
+      "tool_input": {"command": f"pushd {HERE}/{PHASE2} && touch x.md"}}),
+    ("Set-Content after Set-Location into a sibling", BLOCK,
+     {"tool_name": "PowerShell",
+      "tool_input": {"command": f"Set-Location '{HERE}/{OTHER}'; "
+                                "Set-Content -Path a.txt -Value x"}}),
+    # PR 8 Copilot review: a cd after && or || is a directory change too.
+    ("cd into a sibling after &&, then a redirect", BLOCK,
+     {"tool_name": "Bash",
+      "tool_input": {"command": f"true && cd {HERE}/{SIBLING} && echo x > f"}}),
+    ("cd into a sibling after ||, then touch", BLOCK,
+     {"tool_name": "Bash",
+      "tool_input": {"command": f"false || cd {HERE}/{SIBLING} || touch f"}}),
+    ("quoted cd into a sibling then rm", BLOCK,
+     {"tool_name": "Bash",
+      "tool_input": {"command": f'cd "{HERE}/{SIBLING}" && rm -f old.md'}}),
+    ("read in a sibling with stderr to the null device", ALLOW,
+     {"tool_name": "Bash",
+      "tool_input": {"command": f"cd {HERE}/{SIBLING} && ls docs 2>/dev/null"
+                                " && git log -3 2>&1"}}),
+    ("cd into a sibling, read, cd back here, write here", ALLOW,
+     {"tool_name": "Bash",
+      "tool_input": {"command": f"cd {HERE}/{SIBLING} && ls; "
+                                f"cd {HERE}/{THIS} && echo x > notes.md"}}),
+    ("pipe from a sibling into a grep", ALLOW,
+     {"tool_name": "Bash",
+      "tool_input": {"command": f"cd {HERE}/{PHASE2} && git ls-files | wc -l"}}),
+
     # --- must ALLOW: reading a sibling --------------------------------------
     ("cat a sibling file", ALLOW,
      {"tool_name": "Bash",

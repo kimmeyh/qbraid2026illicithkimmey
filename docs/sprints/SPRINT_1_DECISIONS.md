@@ -43,7 +43,88 @@ Each decision is written here in full before it is shown. A decision shown again
 
 **Recommendation.** Option 1. D removes the CI timeout risk, and E records design rules (leakage, splits, single metrics) that are cheaper to adopt before the first experiment than after.
 
-**Answer.** (pending)
+**Answer.** "d2/ a" (team lead, 2026-11-25). The options were numbered 1 to 3, so "a" has two readings: group A only (option 3), or the first option (option 1, all groups). Group A is in both, so it was done first: `edb_query.py`, `verify_claim.py`, their tests and `docs/EDB_PROPOSALS.md`. Groups B to E wait for D4.
+
+## D4. Which reading of the D2 answer "a" (2026-11-25)
+
+**What.** The D2 answer "a" maps to two different scopes. Group A is done. The rest depends on which was meant.
+
+**Why it matters.** The two readings differ by about 40 files and 70 to 100 minutes. Groups B to E are listed in full under D2 above.
+
+**Options.**
+
+1. "a" meant option 1: port groups B, C, D and E now. Kind: Prevention. Cost: about 70 to 100 minutes, about 40 files.
+2. "a" meant group A only: stop here. B to E stay on the master plan (F3, F4, F8 and new ADR candidates in `docs/adr/README.md`). Kind: Workaround (CI keeps running every proof). Cost: about 5 minutes to record them.
+
+**Recommendation.** Option 1, for the reasons under D2.
+
+**Answer.** 1 (team lead, 2026-11-28). Groups B, C, D and E are ported on `feature/20261124_Sprint_1`.
+
+## D5. Where the diff-coverage test packages are installed (2026-11-28)
+
+**What.** The ported `experiments/src/test_refusal_coverage.py` runs `coverage` and `diff-cover`. CI installs both (`coverage>=7.17`, `diff-cover>=11.0`, the source's pins). This machine's interpreter, `C:\python312`, has `coverage` 7.9.2 and no `diff-cover`, so one test in that file fails locally. `.coveragerc`'s `patch = subprocess` is also not read by 7.9.2: measured, it prints `CoverageWarning: Unrecognized option '[run] patch='`. This repository has no venv yet (master plan F2).
+
+**Why it matters.** The ported `.githooks/pre-push` refuses a push whose tree no passing `scripts/select_proofs.py --tests` run tested. This branch's first push selects `test_refusal_coverage.py`, because the file is new. While the test fails locally, the gate refuses that push. This is one of three push blockers. The other two are the test inventory document, which Claude generates after the full suite run, and the untracked file in D6. Another session was running pytest on `C:\python312` when this was written.
+
+**Options.**
+
+1. Create `.venv` in this repository with `C:\python312\python.exe -m venv .venv`. Install `pytest>=8.0`, `pytest-xdist>=3.8`, `coverage>=7.17` and `diff-cover>=11.0` into it. Record `.venv\Scripts\python.exe` as the interpreter in `docs/ENVIRONMENT.md`. F2 keeps the requirements file and the project libraries. Kind: Prevention (this repository's tools stop depending on a shared interpreter). Cost: about 5 minutes, 1 doc.
+2. Install `diff-cover>=11.0` and upgrade `coverage` to 7.17 or later in `C:\python312`. Kind: Workaround (it changes a shared interpreter, which other repositories and sessions use). Cost: about 2 minutes, no files.
+3. Install nothing. `test_refusal_coverage.py` fails locally, and the pre-push gate refuses this branch's first push until F2. Kind: Workaround. Cost: 0 minutes now.
+
+**Recommendation.** Option 1. It is the first step of F2, it leaves the shared interpreter alone, and it removes one of the three push blockers.
+
+**Changed since written (2026-11-29).** The test inventory blocker is gone: `docs/testing/F180_TEST_INVENTORY.md` was generated and committed in `f588737`. Two push blockers remain: this decision and D6.
+
+**Answer.** 1, with Python 3.14 (team lead, 2026-11-29): the venv is made from `C:\Python314\python.exe`, not `C:\python312`.
+
+## D6. The untracked challenge file at the root (2026-11-28)
+
+**What.** `Link to 2026 Quantum Applications H.txt` appeared untracked at the repository root after 2026-11-25. Its first lines hold the qBraid 2026 Quantum Applications Hackathon page link and the team lead's notes on the chosen challenge (Challenge 3). It is the input to master plan F1. Claude has read only its first 600 characters.
+
+**Why it matters.** `scripts/select_proofs.py --tests` refuses to record a run while any file other than `.claude/sprint_status.json` is changed or untracked. So while this file stays untracked, the pre-push gate refuses every push. Each option below ends that state. The file is the team lead's, so where it goes is their choice.
+
+**Options.**
+
+1. Commit it unchanged at the root, under its current name. Kind: Prevention. Cost: about 1 minute.
+2. Move it to `docs/challenge/challenge_page.txt` and commit it there. F1 cites it at that path. Kind: Prevention (a path with no spaces for commands). Cost: about 1 minute.
+3. Add its exact name to `.gitignore`. It stays on this machine only, and F1 cannot cite it. Kind: Workaround. Cost: about 1 minute.
+
+**Recommendation.** Option 2. The repository is private, the pre-commit scan checks the file, and F1 and later sprints can cite a stable path.
+
+**Answer.** 2 (team lead, 2026-11-29). Done: moved, and cited from master plan F1.
+
+## D7. Which Python version CI runs (2026-11-29)
+
+**What.** D5 was answered with Python 3.14 for the local venv. `.github/workflows/ci.yml` runs `python-version: "3.12"` in both jobs. `docs/ENVIRONMENT.md` says a green CI run and a green local run are the same run, and with two versions that is not true.
+
+**Why it matters.** A test that passes on 3.14 and fails on 3.12, or the reverse, reads as a CI-only or local-only defect. In hsbc-qfraud-phase2, a gap between CI and local runs kept CI red for all of Sprint 18. The fix is cheapest now, before the first push and before any library is pinned (F2).
+
+**Options.**
+
+1. Change `python-version` to `"3.14"` in both CI jobs, and change the `ENVIRONMENT.md` CI line to match. Kind: Prevention (one version everywhere). Cost: about 3 minutes, 2 files. Risk: a 3.14 wheel may be missing for a library F2 adds later; F2 finds that out at install time.
+2. Keep CI on 3.12, and record in `ENVIRONMENT.md` that local is 3.14 and CI is 3.12. Kind: Workaround. Cost: about 2 minutes, 1 file.
+3. Run both CI jobs on 3.12 and 3.14 (a version matrix). Kind: Prevention. Cost: about 5 minutes, 2 files, and double the CI minutes on every push.
+
+**Recommendation.** Option 1. It gives one version locally and in CI at no extra CI cost, and F2 can change both together if a library needs it.
+
+**Answer.** 1 (team lead, 2026-11-29). Done: both CI jobs and `docs/ENVIRONMENT.md` name 3.14.
+
+## D8. Sprint 1 scope (2026-11-30)
+
+**What.** Phase 1 refinement is done; the backlog is in `docs/ALL_SPRINTS_MASTER_PLAN.md` (committed in `33ed62a`). The team lead selects the Sprint 1 items. Submissions are due December 2, 11:59 PM CT (December 3, 12:59 AM Eastern), about 72 hours after this was written.
+
+**Why it matters.** The two deliverables (a 5 to 8 slide deck and a working prototype) sit behind F10, F11, F14 and F15. The total estimate for F10 to F24 is about 815 minutes (13.6 hours) before calibration; the inherited rows ran at about 0.5 to 0.7 of estimate, so about 7 to 10 hours of work, plus each sprint's process overhead. Five sprints of 1 to 2 hours fit before the deadline only if each one starts soon after the last closes. F10 is first because eligibility (a startup legal entity as lead entrant) is the one fact that can end the entry.
+
+**Options.**
+
+1. Sprint 1 = F10, F1, F2, F11 (about 110 minutes estimated). Sprint 2 = F12, F14, F15; Sprint 3 = F16, F17, F18; Sprint 4 = F19, F20, F21; Sprint 5 = F22, F23, F24. Kind: Prevention (eligibility and data are settled before any experiment). Cost: about 110 minutes, 1 to 2 hours actual.
+2. Sprint 1 = F10, F1, F2, F11, F12, F14 (about 200 minutes estimated), so Sprint 1 ends with the data profiled and the split committed. Later sprints as option 1, without F12 and F14. Kind: Prevention. Cost: about 200 minutes, over the 1 to 2 hour sprint target.
+3. Sprint 1 = F10, F11, F14, F15 (about 185 minutes estimated): straight to data and the classical baseline; F1 and F2 move to Sprint 2. Kind: Workaround (libraries are installed by hand until F2, and CI and local runs can differ). Cost: about 185 minutes.
+
+**Recommendation.** Option 1. It fits the 1 to 2 hour sprint target, settles the entry risk first, and Sprint 2 starts on data that is already in place.
+
+**Answer.** 2 (team lead, 2026-11-30). Sprint 1 = F10, F1, F2, F11, F12, F14.
 
 ## D3. First commit and push (2026-11-25)
 
@@ -59,4 +140,4 @@ Each decision is written here in full before it is shown. A decision shown again
 
 **Recommendation.** Option 1. The repository is private, the scan hook is active, and a baseline makes the D2 diff reviewable.
 
-**Answer.** (pending)
+**Answer.** 1 (team lead, 2026-11-25). Done: commit `6c1c293` on `main` (76 files, every entry accounted for, the pre-commit scan passed), `main` and `develop` pushed, `develop` set as the GitHub default branch (confirmed with `gh repo view`).

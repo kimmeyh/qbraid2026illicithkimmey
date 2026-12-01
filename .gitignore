@@ -24,6 +24,13 @@ credentials.json
 # metered hardware time to regenerate TRACKED, with a negation and a reason.
 # ---------------------------------------------------------------------------
 
+# Raw IBM AML data (Sprint 1 Task D, F11): hundreds of MB, downloaded from
+# Kaggle, re-downloadable, and traced by data/MANIFEST.md (tracked), which
+# records each file's source, license, size and SHA-256.
+data/raw/*
+# Derived split files (F14): regenerated from the raw data by the protocol.
+data/processed/*
+
 # Non-public material. 0*.txt: team-lead working files. CLAUDE.md says commit
 # but NEVER read them, so their contents are never inspected -- which is
 # exactly why segmenting beats reviewing (source F40, Sprint 10).
@@ -60,3 +67,12 @@ credentials.json
 .coverage
 .coverage.*
 coverage.xml
+
+# Files written while the pre-push gate runs (hsbc-qfraud-phase2 Sprint 34
+# i2). The gate refuses a dirty tree and does not count a run whose tree
+# changed; ignored files are not seen, so drafts and notes go here and are
+# moved into place after the run.
+/wip/
+
+# diff-cover report written by CI's push job; never tracked.
+diff-cover.json

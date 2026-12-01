@@ -1,0 +1,19 @@
+# Project dependencies (master plan F2, Sprint 1 Task C). Python 3.14
+# (Sprint 1 D5, D7). Both CI jobs and the local venv install from this file
+# (docs/ENVIRONMENT.md), so a CI run and a local run use the same libraries.
+# A library is added by the card that first uses it: gradient boosting at
+# F15, the quantum SDK at F16. provenance.versions() records each name here
+# in every result file. Floors are the versions installed and tested on
+# 2026-11-30; each has a Python 3.14 wheel.
+
+# Tests (CI's pins, carried from hsbc-qfraud-phase2).
+pytest>=8.0
+pytest-xdist>=3.8
+coverage>=7.17
+diff-cover>=11.0
+
+# Data (F11, F14).
+numpy>=2.5
+pandas>=3.1
+pyarrow>=26.0
+networkx>=3.7
