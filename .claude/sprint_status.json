@@ -3,7 +3,7 @@
     "number": 1,
     "name": "Entry, Data and Split",
     "branch": "feature/20261124_Sprint_1",
-    "status": "phase_6_finalize_pr",
+    "status": "phase_7_retrospective",
     "plan_doc": "docs/sprints/SPRINT_1_PLAN.md",
     "pr": 8,
     "plan_approved": true,
@@ -24,7 +24,8 @@
       "E": 26,
       "F": 62,
       "R2": 4,
-      "B": 8
+      "B": 8,
+      "R3": 2
     },
     "task_started": {
       "S1": "2026-11-25T02:13:45-05:00",
@@ -69,7 +70,8 @@
       "E": "gaps over 30 min and pauses subtracted",
       "F": "gaps over 30 min and pauses subtracted",
       "R2": "gaps over 30 min and pauses subtracted",
-      "B": "gaps over 30 min and pauses subtracted"
+      "B": "gaps over 30 min and pauses subtracted",
+      "R3": "no activity logged during the task: elapsed less pauses; check the activity hook; under a fifth of its 30-minute estimate: check the timer, the parallel tasks and the activity log before using it"
     },
     "task_elapsed": {
       "S1": 3,
@@ -79,7 +81,8 @@
       "E": 26,
       "F": 62,
       "R2": 4,
-      "B": 216
+      "B": 216,
+      "R3": 2
     },
     "task_estimates": {
       "C": 30,
@@ -115,5 +118,5 @@
     "main_merge_pr": null,
     "docs_triad_complete": false
   },
-  "updated": "2026-11-30"
+  "updated": "2026-12-01"
 }
