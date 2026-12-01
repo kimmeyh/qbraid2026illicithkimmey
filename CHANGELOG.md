@@ -4,6 +4,8 @@
 
 ## 2026-12-01
 
+- Sprint 1 delivery cycle and Sprint 2 backlog refinement: PR #8 merged to develop and PR #9 develop to main; the Sprint 2 branch was created from the Sprint 1 branch (6.6). Pass 1 pruned the shipped cards (F10, F1, F2, F11, F12, F14) and F13, whose full-job time was measured on 2026-11-30. Pass 2 marked F3's trigger reached (`data_profile.json`), cleared dependencies on shipped cards, re-estimated F15 at about 110 minutes from Sprint 1's actuals, and wrote the Sprint 2 scope decision (`docs/sprints/SPRINT_2_DECISIONS.md` D1).
+
 - Sprint 1 retrospective (`docs/sprints/SPRINT_1_RETROSPECTIVE.md`): the team lead's feedback recorded verbatim, the Development Team feedback, the review findings by class, and items i1 to i8 with the team lead's disposition. i1 to i6 are skipped and tracked in the master plan's new "Tracked, not scheduled" list; i7 (Sprint 2 scope) is decided at Sprint 2 backlog refinement; i8 records categories 13, 14 and 16 as no issues. Step 7: `docs/VELOCITY_LOG.md` has its first rows for this repository (R3's timer figure is marked wrong); the master plan's Last Completed Sprint names Sprint 1, and its challenge facts now state the credits opt-in and the data license. `CHECKLIST.md` was walked; Sprint 1 completes no deliverable item, so it is unchanged.
 
 ## 2026-11-30

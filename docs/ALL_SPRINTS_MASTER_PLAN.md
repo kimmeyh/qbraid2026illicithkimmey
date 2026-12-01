@@ -28,7 +28,7 @@ Structure adapted 2026-11-24 from hsbc-qfraud-phase2's ALL_SPRINTS_MASTER_PLAN.m
 
 ## Last Completed Sprint
 
-**Sprint 1, Entry, Data and Split** (F10, F1, F2, F11, F12, F14), PR #8, retrospective 2026-12-01 (`docs/sprints/SPRINT_1_RETROSPECTIVE.md`). Merge is the team lead's action. The summary doc is created at Sprint 2 planning (3.2.1); shipped cards are pruned from the list below at 8.2.
+**Sprint 1, Entry, Data and Split** (F10, F1, F2, F11, F12, F14), PR #8 merged to develop, PR #9 merged develop to main (2026-12-01); retrospective `docs/sprints/SPRINT_1_RETROSPECTIVE.md`. The summary doc is created at Sprint 2 planning (3.2.1). Shipped cards pruned at 8.2 (2026-12-01), and F13 with them: CI's full job measured about 3.5 minutes against its 20-minute limit (CHANGELOG 2026-11-30).
 
 ## Tracked, not scheduled (Sprint 1 retrospective)
 
@@ -41,102 +41,54 @@ Option e, "skip for this sprint, but track it, in case it recurs" (team lead, 20
 - i5. Push at task boundaries, not after every fix (11 gate runs in Sprint 1).
 - i6. Repository-relative paths in committed documents (2 Copilot findings, PR 8). F23's pre-share review does not check for local paths today.
 
-Sprint 2 scope (Sprint 1 retrospective i7): decided at Sprint 2 backlog refinement. Options recorded there: F15 and F16 together, F15 alone, or F15, F16 and F21.
+Sprint 2 scope (Sprint 1 retrospective i7): asked at Sprint 2 backlog refinement as `docs/sprints/SPRINT_2_DECISIONS.md` D1.
 
 ## Next Sprint Candidates
 
-**Sprint 1 selection** (D8 option 2, team lead, 2026-11-30): F10, F1, F2, F11, F12, F14. Plan: `docs/sprints/SPRINT_1_PLAN.md`.
+**Sprint 2 selection**: pending `docs/sprints/SPRINT_2_DECISIONS.md` D1 (recommended: F15 and F16).
 
-Refined 2026-11-30 (Sprint 1 Phase 1). The deadline (December 2, 11:59 PM CT) reorders everything: items that produce the two deliverables come first, and process items that guard evidence come only where a deliverable needs them. Estimates use the inherited hsbc-qfraud-phase2 rows in `docs/VELOCITY_LOG.md` (docs and tooling ran at about 0.5 to 0.7 of estimate there); the experiment cards are `[no-history]` for this dataset.
+Refined 2026-12-01 (Sprint 2 Phase 1): Sprint 1's cards pruned, F13 closed as measured, dependencies on shipped cards cleared, F15 re-estimated from Sprint 1's actuals. First refined 2026-11-30 (Sprint 1 Phase 1). The deadline (December 2, 11:59 PM CT) reorders everything: items that produce the two deliverables come first, and process items that guard evidence come only where a deliverable needs them. Estimates use the inherited hsbc-qfraud-phase2 rows in `docs/VELOCITY_LOG.md` (docs and tooling ran at about 0.5 to 0.7 of estimate there); the experiment cards are `[no-history]` for this dataset.
 
 ### Foundations
-
-**F10. Entry eligibility, registration and submission instructions (~20m) Priority 10**
-- Phase: Foundations
-- Platform: docs
-- Team-lead actions: confirm the lead entrant is an eligible startup (a legal entity, pre-seed to Series C); register on the qBraid Discord (#hackathon-registration form, then the team post with members and GitHub usernames); read the posted submission instructions; get the judges' GitHub accounts or the sharing method; decide whether to opt in to qBraid credits. Claude records the answers in `CHECKLIST.md` and the facts above.
-- This prevents building an entry that cannot be submitted. Eligibility is the one fact that can end the entry.
-- Depends on: the team lead (Discord access).
-
-**F1. Record the challenge facts in the ledger documents (~30m) Priority 12**
-- Phase: Foundations
-- Platform: docs
-- The facts above were read at the Sprint 1 refinement. Remaining: `CHECKLIST.md` deliverables and eligibility items, the sprint calendar to the deadline in `docs/SPRINT_PROCESS.md`, and the metered-resource section of `docs/ENVIRONMENT.md`.
-- This enables every later estimate and Criterion H.
-- Depends on: F10 for the submission instructions and credits.
-
-**F2. Requirements file and CI install from it (~30m) Priority 14**
-- Phase: Foundations
-- Platform: N/A
-- The venv exists (Python 3.14, Sprint 1 D5). Create `experiments/requirements.txt` with the test packages and the project libraries (data, gradient boosting, a graph library, and the quantum SDK chosen at F16, added there), and switch both CI jobs and `docs/ENVIRONMENT.md` to install from it.
-- This prevents a CI run and a local run using different libraries.
-- Depends on: none for the first libraries; F16 adds the quantum SDK.
-
-**F11. Get the IBM AML dataset and record it (~30m) Priority 16**
-- Phase: Foundations
-- Platform: dataset (IBM Transactions for AML)
-- Download the smallest high-illicit file set first (HI-Small) into a gitignored data folder; record its source URL, license, file sizes and SHA-256 in a committed manifest. The download may need a Kaggle account (team-lead action if so; Claude never reads `.env`).
-- This enables every experiment; the manifest prevents a result that no one can trace to its input.
-- Depends on: none.
-
-**F12. Minimum results provenance, F6 part 1 (~45m) Priority 20**
-- Phase: Foundations
-- Platform: N/A
-- A small `write_result` that stamps every result file with generator, git commit, clean-tree flag, seeds and library versions, and records confusion counts at the stated operating points, with one test per required field, each proven red. The rest of F6 stays below.
-- This is the standing rule "every reported number originates in a committed results file"; without it the slides cannot cite a number.
-- Depends on: F2.
-
-**F13. Measure CI's full-job time and fit the limit (~30m) Priority 30**
-- Phase: Foundations
-- Platform: N/A
-- The full job's 20-minute limit is not measured here, and locally the 35 proofs took about 96 minutes on a loaded machine. Measure it on the first ready-for-review run (or a `workflow_dispatch` run), then raise the limit or narrow the selection, with the measured time in the commit.
-- This prevents a red CI at Phase 7.7 that blocks the close-out on a timeout, not a defect.
-- Depends on: a draft PR (Sprint 1 Phase 3).
 
 **F3. Evidence-immutability guard in the root conftest.py (~45m) Priority 90**
 - Phase: Foundations
 - Platform: N/A
 - Port hsbc-qfraud-phase2's root `conftest.py` session guard (hashes committed evidence before and after every pytest session) and CI's clean-tree step, pointed at this repository's results folder.
-- Trigger: the first committed result file (F15). Prevents a test silently rewriting evidence. Lower than the deliverables because CI's clean-tree step already catches the same defect at push time.
-- Depends on: F12.
+- Trigger: the first committed result file. Reached in Sprint 1 (`experiments/results/data_profile.json`, refinement 2026-12-01). Prevents a test silently rewriting evidence. Lower than the deliverables because CI's clean-tree step already catches the same defect at push time.
+- Depends on: none (F12 shipped in Sprint 1).
 
 **F6. Results store, provenance and outcome records, part 2 (~75m) Priority 100**
 - Phase: Foundations
 - Platform: N/A
 - After F12: the results-store ADR, resumable runs (`provenance.start`), per-row score hashes (`outcome_record.py`), `device_store.py` (never resend a metered call), and their required-block tests, ported from hsbc-qfraud-phase2.
 - `device_store.py` moves up to the front of the queue if F25 (a metered hardware run) leaves HOLD.
-- Depends on: F12.
+- Depends on: none (F12 shipped in Sprint 1).
 
 **F7. Learning documents and their guard (~60m) Priority 110**
 - Phase: Foundations
 - Platform: docs
 - Create `docs/learning/` with the three reader-level documents (laymen, ML expert, QC expert) in the hsbc-qfraud-phase2 format, and port `test_learning_docs.py`. EvidenceBasedDB tools were ported 2026-11-25 (SPRINT_1_DECISIONS D2 group A), so only the documents and their guard remain.
 - Not a deliverable; F19 and F20 reuse the same evidence.
-- Depends on: F1.
+- Depends on: none (F1 shipped in Sprint 1).
 
 ### Experiments
 
-**F14. Data profile, split and leakage protocol (~45m) Priority 40**
-- Phase: Experiments
-- Platform: dataset (IBM AML, HI-Small)
-- Profile row count, illicit rate, time span and the laundering pattern types; fix a temporal train, validation and test split; exclude account IDs from the features, as the dataset authors did (EDB: altman-account-ids-excluded-leakage-guard). Commit the protocol before any score is seen.
-- This prevents a leaked or tuned-on-test score reaching the slides.
-- Depends on: F11, F2.
-
-**F15. Classical baseline with graph features (~90m) Priority 42**
+**F15. Classical baseline with graph features (~110m) Priority 42** `[no-history]`
 - Phase: Experiments
 - Platform: dataset (IBM AML, HI-Small)
 - Graph features (fan-in, fan-out, degree, simple cycles, time-windowed counts) plus a gradient-boosted classifier; report minority-class F1 and PR-AUC on the F14 test split. The dataset paper's best HI-Small minority F1 was 63.23 (GFP+XGBoost; EDB: altman-baseline-f1-far-below-perfect-no-ceiling), which places this baseline. Reuse hsbc-qfraud-phase2's baseline harness where it fits (read on request).
 - This is the classical pipeline the quantum part augments; the challenge's "hybrid" framing needs it.
 - Before the first scored result is written: `provenance.write_result` refuses a scored result that lacks confusion counts at both operating points (0.5 and the validation-chosen threshold) on both test sets (full test and test without the tail), as `docs/PROTOCOL_SPLIT.md` section 4 requires; one test per missing point and set, each proven red. (Sprint 1 PR 8 review: today's check is narrower.)
-- Depends on: F14, F12.
+- Estimate, refined 2026-12-01: about 20m for the `write_result` check (Sprint 1 code cards ran 0.58 to 0.63 of estimate) plus 90m for the baseline. The baseline is `[no-history]`: Sprint 1's only analysis card on this dataset (F14) ran 1.38 of its estimate, and the graph-feature runtime on 5,078,345 rows is not measured. Timebox the cycle features; if they exceed it, ship the baseline without them and say so.
+- Depends on: none (F14 and F12 shipped in Sprint 1).
 
 **F16. Quantum approach decision, ADR (~45m) Priority 44**
 - Phase: Experiments
 - Platform: docs
 - Compare the challenge's three lanes against the evidence and choose one: (a) a quantum classifier for rare events; (b) a quantum generative model that adds scarce positives; (c) quantum optimization that finds suspicious subgraph patterns. Evidence to weigh: a quantum kernel blended with classical baselines on a public fraud benchmark gave no complementary signal (EDB: qubit-lab-baf-fraud-no-complementary-signal); quantum feature selection gave a small accuracy gain and equal AUC on an under-sampled subset (EDB: fraud-qsvm-feature-selection-vs-classical-features); an end-to-end advantage for finance ML is unproven (EDB: herman-end-to-end-quantum-advantage-for-finance-unproven). Name the SDK and simulator.
 - The judges score a plausible advantage argument, so the choice drives the slides more than the score does.
-- Depends on: F14 (the problem sizes the data allows).
+- Depends on: none (F14 shipped in Sprint 1; `experiments/results/data_profile.json` gives the problem sizes). Can run in parallel with F15.
 
 **F17. Quantum component prototype on a simulator (~120m) Priority 50** `[no-history]`
 - Phase: Experiments
@@ -148,7 +100,7 @@ Refined 2026-11-30 (Sprint 1 Phase 1). The deadline (December 2, 11:59 PM CT) re
 - Phase: Experiments
 - Platform: simulator, dataset
 - The same split, seeds and operating points for F15 and F17; confusion counts at the stated operating points and an interval for the difference. Benchmarks are optional for the judges, so a null result is reported as one, not hidden.
-- Depends on: F17, F12.
+- Depends on: F17.
 
 ### Write-up
 
@@ -162,7 +114,7 @@ Refined 2026-11-30 (Sprint 1 Phase 1). The deadline (December 2, 11:59 PM CT) re
 - Phase: Write-up
 - Platform: docs
 - Approach, quantum advantage (F19), real-world impact for high-value payments, research roadmap (F21), and the prototype and results. Format per the Discord instructions (F10). Every number traced to a committed result file.
-- Depends on: F19, F21, F10.
+- Depends on: F19, F21; the submission instructions (Sprint 1 Task A item A3, which the team lead posts before submission) for the format.
 
 **F21. Research roadmap: develop, validate, scale (~30m) Priority 64**
 - Phase: Write-up
@@ -189,7 +141,7 @@ Refined 2026-11-30 (Sprint 1 Phase 1). The deadline (December 2, 11:59 PM CT) re
 - Phase: Finalize
 - Platform: docs
 - Per the Discord instructions: submit the slides, give the judges read access to this repository, record the submitted file hashes, and add a protected tag for the submitted commit to `block_frozen_history_rewrite.py`. Sharing and submitting are outward-facing: each step waits for the team lead's go-ahead.
-- Depends on: F23, F10.
+- Depends on: F23; the submission instructions (A3).
 
 ### HOLD Items (trigger not reached yet)
 
