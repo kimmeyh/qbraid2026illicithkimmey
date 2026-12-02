@@ -23,7 +23,8 @@
     },
     "task_started": {
       "A": "2026-12-01T23:19:05-05:00",
-      "B": "2026-12-01T23:22:03-05:00"
+      "B": "2026-12-01T23:22:03-05:00",
+      "C": "2026-12-01T23:44:05-05:00"
     },
     "task_issues": {
       "A": [
@@ -54,7 +55,8 @@
     "review_task": null,
     "task_estimates": {
       "A": 45,
-      "B": 110
+      "B": 110,
+      "C": 120
     },
     "task_actual_method": {
       "A": "gaps over 30 min and pauses subtracted; under a fifth of its 45-minute estimate: check the timer, the parallel tasks and the activity log before using it",

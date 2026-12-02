@@ -78,4 +78,4 @@ Each decision is written here in full before it is shown. A decision shown again
 
 **Recommendation.** Option 1. It is the only lane with a measurable comparison against a fair classical control inside the F17 timebox, and the ADR keeps the optimization lane for the roadmap (F21).
 
-**Answer.** Pending.
+**Answer.** 1 (team lead, 2026-12-01, verbatim: "d5. 1"). ADR-0014 accepted; F17 builds on it.

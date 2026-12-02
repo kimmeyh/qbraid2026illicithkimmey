@@ -33,7 +33,7 @@ Adopted from the hsbc-qfraud-phase2 ADR system (itself from spamfilter-multi) wi
 | [0011](0011-pdf-rendering-toolchain.md) | PDF rendering toolchain (from hsbc-qfraud-phase2 ADR-0012) | Proposed | 2026-11-28 |
 | [0012](0012-fact-database.md) | Evidence Based DB: storage, schema and repository boundary (from hsbc-qfraud-phase2 ADR-0014; live copy EvidenceBasedDB ADR-0004) | Proposed | 2026-11-28 |
 | [0013](0013-reference-library.md) | Reference-paper library with retrieval (from hsbc-qfraud-phase2 ADR-0015; live copy EvidenceBasedDB ADR-0005) | Proposed | 2026-11-28 |
-| [0014](0014-quantum-approach.md) | Quantum approach: a quantum-kernel second stage that re-scores the baseline's alerts (F16) | Proposed | 2026-12-01 |
+| [0014](0014-quantum-approach.md) | Quantum approach: a quantum-kernel second stage that re-scores the baseline's alerts (F16) | Accepted | 2026-12-01 |
 
 ADR-0003 to ADR-0013 were ported on 2026-11-28 (SPRINT_1_DECISIONS D2 group E, D4). Each is **Proposed** here, not adopted, until this challenge's code implements it. Each opens with a porting note: the rationale and every file, commit and sprint it names are hsbc-qfraud-phase2's, kept as the evidence for the rule. When one is adopted, write a new Accepted ADR that supersedes it with this repository's paths, rather than editing it (the immutability rule above applies once Accepted). ADR-0012 and ADR-0013 are reference copies: the live decisions are in EvidenceBasedDB, and changes go there through `docs/EDB_PROPOSALS.md`.
 

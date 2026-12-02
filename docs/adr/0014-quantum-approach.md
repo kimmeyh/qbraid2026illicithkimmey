@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed (written 2026-12-01, Sprint 2 Task A, master plan F16). Awaiting the team lead's approval before F17 is built (Sprint 2 D2 option 1).
+Accepted by the team lead 2026-12-01 (Sprint 2 D5 option 1). Written 2026-12-01, Sprint 2 Task A, master plan F16.
 
 ## Date
 
