@@ -242,8 +242,8 @@ def test_each_field_and_refusal_can_fail():
                               expect_occurrences=1)],
                     test("test_another_runs_result_is_refused_without_a_reason"),
                     "another run's result replaced with no reason")
-    assert_can_fail([Mutation(PROV, "        elif run_id not in _ISSUED:\n",
-                              "        elif False:\n", expect_occurrences=1)],
+    assert_can_fail([Mutation(PROV, "            if run_id not in _ISSUED:\n",
+                              "            if False:\n", expect_occurrences=1)],
                     test("test_a_copied_run_id_is_refused"),
                     "a copied run id")
     assert_can_fail([Mutation(PROV, "    if replace is not None and not "

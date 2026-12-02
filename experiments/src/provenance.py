@@ -5,9 +5,10 @@ PORTED 2026-11-30 from hsbc-qfraud-phase2 `experiments/phase2/src/provenance.py`
 Kept: the `provenance` block (generator, its commit, whether the generator
 file matched that commit, seeds, library versions), the run id, the refusal
 to replace another run's result unless the call states why, and the
-read-back check before the result takes its place. Left for F6 part 2:
-`start`, `run_id_for` and resumable runs. The field names are the source's,
-so the later port lines up.
+read-back check before the result takes its place. Ported 2026-12-02 (F6
+part 2, Sprint 2 Task G): `start`, `run_id_for` and resumable runs, which
+record the number of resumes and any later commit. The field names are the
+source's. ADR-0015 records the store's shape.
 
 Added here (standing rule, CLAUDE.md): a result that holds a test score
 carries its confusion counts at the stated operating points. `write_result`
@@ -106,6 +107,89 @@ def new_run_id() -> str:
     return rid
 
 
+def sidecar(path) -> Path:
+    """Where `run_id_for` keeps a result's run id: `<result>.run_id`,
+    gitignored, plain text (the id, then one line per resume)."""
+    path = Path(path)
+    return path.with_name(path.name + ".run_id")
+
+
+def run_id_for(path, resume: bool = False) -> str:
+    """The run's id for the result at `path`, kept in its sidecar so a
+    resume in a new process is the same run. A start makes a new id and
+    writes the sidecar before any result exists; a resume reads it back,
+    refusing when there is no sidecar, and adds a line."""
+    side = sidecar(path)
+    if not resume:
+        rid = new_run_id()
+        side.parent.mkdir(parents=True, exist_ok=True)
+        side.write_text(rid + "\n", encoding="utf-8", newline="\n")
+        return rid
+    if not side.exists():
+        raise FileNotFoundError(f"{side.name} not found: no started run to "
+                                "resume; start with resume=False")
+    lines = side.read_text(encoding="utf-8").splitlines()
+    rid = lines[0].strip() if lines else ""
+    if not RUN_ID.fullmatch(rid):
+        raise ValueError(f"{side.name} does not start with a run id")
+    with side.open("a", encoding="utf-8", newline="\n") as f:
+        f.write("resumed\n")
+    _ISSUED.add(rid)
+    return rid
+
+
+def _first_line(path: Path) -> str | None:
+    if not path.exists():
+        return None
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return lines[0].strip() if lines else ""
+
+
+def start(path, resumable: bool = True,
+          replace: str | None = None) -> tuple[str, bool]:
+    """A run's id and whether it resumes, decided before any work.
+
+    No result at `path`: a new run (sidecar written when `resumable`). A
+    result there resumes only when it is not `complete` and its recorded
+    run id is the sidecar's. Any other result there is refused now, with
+    nothing computed. `replace`, a stated reason, starts a new run over a
+    recorded result; the same reason must then go to `write_result`."""
+    path = Path(path)
+    if replace is not None:
+        if not str(replace).strip():
+            raise ValueError("replace must state why the recorded result goes")
+        return new_run_id(), False
+    if path.exists():
+        try:
+            old = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError:
+            old = None
+        old_run = (old.get("provenance") or {}).get("run_id") \
+            if isinstance(old, dict) else None
+        complete = isinstance(old, dict) and old.get("complete") is True
+        if resumable and not complete and old_run \
+                and _first_line(sidecar(path)) == old_run:
+            return run_id_for(path, resume=True), True
+        state = "a complete result" if complete else "a recorded result"
+        raise FileExistsError(
+            f"{path.name} holds {state} from run {old_run or '(no run id)'} "
+            "that this run cannot resume; nothing was computed. Write to "
+            "another path, or replace it deliberately (replace=)")
+    if resumable:
+        return run_id_for(path), False
+    return new_run_id(), False
+
+
+def _resumes(path, run_id: str) -> int:
+    side = sidecar(path)
+    if not side.exists():
+        return 0
+    lines = side.read_text(encoding="utf-8").splitlines()
+    if not lines or lines[0].strip() != run_id:
+        return 0
+    return sum(1 for ln in lines[1:] if ln.strip() == "resumed")
+
+
 def confusion_problems(doc: dict) -> list[str]:
     """Why a scored document lacks its confusion counts; empty when it
     has them or holds no test score."""
@@ -164,6 +248,9 @@ def write_result(path, doc: dict, generator, seeds, run_id: str,
                          + "; ".join(missing))
     block = record(generator, seeds)
     block["run_id"] = run_id
+    resumes = _resumes(path, run_id)
+    if resumes:
+        block["resumed"] = resumes
     if path.exists():
         try:
             old = json.loads(path.read_text(encoding="utf-8"))
@@ -179,10 +266,29 @@ def write_result(path, doc: dict, generator, seeds, run_id: str,
                     "replace it")
             block["replaces"] = {"reason": str(replace),
                                  "previous_run_id": old_run}
-        elif run_id not in _ISSUED:
-            raise FileExistsError(
-                f"{path.name} holds run {run_id}, and this process did not "
-                "make that id")
+        else:
+            if run_id not in _ISSUED:
+                raise FileExistsError(
+                    f"{path.name} holds run {run_id}, and this process did "
+                    "not make or resume that id; resume a run with "
+                    "run_id_for(path, resume=True)")
+            prior = old.get("provenance") or {}
+            if "replaces" in prior:
+                block["replaces"] = prior["replaces"]
+            # The run's first commit stays the block's commit; a resume at
+            # another commit is added to `later_commits`, so a result built
+            # under two commits says so.
+            later = list(prior.get("later_commits", []))
+            now_at = {"generator_commit": block["generator_commit"],
+                      "generator_clean": block["generator_clean"]}
+            if "generator_commit" in prior:
+                first = {"generator_commit": prior["generator_commit"],
+                         "generator_clean": prior.get("generator_clean")}
+                if now_at != first and now_at not in later:
+                    later.append(now_at)
+                block.update(first)
+            if later:
+                block["later_commits"] = later
     out = {**doc, "provenance": block}
     text = json.dumps(out, indent=1, default=_plain) + "\n"
     path.parent.mkdir(parents=True, exist_ok=True)

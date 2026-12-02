@@ -4,7 +4,7 @@
 
 ## Status
 
-**Proposed here** (ported 2026-11-28 from hsbc-qfraud-phase2 ADR-0008; not adopted until this challenge's code implements it). Status in the source: Accepted
+**Superseded by ADR-0015** (2026-12-02, Sprint 2 D3 option 1: one file per result, not this single store). Was: Proposed here (ported 2026-11-28 from hsbc-qfraud-phase2 ADR-0008). Status in the source: Accepted
 
 ## Date
 
