@@ -4,6 +4,7 @@
 
 ## 2026-12-01
 
+- Sprint 2 Task B (F15, #11), part 3: `experiments/results/baseline_f15.json`, the first scored result, from the clean generator at `8fa7e6e`; per-row scores in `data/processed/f15_scores.parquet` (gitignored), with their SHA-256 in the result, hand-built until F6 ports `outcome_record`.
 - Sprint 2 Task B (F15, #11), part 2: `experiments/src/baseline.py`, the classical baseline. Causal graph features (counts, distinct counterparties and 24-hour windows before each row, the reverse payment, a closed 3-cycle) and train-only bank counts; XGBoost with fixed hyperparameters; threshold chosen on validation; two arms (with and without bank features) and two seeds. `test_baseline.py` checks each feature family against a known frame, shows later transactions never change earlier features, and proves each rule red. The tests found a pair-key collision before any run; fixed. `xgboost` and `scikit-learn` added to `experiments/requirements.txt`.
 - Sprint 2 Task B (F15, #11), part 1: `provenance.write_result` refuses a scored result unless its `confusion` block holds both test sets (`test`, `test_without_tail`) at both operating points (`t=0.5`, `t=validation`), before the first scored result exists. One test per missing set and point, each proven red; `docs/PROTOCOL_SPLIT.md` section 4 states the check.
 

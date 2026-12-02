@@ -18,7 +18,8 @@
       17
     ],
     "task_actuals": {
-      "A": 3
+      "A": 3,
+      "B": 12
     },
     "task_started": {
       "A": "2026-12-01T23:19:05-05:00",
@@ -56,10 +57,12 @@
       "B": 110
     },
     "task_actual_method": {
-      "A": "gaps over 30 min and pauses subtracted; under a fifth of its 45-minute estimate: check the timer, the parallel tasks and the activity log before using it"
+      "A": "gaps over 30 min and pauses subtracted; under a fifth of its 45-minute estimate: check the timer, the parallel tasks and the activity log before using it",
+      "B": "gaps over 30 min and pauses subtracted; under a fifth of its 110-minute estimate: check the timer, the parallel tasks and the activity log before using it"
     },
     "task_elapsed": {
-      "A": 3
+      "A": 3,
+      "B": 12
     }
   },
   "last_completed_sprint": {

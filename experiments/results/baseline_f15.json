@@ -1,0 +1,386 @@
+{
+ "card": "F15",
+ "protocol": "docs/PROTOCOL_SPLIT.md",
+ "model": "XGBoost",
+ "params": {
+  "n_estimators": 400,
+  "max_depth": 8,
+  "learning_rate": 0.1,
+  "subsample": 0.8,
+  "colsample_bytree": 0.8,
+  "tree_method": "hist",
+  "eval_metric": "aucpr",
+  "n_jobs": -1
+ },
+ "reported_arm": "with_bank_features/seed0",
+ "test_metrics": {
+  "test": {
+   "f1_at_0.5": 0.552361,
+   "f1_at_validation_threshold": 0.564551,
+   "pr_auc": 0.574627,
+   "rows": 1015882,
+   "illicit": 1798
+  },
+  "test_without_tail": {
+   "f1_at_0.5": 0.423475,
+   "f1_at_validation_threshold": 0.425594,
+   "pr_auc": 0.399339,
+   "rows": 1014774,
+   "illicit": 1143
+  }
+ },
+ "confusion": {
+  "test": {
+   "t=0.5": {
+    "tp": 778,
+    "fp": 241,
+    "tn": 1013843,
+    "fn": 1020
+   },
+   "t=validation": {
+    "tp": 903,
+    "fp": 498,
+    "tn": 1013586,
+    "fn": 895
+   }
+  },
+  "test_without_tail": {
+   "t=0.5": {
+    "tp": 368,
+    "fp": 227,
+    "tn": 1013404,
+    "fn": 775
+   },
+   "t=validation": {
+    "tp": 439,
+    "fp": 481,
+    "tn": 1013150,
+    "fn": 704
+   }
+  }
+ },
+ "arms": {
+  "with_bank_features/seed0": {
+   "features": [
+    "log_amount_paid",
+    "log_amount_received",
+    "same_currency",
+    "payment_format",
+    "payment_currency",
+    "receiving_currency",
+    "self_transfer",
+    "src_out_prior",
+    "src_in_prior",
+    "dst_in_prior",
+    "dst_out_prior",
+    "src_out_24h",
+    "dst_in_24h",
+    "src_distinct_receivers_prior",
+    "dst_distinct_senders_prior",
+    "pair_prior",
+    "reverse_pair_prior",
+    "closes_3_cycle",
+    "from_bank_train_rows",
+    "to_bank_train_rows",
+    "same_bank"
+   ],
+   "seed": 0,
+   "validation_threshold": 0.29448869824409485,
+   "validation_f1_at_threshold": 0.525084,
+   "test_metrics": {
+    "test": {
+     "f1_at_0.5": 0.552361,
+     "f1_at_validation_threshold": 0.564551,
+     "pr_auc": 0.574627,
+     "rows": 1015882,
+     "illicit": 1798
+    },
+    "test_without_tail": {
+     "f1_at_0.5": 0.423475,
+     "f1_at_validation_threshold": 0.425594,
+     "pr_auc": 0.399339,
+     "rows": 1014774,
+     "illicit": 1143
+    }
+   },
+   "confusion": {
+    "test": {
+     "t=0.5": {
+      "tp": 778,
+      "fp": 241,
+      "tn": 1013843,
+      "fn": 1020
+     },
+     "t=validation": {
+      "tp": 903,
+      "fp": 498,
+      "tn": 1013586,
+      "fn": 895
+     }
+    },
+    "test_without_tail": {
+     "t=0.5": {
+      "tp": 368,
+      "fp": 227,
+      "tn": 1013404,
+      "fn": 775
+     },
+     "t=validation": {
+      "tp": 439,
+      "fp": 481,
+      "tn": 1013150,
+      "fn": 704
+     }
+    }
+   }
+  },
+  "with_bank_features/seed1": {
+   "features": [
+    "log_amount_paid",
+    "log_amount_received",
+    "same_currency",
+    "payment_format",
+    "payment_currency",
+    "receiving_currency",
+    "self_transfer",
+    "src_out_prior",
+    "src_in_prior",
+    "dst_in_prior",
+    "dst_out_prior",
+    "src_out_24h",
+    "dst_in_24h",
+    "src_distinct_receivers_prior",
+    "dst_distinct_senders_prior",
+    "pair_prior",
+    "reverse_pair_prior",
+    "closes_3_cycle",
+    "from_bank_train_rows",
+    "to_bank_train_rows",
+    "same_bank"
+   ],
+   "seed": 1,
+   "validation_threshold": 0.27546778321266174,
+   "validation_f1_at_threshold": 0.514884,
+   "test_metrics": {
+    "test": {
+     "f1_at_0.5": 0.560028,
+     "f1_at_validation_threshold": 0.578248,
+     "pr_auc": 0.58585,
+     "rows": 1015882,
+     "illicit": 1798
+    },
+    "test_without_tail": {
+     "f1_at_0.5": 0.414112,
+     "f1_at_validation_threshold": 0.431978,
+     "pr_auc": 0.406191,
+     "rows": 1014774,
+     "illicit": 1143
+    }
+   },
+   "confusion": {
+    "test": {
+     "t=0.5": {
+      "tp": 793,
+      "fp": 241,
+      "tn": 1013843,
+      "fn": 1005
+     },
+     "t=validation": {
+      "tp": 957,
+      "fp": 555,
+      "tn": 1013529,
+      "fn": 841
+     }
+    },
+    "test_without_tail": {
+     "t=0.5": {
+      "tp": 358,
+      "fp": 228,
+      "tn": 1013403,
+      "fn": 785
+     },
+     "t=validation": {
+      "tp": 462,
+      "fp": 534,
+      "tn": 1013097,
+      "fn": 681
+     }
+    }
+   }
+  },
+  "without_bank_features/seed0": {
+   "features": [
+    "log_amount_paid",
+    "log_amount_received",
+    "same_currency",
+    "payment_format",
+    "payment_currency",
+    "receiving_currency",
+    "self_transfer",
+    "src_out_prior",
+    "src_in_prior",
+    "dst_in_prior",
+    "dst_out_prior",
+    "src_out_24h",
+    "dst_in_24h",
+    "src_distinct_receivers_prior",
+    "dst_distinct_senders_prior",
+    "pair_prior",
+    "reverse_pair_prior",
+    "closes_3_cycle"
+   ],
+   "seed": 0,
+   "validation_threshold": 0.33772212266921997,
+   "validation_f1_at_threshold": 0.517419,
+   "test_metrics": {
+    "test": {
+     "f1_at_0.5": 0.560167,
+     "f1_at_validation_threshold": 0.566181,
+     "pr_auc": 0.576933,
+     "rows": 1015882,
+     "illicit": 1798
+    },
+    "test_without_tail": {
+     "f1_at_0.5": 0.4161,
+     "f1_at_validation_threshold": 0.412351,
+     "pr_auc": 0.397805,
+     "rows": 1014774,
+     "illicit": 1143
+    }
+   },
+   "confusion": {
+    "test": {
+     "t=0.5": {
+      "tp": 803,
+      "fp": 266,
+      "tn": 1013818,
+      "fn": 995
+     },
+     "t=validation": {
+      "tp": 894,
+      "fp": 466,
+      "tn": 1013618,
+      "fn": 904
+     }
+    },
+    "test_without_tail": {
+     "t=0.5": {
+      "tp": 367,
+      "fp": 254,
+      "tn": 1013377,
+      "fn": 776
+     },
+     "t=validation": {
+      "tp": 414,
+      "fp": 451,
+      "tn": 1013180,
+      "fn": 729
+     }
+    }
+   }
+  },
+  "without_bank_features/seed1": {
+   "features": [
+    "log_amount_paid",
+    "log_amount_received",
+    "same_currency",
+    "payment_format",
+    "payment_currency",
+    "receiving_currency",
+    "self_transfer",
+    "src_out_prior",
+    "src_in_prior",
+    "dst_in_prior",
+    "dst_out_prior",
+    "src_out_24h",
+    "dst_in_24h",
+    "src_distinct_receivers_prior",
+    "dst_distinct_senders_prior",
+    "pair_prior",
+    "reverse_pair_prior",
+    "closes_3_cycle"
+   ],
+   "seed": 1,
+   "validation_threshold": 0.2708692252635956,
+   "validation_f1_at_threshold": 0.502943,
+   "test_metrics": {
+    "test": {
+     "f1_at_0.5": 0.569948,
+     "f1_at_validation_threshold": 0.57681,
+     "pr_auc": 0.589815,
+     "rows": 1015882,
+     "illicit": 1798
+    },
+    "test_without_tail": {
+     "f1_at_0.5": 0.422472,
+     "f1_at_validation_threshold": 0.425474,
+     "pr_auc": 0.406958,
+     "rows": 1014774,
+     "illicit": 1143
+    }
+   },
+   "confusion": {
+    "test": {
+     "t=0.5": {
+      "tp": 825,
+      "fp": 272,
+      "tn": 1013812,
+      "fn": 973
+     },
+     "t=validation": {
+      "tp": 980,
+      "fp": 620,
+      "tn": 1013464,
+      "fn": 818
+     }
+    },
+    "test_without_tail": {
+     "t=0.5": {
+      "tp": 376,
+      "fp": 261,
+      "tn": 1013370,
+      "fn": 767
+     },
+     "t=validation": {
+      "tp": 471,
+      "fp": 600,
+      "tn": 1013031,
+      "fn": 672
+     }
+    }
+   }
+  }
+ },
+ "per_row_scores": {
+  "path": "data/processed/f15_scores.parquet",
+  "sha256": "92cb6fac20248b06d095022d7f5ad95f7aada5c040895d6916bd72a68d215818",
+  "rows": 5078345,
+  "note": "hand-built until F6 ports outcome_record (CLAUDE.md)"
+ },
+ "context": "best HI-Small minority F1 in the dataset paper: 63.23 (EDB: altman-baseline-f1-far-below-perfect-no-ceiling)",
+ "runtime_seconds": 165,
+ "provenance": {
+  "generator": "experiments/src/baseline.py",
+  "generator_commit": "8fa7e6e8efb930c66c2006c5fb7a0e3989c7e570",
+  "generator_clean": true,
+  "seeds": [
+   0,
+   1
+  ],
+  "versions": {
+   "python": "3.14.10",
+   "pytest": "9.2.0",
+   "pytest-xdist": "3.8.0",
+   "coverage": "7.18.0",
+   "diff-cover": "11.0.5",
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "pyarrow": "26.0.1",
+   "networkx": "3.7",
+   "xgboost": "3.4.1",
+   "scikit-learn": "1.9.1"
+  },
+  "written_utc": "2026-12-02T04:32:52+00:00",
+  "run_id": "3d170cdbb00c466a97657839c200939b"
+ }
+}
