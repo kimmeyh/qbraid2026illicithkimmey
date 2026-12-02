@@ -28,7 +28,8 @@
       "F": 21,
       "G": 22,
       "H": 13,
-      "I": 25
+      "I": 25,
+      "J": 10
     },
     "task_started": {
       "A": "2026-12-01T23:19:05-05:00",
@@ -96,7 +97,8 @@
       "F": "gaps over 30 min and pauses subtracted",
       "G": "gaps over 30 min and pauses subtracted",
       "H": "gaps over 30 min and pauses subtracted",
-      "I": "gaps over 30 min and pauses subtracted"
+      "I": "gaps over 30 min and pauses subtracted",
+      "J": "gaps over 30 min and pauses subtracted"
     },
     "task_elapsed": {
       "A": 3,
@@ -107,7 +109,8 @@
       "F": 21,
       "G": 22,
       "H": 13,
-      "I": 25
+      "I": 25,
+      "J": 10
     },
     "task_parallel": {
       "D": [
