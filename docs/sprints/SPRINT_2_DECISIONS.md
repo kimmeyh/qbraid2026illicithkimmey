@@ -31,7 +31,7 @@ Each decision is written here in full before it is shown. A decision shown again
 
 **Recommendation.** Option 1. The ADR-first rule exists for exactly this case, and the wait overlaps F15, so it costs no sprint time.
 
-**Answer.** Pending.
+**Answer.** 1 (team lead, 2026-12-01). The team lead's full reply to D2, D3 and D4, verbatim: "d2. 1 d3. 1 d4. 1 no time limit, no warning, no question, just keep going """Claude raises a Class 3 question at the end of E if the time left is short"""". Read as the plan approval (Phase 3.7).
 
 ## D3. The shape of the results store for F6 (2026-12-01)
 
@@ -46,7 +46,7 @@ Each decision is written here in full before it is shown. A decision shown again
 
 **Recommendation.** Option 1. Per-file results already work and are cited. The single store's main benefit in hsbc-qfraud-phase2 was hundreds of rows across many runs, and this entry will have a handful of result files before the deadline.
 
-**Answer.** Pending.
+**Answer.** 1 (team lead, 2026-12-01; verbatim reply under D2).
 
 ## D4. Sprint 2 scope against the time left (2026-12-01, 11:00 PM Eastern)
 
@@ -62,4 +62,4 @@ Each decision is written here in full before it is shown. A decision shown again
 
 **Recommendation.** Option 3. It keeps the most buffer, puts a sprint boundary (review and merge) between the evidence and the deck that cites it, and gives the Discord instructions (A3) time to arrive before the deck is built. Option 2 saves one sprint's overhead but builds the deck before the format is known.
 
-**Answer.** Pending.
+**Answer.** 1, amended by the team lead (2026-12-01; verbatim reply under D2): the selected scope is kept, and the quoted part of option 1, "Claude raises a Class 3 question at the end of E if the time left is short", is struck: "no time limit, no warning, no question, just keep going". Claude executes A to H in order without a time-based question.

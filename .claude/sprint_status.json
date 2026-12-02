@@ -3,10 +3,10 @@
     "number": 2,
     "name": "Baseline, Quantum Prototype and the Evidence Guards",
     "branch": "feature/20261201_Sprint_2",
-    "status": "phase_3_planning",
+    "status": "phase_4_execution",
     "plan_doc": "docs/sprints/SPRINT_2_PLAN.md",
-    "pr": null,
-    "plan_approved": false,
+    "pr": 18,
+    "plan_approved": true,
     "github_issues": [
       10,
       11,
@@ -18,7 +18,9 @@
       17
     ],
     "task_actuals": {},
-    "task_started": {},
+    "task_started": {
+      "A": "2026-12-01T23:19:05-05:00"
+    },
     "task_issues": {
       "A": [
         10
@@ -45,7 +47,10 @@
         17
       ]
     },
-    "review_task": null
+    "review_task": null,
+    "task_estimates": {
+      "A": 45
+    }
   },
   "last_completed_sprint": {
     "number": 1,
