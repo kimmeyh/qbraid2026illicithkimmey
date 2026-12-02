@@ -69,6 +69,13 @@ Audience (`SPRINT_PLANNING.md` "Audience-first rule"): the team lead, who approv
 - [ ] Premise falsifier, shown to fire: the same bootstrap applied to two XGBoost seeds of B (a within-family comparison where any difference is noise) must give an interval that contains 0; if it does not, the interval method cannot separate an effect from noise and is redesigned before the hybrid comparison is read. Recorded in the result.
 - [ ] A null result is reported as one: if the interval contains 0, the result says "no difference shown", not "comparable".
 
+**Redesign after the premise falsifier fired (2026-12-02, written and committed before the rerun).** The first run (`34952de`) fired the falsifier: on the full test set the seed-to-seed reference interval excluded 0 for PR-AUC and for F1 at the validation threshold. The row bootstrap measures test-row sampling only; two seeds are two trained models, so it has no term for retraining variance. Disclosure: that run also printed the hybrid point differences, so they were seen before this rule was written. The rule below is fixed before the rerun and is not tuned to them.
+
+- Every arm gets two seeds: stage 1 seed s, and both second stages fitted on stage 1 seed s with SVM seed s (s = 0, 1).
+- Noise band B (per metric, per test set): the size of the stage-1 seed difference, |stage1_seed1 - stage1_seed0|.
+- A cross-family comparison (quantum minus RBF, quantum minus stage 1, RBF minus stage 1) is called "higher" only if, at both seeds, its row-bootstrap 95% interval lies above 0 and its point difference exceeds B; "lower" by the mirror rule; otherwise "no difference shown".
+- Falsifier (can fire): the within-family seed differences of the two second stages (RBF seed1 - seed0, quantum seed1 - seed0) are noise by construction. If the rule above would call either of them (interval excludes 0 and size exceeds B), the band understates the noise for that metric and set, and every verdict on it is marked unreadable.
+
 ### E. F19 Quantum advantage argument with cited evidence
 
 Audience: the judges, who must find the advantage argument plausible, and must see what is not yet shown.
