@@ -6,7 +6,7 @@ Structure adapted 2026-11-24 from hsbc-qfraud-phase2's ALL_SPRINTS_MASTER_PLAN.m
 
 - **After each sprint (Phase 7.7 / 8.2)**: update "Last Completed Sprint"; add the sprint's row to "Past Sprint Summary" once its SUMMARY doc exists; prune shipped items from "Next Sprint Candidates" BY HAND (never with a script; `SPRINT_EXECUTION_WORKFLOW.md` 8.2); add retro Category-14 items with new F#s.
 - **During Sprint N+1 planning (Phase 3.2.1)**: create `docs/sprints/SPRINT_N_SUMMARY.md` for the just-finished sprint and link it here.
-- **IDs**: F# for all features/process/tech-debt items; next available number; never reuse. Next available: **F27**.
+- **IDs**: F# for all features/process/tech-debt items; next available number; never reuse. Next available: **F32**.
 - **Estimates**: minutes/hours from recorded actuals (`docs/VELOCITY_LOG.md`, including its inherited rows); `[no-history]` where uncalibrated.
 - Repo-root `CHECKLIST.md` is the LIVE deliverable ledger; this document is the sprint-scoping view over it. Keep them consistent; the checklist wins on deliverable truth, this file wins on sprint sequencing.
 
@@ -102,6 +102,94 @@ Refined 2026-12-01 (Sprint 2 Phase 1): Sprint 1's cards pruned, F13 closed as me
 - Platform: simulator, dataset
 - The same split, seeds and operating points for F15 and F17; confusion counts at the stated operating points and an interval for the difference. Benchmarks are optional for the judges, so a null result is reported as one, not hidden.
 - Depends on: F17.
+
+### Experiments after F18 (team lead, 2026-12-02, Sprint 2 Phase 5)
+
+Carded in the order the team lead gave (6, 3, 1, 4, 5 of the follow-up list); F27 to F30 run in Sprint 2 as Tasks K to N, in that order. Each card fixes its metric, comparison, rule and falsifier here, committed before its run (Sprint 2 retrospective item: the F18 rule was redesigned after numbers were seen). Paper references: "The Fourier Wall" is Mancilla and Tagliani 2026, arXiv:2607.15815 (EDB paper `mancilla-2026-fourier-wall-spectra`), on disk at `D:\Data\Harold\EvidenceBasedDB\Papers\fourier-wall-2607.15815.pdf`.
+
+**F27. Positive control: quantum-process labels on real covariates (~90m) Priority 53** `[no-history]`
+- Phase: Experiments
+- Platform: simulator (exact statevector, numpy and Qiskit), dataset (SPECTRA Energy release, real UCI 851 covariates)
+- Purpose: show whether this repository's harness finds a quantum-model edge on data where one is known to exist. This is the "quantum-enhanced data" follow-up.
+- Data: the full SPECTRA Energy release file (`spectra_energy_steel.csv`, CC BY 4.0), copied from the team lead's local copy, with its SHA-256 recorded in `data/MANIFEST.md`. The Kaggle slug and the copy's identity with the Kaggle file are unverified (the Kaggle CLI was not available to this session). The released `target` column is NOT used: its construction is withheld (EDB: spectra-construction-withheld, high).
+- Labels: rebuilt from the paper's own construction of the dense substrate (Fourier Wall p. 8, Section 6.4).
+  - The seven continuous fields become rank phases, PCA-whitened and re-ranked.
+  - The phases set the local Z fields of a 7-site disordered Heisenberg chain, with couplings J_k drawn from U[0.5, 1.5] at generator seed 0.
+  - The chain starts in |+>^7 and evolves for t = 3 in three Trotter steps. The label is y = 1[<sum Z_i Z_(i+1)> > median], on n = 6,000 rows sampled at seed 0, with a stratified 60/20/20 split.
+  - The Trotter gate order is ours; the paper does not state it.
+- Lanes, all on the same phases and the same rows:
+  - Q1: a fidelity-kernel SVM whose feature map is the same chain family. Its couplings are drawn at seed 1, never the generator's, and its time is chosen from {1, 2, 3, 4} by validation ROC-AUC.
+  - Q1-off: Q1 with all couplings set to 0 (the mechanism ablation).
+  - Q0: the generic 7-qubit ZZ fidelity kernel used in F17.
+  - The complete classical bar: logistic regression, trained-frequency GAM, trained-frequency GA2M, gradient-boosted trees (HGB) and the order-matched JOINT twin (Fourier Wall p. 3, Section 3). Our GAM, GA2M and JOINT are reconstructions from that text: frequencies come from a coarse-to-fine supervised periodogram scan, with three per feature, and JOINT has up to six 3-way terms.
+- Metric: ROC-AUC on test, as in the paper; PR-AUC is also reported.
+- Rule, the paper's decisive gate g6: "certify" if the paired bootstrap 95% lower bound (1,000 replicates) of delta = AUC(Q) - max over the five bar members of AUC(k), both on test, is above 0. Otherwise the verdict is "refuse". Mechanism check: the lower bound of Q1 - Q1-off is above 0.
+- Falsifier, a check on the harness: the paper reports that its dynamics-matched model certifies on this construction (0.994 against 0.699; EDB: fourier-wall-certified-gap-0-699-vs-0-994). If Q1 refuses, the result is "the harness, or our reconstruction, did not find a known edge". It is NOT evidence that no edge exists.
+- What it cannot show:
+  - At 7 qubits the Q lanes ARE exact classical simulations. The paper's own exact-simulator twin ties its quantum model at this width (EDB: spectra-seven-site-simulator-ties). A certify verdict is therefore about inductive bias, not about quantum hardware. The hardware claim is the published resource crossover at about 13 to 19 sites (EDB: fourier-wall-advantage-is-resource-scaling-crossover-13-19), which is not tested here; testing it needs F25 and Criterion H.
+  - The labels are semi-synthetic. Nothing here is a finding about energy, or about payments (EDB: spectra-target-not-real-findings).
+- Depends on: none. Builds the classical-bar module that F28 and F30 reuse.
+
+**F28. Tier-1 structural screen of our features, calibrated (~60m) Priority 54** `[no-history]`
+- Phase: Experiments
+- Platform: CPU only (no quantum simulation)
+- Purpose: code the published tier-1 gates (Fourier Wall p. 4, Algorithm 1; p. 5, C1 to C5), because the SPECTRA tool itself is in private beta (EDB: spectra-private-beta-vendor). Run the screen on this entry's features.
+- Gates, thresholds fixed here and never per dataset. Each AUC is a held-out ROC-AUC on a stratified 70/30 split of the screened rows, with a paired bootstrap of 1,000 replicates.
+  - g1, off-grid spectrum (C1), our proxy: the paper's rho_off needs the label spectrum below integer resolution, which a finite sample on [-pi, pi] does not give. g1 passes if the trained-frequency JOINT beats the same model with its frequencies rounded to integers, with the lower bound above 0. This is the paper's reading (c): an integer-frequency surrogate reproduces on-grid structure.
+  - g2, periodic niche: the best of GAM, GA2M and JOINT, with the lower bound of AUC - 0.5 above 0.
+  - g3, interaction (C2): HGB - GAM, with the lower bound above 0.
+  - g4, enumeration (C5): refuse if JOINT - GA2M >= 0.05.
+    - **Why we depart from Algorithm 1:** Algorithm 1 writes g4 as a gate to pass. The worked text (p. 8, Section 6.3) reads a loud residual (+0.37) as handing the pocket to the classical twin, and a silent one (+0.00) with strong interaction as the cue for tier 2. We follow the worked text and record the disagreement.
+  - g5, feasibility: d <= 14 encoded features.
+  - C3 is reported, not gated: the largest absolute Spearman correlation between encoded phases after whitening.
+  - Verdict: "refuse" if any of g1 to g5 fails; otherwise "candidate".
+- Calibration, run first with the same thresholds: the real peak-load target (paper: refuse), the sparse pocket rebuilt from Eq. 6 (paper: refuse, loud residual) and the F27 dense substrate (paper: candidate), each on 6,000 SPECTRA Energy rows. If any calibration verdict differs from the paper's, the AML verdict is reported as "screen not calibrated", not as a refusal.
+- AML rows: the seed-0 validation candidates (2,000 rows; test candidates untouched). Two encodings:
+  - (a) the eight F17 kernel inputs as rank phases;
+  - (b) (a) plus time-of-day and day-of-week phases from the timestamp, the cyclic re-encoding the paper recommends (EDB: fourier-wall-is-a-feature-engineering-target).
+
+  Both are whitened.
+- Expected: refuse (EDB: fourier-wall-public-tabular-refuses-qml).
+- Depends on: F27 (the bar module and the dense substrate).
+
+**F29. Quantum-kernel bandwidth, tuned on validation with a tuned RBF control (~45m) Priority 55** `[no-history]`
+- Phase: Experiments
+- Platform: simulator (exact statevector)
+- Purpose: test whether F17's near-identity kernel (mean off-diagonal value 0.006) caused its loss. The bandwidth effect exceeded quantum-versus-classical differences in Bhalgami 2026 (EDB: bandwidth-exceeds-quantum-classical-diffs).
+- Grid, the same size for both kernels:
+  - quantum angle scale s in {0.05, 0.1, 0.2, 0.35, 0.5, 1.0}, times F17's [0, pi] angles;
+  - RBF gamma multiplier m in {0.03, 0.1, 0.3, 1, 3, 10}, times F17's gamma.
+
+  s = 1 and m = 1 reproduce F17. Each is chosen per seed by out-of-fold validation PR-AUC on the validation candidates. SVM C stays 1, and stage 1, the candidates and the lift are F17's.
+- Comparisons on the full test set and on the test set without its final days, at seeds 0 and 1, under the F18 rule unchanged (`benchmark.band_verdict`, stage-1 noise band, falsifier):
+  - tuned quantum - tuned RBF;
+  - tuned quantum - stage 1;
+  - tuned quantum - F17 quantum.
+- The mean off-diagonal kernel value is reported for each s.
+- Writes `experiments/results/bandwidth_f29.json` and its per-row scores. F17 and F18 results are not replaced.
+- Depends on: F17.
+
+**F30. Complete classical bar as the second stage on our candidates (~45m) Priority 56** `[no-history]`
+- Phase: Experiments
+- Platform: CPU, simulator results from F29
+- Purpose: an advantage claim needs the complete bar, including the order-matched twin. Without that twin, a quantum model was credited with an advantage that the twin dissolved (0.758 against 0.968; EDB: fourier-wall-incomplete-bar-manufactures-advantage).
+- Design: the F27 bar members (logistic regression, GAM, GA2M, HGB, JOINT) are fitted as second stages. They use the same validation candidates, the same eight inputs, out-of-fold thresholds and the F17 lift.
+- Comparisons:
+  - Primary, under the F18 rule unchanged: F29's tuned quantum minus the bar member chosen by out-of-fold validation PR-AUC, on test PR-AUC at both seeds.
+  - Secondary, the paper's gate: the lower bound of quantum minus the largest bar PR-AUC on test is above 0.
+  - Also: each bar member minus stage 1.
+- Depends on: F29, F27.
+
+**F31. Route and blend instead of replacing stage 1 (~60m) Priority 57** `[no-history]`
+- Phase: Experiments
+- Platform: CPU, simulator
+- Design (Fourier Wall p. 11, Algorithm 2): a router sends rows to the specialist. The specialist re-ranks those rows only within a band of the stage-1 score, so global calibration is kept. Every other row keeps its stage-1 score.
+- Two requirements are load-bearing (EDB: fourier-wall-route-and-blend-two-requirements):
+  - the router's gate is independent of the specialist's features;
+  - the specialist is the configuration that won its rows.
+- It replaces F17's design, which gives every candidate a score above every non-candidate.
+- Trigger: F28 returns "candidate", or F30 shows a specialist that beats the bar on its own rows. Otherwise it is not run, because blending a specialist that loses its rows cannot help (the paper's undertrained variant turned the blend negative, -0.043).
+- Depends on: F28, F30.
 
 ### Write-up
 

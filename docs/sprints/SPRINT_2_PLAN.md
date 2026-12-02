@@ -101,6 +101,22 @@ Audience: the judges, who must find the advantage argument plausible, and must s
 - [ ] `docs/learning/` holds the three reader-level documents (laymen, ML expert, QC expert) in the hsbc-qfraud-phase2 format, with this challenge's content: the problem, the data and split, and each result this sprint produced as a tagged claim ending with its tracked source path; outside claims name an `EDB: <id>`.
 - [ ] `test_learning_docs.py` ported and adapted; its checks proven red.
 
+### Added at Phase 5 (team lead, 2026-12-02): Tasks K to N
+
+The team lead's words: "Card experiements 6, 3, 1, 4, 5 and then run 6, 3, 1 and 4 now (in that order), then present results". The cards are F27 to F31 in `docs/ALL_SPRINTS_MASTER_PLAN.md`, "Experiments after F18". Each card's rule and falsifier are committed before its run. F31 is carded and not run.
+
+- **K. F27, positive control on quantum-process labels (90m).**
+  - [ ] `write_result` accepts a protocol's own list of test sets, so a non-AML result is not forced to name the AML tail set. The default is unchanged, and the change is tested and proven red.
+  - [ ] The bar module is tested.
+  - [ ] `positive_control_f27.json` is written through `write_result`, and the input file's SHA-256 is recorded in `data/MANIFEST.md`.
+- **L. F28, calibrated tier-1 screen (60m).**
+  - [ ] The three calibration verdicts and the two AML verdicts are in `tier1_screen_f28.json`.
+- **M. F29, bandwidth (45m).**
+  - [ ] Defaults reproduce F17's angles and gamma (tested).
+  - [ ] `bandwidth_f29.json` has its per-row scores, at both seeds.
+- **N. F30, complete classical bar (45m).**
+  - [ ] `classical_bar_f30.json` has both comparisons, at both seeds.
+
 ## Plan-to-branch-state verification (3.2.2.1)
 
 Checked 2026-12-01 against branch head `a793576`:
