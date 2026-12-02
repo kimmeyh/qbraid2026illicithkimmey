@@ -588,6 +588,24 @@ def test_every_outside_claim_names_its_source():
 # Each target occurs exactly once in its document (expect_occurrences=1),
 # so a moved or repeated target refuses instead of proving nothing.
 
+def test_a_cited_file_that_is_not_json_is_refused(tmp_path):
+    bad = tmp_path / "bad.json"
+    bad.write_text("{not json", encoding="utf-8")
+    with pytest.raises(AssertionError, match="is not valid JSON"):
+        _values(bad)
+
+
+def test_the_json_refusal_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    src = Path(__file__).resolve().parent / "figures.py"
+    node = "test_a_cited_file_that_is_not_json_is_refused"
+    assert_can_fail([Mutation(src, "    except ValueError as exc:\n",
+                              "    except KeyError as exc:\n",
+                              expect_occurrences=1)],
+                    lambda: run_pytest(f"{THIS}::{node}", ROOT),
+                    "a cited file that is not JSON")
+
+
 def _fails(doc, old, new, node, label):
     from injection import Mutation, assert_can_fail, run_pytest
     assert_can_fail([Mutation(DOCS / doc, old, new, expect_occurrences=1)],

@@ -100,6 +100,15 @@ def test_the_sidecar_is_ignored_by_git():
     assert out.returncode == 0, f"{probe} is not gitignored"
 
 
+def test_a_sidecar_without_a_run_id_is_refused(tmp_path):
+    path = tmp_path / "r.json"
+    pv.sidecar(path).write_text("not a run id\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="does not start with a run id"):
+        pv.run_id_for(path, resume=True)
+    # Refused before the resume line is added.
+    assert pv.sidecar(path).read_text(encoding="utf-8") == "not a run id\n"
+
+
 def test_each_rule_can_fail():
     from injection import Mutation, assert_can_fail, run_pytest
 
@@ -116,6 +125,9 @@ def test_each_rule_can_fail():
             ("    if not side.exists():\n        raise FileNotFoundError(",
              "    if False:\n        raise FileNotFoundError(",
              "test_a_resume_without_a_sidecar_is_refused"),
+            ("    if not RUN_ID.fullmatch(rid):\n",
+             "    if not rid:\n",
+             "test_a_sidecar_without_a_run_id_is_refused"),
             ("    _ISSUED.add(rid)\n    return rid\n\n\ndef _first_line",
              "    return rid\n\n\ndef _first_line",
              "test_an_incomplete_result_of_the_same_run_resumes"),
