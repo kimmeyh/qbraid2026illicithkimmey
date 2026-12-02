@@ -4,6 +4,7 @@
 
 ## 2026-12-01
 
+- Sprint 2 Task B (F15, #11), part 2: `experiments/src/baseline.py`, the classical baseline. Causal graph features (counts, distinct counterparties and 24-hour windows before each row, the reverse payment, a closed 3-cycle) and train-only bank counts; XGBoost with fixed hyperparameters; threshold chosen on validation; two arms (with and without bank features) and two seeds. `test_baseline.py` checks each feature family against a known frame, shows later transactions never change earlier features, and proves each rule red. The tests found a pair-key collision before any run; fixed. `xgboost` and `scikit-learn` added to `experiments/requirements.txt`.
 - Sprint 2 Task B (F15, #11), part 1: `provenance.write_result` refuses a scored result unless its `confusion` block holds both test sets (`test`, `test_without_tail`) at both operating points (`t=0.5`, `t=validation`), before the first scored result exists. One test per missing set and point, each proven red; `docs/PROTOCOL_SPLIT.md` section 4 states the check.
 
 - Sprint 2 Task A (F16, #10): `docs/adr/0014-quantum-approach.md` (Proposed) chooses the quantum-classifier lane as a second stage: an 8-qubit quantum fidelity-kernel SVM re-scores the baseline's highest-ranked transactions, against a classical RBF-kernel control on the same candidates; Qiskit statevectors and Qiskit Aer, local only. Each claim is cited to EvidenceBasedDB. Approval asked as D5 before F17 starts (D2 option 1).
