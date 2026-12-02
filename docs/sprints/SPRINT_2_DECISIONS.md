@@ -47,3 +47,19 @@ Each decision is written here in full before it is shown. A decision shown again
 **Recommendation.** Option 1. Per-file results already work and are cited. The single store's main benefit in hsbc-qfraud-phase2 was hundreds of rows across many runs, and this entry will have a handful of result files before the deadline.
 
 **Answer.** Pending.
+
+## D4. Sprint 2 scope against the time left (2026-12-01, 11:00 PM Eastern)
+
+**What.** The selected scope (D1 answer) is 560 estimated minutes (605 with the writing allowance). Sprint 1 ran at about 1.95 times its estimate in wall clock, mostly pre-push gate runs, so Sprint 2 needs about 18 to 20 hours. The deadline is December 3, 12:59 AM Eastern: about 26 hours from when this was written. After Sprint 2, the cards that produce and submit the deliverables remain: F20 (the deck, 120m), F21 (roadmap, 30m), F22 (README, 45m), F23 (pre-share review, 30m), F24 (submission, 30m): 255 estimated minutes, about 8 hours at the same rate. Neither the deck nor the submission is in Sprint 2. Changing approved scope is the team lead's decision (Class 3); Claude only shows the arithmetic.
+
+**Why it matters.** At the measured pace, the selected scope plus the deliverable cards need about 26 to 28 hours of wall clock, with no time for sleep or approval waits, against about 26 hours. If the pace holds, the deck and the submission start with too little time left. F3, F6 and F7 (180 estimated minutes) protect evidence and teach; none is a deliverable, and CI's clean-tree step already catches what F3 guards.
+
+**Options.**
+
+1. Keep the selected scope in the planned order (A to E, then F, G, H). Claude raises a Class 3 question at the end of E if the time left is short. Kind: Workaround (the risk is seen later, when there are fewer choices). Cost: 560 minutes estimated (about 18 to 20 hours); F20 to F24 start about 6 to 8 hours before the deadline.
+2. Sprint 2 = A to E (F16, F15, F17, F18, F19) plus F21 and F20 (the roadmap and the deck); F3, F6 and F7 go back to the backlog after F24. Kind: Prevention (a submittable deck exists at the end of Sprint 2). Cost: 530 minutes estimated (about 17 hours); the deck is drafted before the Discord format is posted (A3) and adapted when it is.
+3. Sprint 2 = A to E (F16, F15, F17, F18, F19); F3, F6 and F7 go back to the backlog after F24; Sprint 3 = F20 to F24. Kind: Prevention (Sprint 2 ends in about 12 hours, and the team lead sees the quantum result before the deck is written). Cost: 380 minutes estimated (about 12 hours); Sprint 3 about 8 hours; a buffer of about 6 hours before the deadline.
+
+**Recommendation.** Option 3. It keeps the most buffer, puts a sprint boundary (review and merge) between the evidence and the deck that cites it, and gives the Discord instructions (A3) time to arrive before the deck is built. Option 2 saves one sprint's overhead but builds the deck before the format is known.
+
+**Answer.** Pending.

@@ -7,10 +7,44 @@
     "plan_doc": "docs/sprints/SPRINT_2_PLAN.md",
     "pr": null,
     "plan_approved": false,
-    "github_issues": [],
+    "github_issues": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
     "task_actuals": {},
     "task_started": {},
-    "task_issues": {},
+    "task_issues": {
+      "A": [
+        10
+      ],
+      "B": [
+        11
+      ],
+      "C": [
+        12
+      ],
+      "D": [
+        13
+      ],
+      "E": [
+        14
+      ],
+      "F": [
+        15
+      ],
+      "G": [
+        16
+      ],
+      "H": [
+        17
+      ]
+    },
     "review_task": null
   },
   "last_completed_sprint": {

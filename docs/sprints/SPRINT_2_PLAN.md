@@ -3,7 +3,7 @@
 **Sprint**: 2
 **Branch**: `feature/20261201_Sprint_2`
 **Scope**: the team lead's selection (Sprint 2 D1 answer, 2026-12-01): F15, F16, F17, F18, F19, F3, F6, F7. Defined scope: nothing else is in this sprint (`docs/SPRINT_PLANNING.md` "Defined-scope rule").
-**Status**: DRAFT, awaiting team-lead approval (Phase 3.7). Decisions D2 and D3 are asked with it.
+**Status**: DRAFT, awaiting team-lead approval (Phase 3.7). Decisions D2, D3 and D4 are asked with it; D4 may change the scope, and the plan is updated from its answer before execution.
 
 ## Objective
 
@@ -109,7 +109,7 @@ Checked 2026-12-01 against branch head `a793576`:
 
 ## Risks
 
-- **Deadline (the largest risk).** Expected 455 to 605 active minutes, about 18 to 20 hours of wall clock at Sprint 1's rate, with about 36 hours to the deadline, and F20 to F24 (the deck, roadmap, README, pre-share review and submission; 255 estimated minutes) still to follow in a later sprint. Mitigation: the deliverable path (A to E) runs first and F, G and H last; one push per task. If the deliverable path is at risk, Claude raises it as a scope question (Class 3, Criterion 3); it never defers approved work on its own.
+- **Deadline (the largest risk).** Expected 455 to 605 active minutes, about 18 to 20 hours of wall clock at Sprint 1's rate, with about 26 hours to the deadline (written 2026-12-01, 11:00 PM Eastern), and F20 to F24 (the deck, roadmap, README, pre-share review and submission; 255 estimated minutes, about 8 hours) still to follow in a later sprint. Together that is more than the time left. Decision D4 asks the team lead whether to change the scope (Class 3); this plan's tasks and totals are the selected scope until D4 is answered. Mitigation either way: the deliverable path (A to E) runs first and F, G and H last; one push per task.
 - **Leakage.** Graph features can carry future information. Mitigation: B's causal-features test, proven red; train-only fitted maps; test never used to choose anything.
 - **Quantum runtime (C).** `[unbounded]` until A names the lane. Mitigation: the subsample pilot before any full run, the heartbeat rule, the 120-minute timebox.
 - **Metered resources (Criterion H).** The entry opted in to qBraid credits. Mitigation: C refuses any backend that is not a named local simulator; no metered run is planned. Any metered call stops for approval with call count and cost.
