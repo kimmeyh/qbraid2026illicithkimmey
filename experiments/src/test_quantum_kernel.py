@@ -69,6 +69,21 @@ def test_the_second_stage_refuses_to_run_without_stage_one(monkeypatch,
         qk.main([])
 
 
+def test_each_seed_has_its_own_output_files_and_seed_0_keeps_its_names():
+    r0, s0 = qk.outputs(0)
+    r1, s1 = qk.outputs(1)
+    assert (r0.name, s0.name) == ("hybrid_f17.json", "f17_scores.parquet")
+    assert (r1.name, s1.name) == ("hybrid_f17_seed1.json",
+                                  "f17_scores_seed1.parquet")
+    with pytest.raises(ValueError, match="not one of"):
+        qk.outputs(2)
+
+
+def test_mean_off_diagonal_ignores_the_diagonal():
+    K = np.array([[1.0, 0.2, 0.4], [0.2, 1.0, 0.6], [0.4, 0.6, 1.0]])
+    assert qk.mean_off_diagonal(K) == pytest.approx(0.4)
+
+
 def test_each_rule_can_fail():
     from injection import Mutation, assert_can_fail, run_pytest
 
@@ -85,6 +100,14 @@ def test_each_rule_can_fail():
              "    lo, hi = Z.min(axis=0), Z.max(axis=0)\n",
              "test_kernel_angles_are_fitted_on_the_fit_rows_only"),
             ("    if not bl.SCORES.exists():\n", "    if False:\n",
-             "test_the_second_stage_refuses_to_run_without_stage_one")]:
+             "test_the_second_stage_refuses_to_run_without_stage_one"),
+            ('    suffix = "" if seed == 0 else f"_seed{seed}"\n',
+             '    suffix = ""\n',
+             "test_each_seed_has_its_own_output_files_and_seed_0_keeps_its_names"),
+            ("    if seed not in SEEDS:\n", "    if False:\n",
+             "test_each_seed_has_its_own_output_files_and_seed_0_keeps_its_names"),
+            ("    return float((K.sum() - np.trace(K)) / (n * n - n))\n",
+             "    return float(K.sum() / (n * n))\n",
+             "test_mean_off_diagonal_ignores_the_diagonal")]:
         assert_can_fail([Mutation(QK, old, new, expect_occurrences=1)],
                         test(target), target)

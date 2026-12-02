@@ -1,21 +1,26 @@
 """Hybrid against classical benchmark (master plan F18, Sprint 2 Task D).
 
-Scores three arms on the same rows, split, seed and operating points:
-stage 1 alone (the F15 baseline), stage 1 + the quantum-kernel second stage,
-and stage 1 + the classical RBF-kernel second stage (F17, ADR-0014). For each
-difference it gives a paired bootstrap 95% interval over test rows.
+Scores three arms on the same rows, split and operating points, each at two
+model seeds: stage 1 alone (the F15 baseline), stage 1 + the quantum-kernel
+second stage, and stage 1 + the classical RBF-kernel second stage (F17,
+ADR-0014). For each difference it gives a paired bootstrap 95% interval over
+test rows, per seed.
 
-Premise falsifier, run first: the same interval for two seeds of the
-baseline (`seed1 - seed0`), where any difference is noise. If that interval
-excludes 0 for a metric, the method cannot separate an effect from noise
-for that metric, and the result says the hybrid comparison on it cannot be
-read. An interval that contains 0 is reported as "no difference shown".
+The rule (docs/sprints/SPRINT_2_PLAN.md, Task D redesign note, fixed before
+this version ran): the first version's falsifier fired (commit 34952de),
+because a row bootstrap has no term for retraining variance. Now a
+difference is called "higher" or "lower" only if at both seeds its interval
+excludes 0 in that direction and its size exceeds the noise band, the
+stage-1 seed difference (`band_verdict`). Otherwise: "no difference shown".
+Falsifier: the second stages' own seed differences are noise; if the rule
+would call one, every verdict on that metric and set is marked unreadable
+(`falsifier_fires`).
 
 The bootstrap is a Poisson bootstrap (each row weighted by a Poisson(1)
 draw), which approximates resampling with replacement at this size and
 keeps each replicate O(rows) on pre-sorted scores.
 
-Run (after baseline.py and quantum_kernel.py):
+Run (after baseline.py and quantum_kernel.py --seed 0 and --seed 1):
     .venv\\Scripts\\python.exe experiments/src/benchmark.py
 Writes experiments/results/benchmark_f18.json through provenance.write_result.
 """
@@ -38,9 +43,9 @@ import quantum_kernel as qk  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "experiments" / "results" / "benchmark_f18.json"
 F15 = ROOT / "experiments" / "results" / "baseline_f15.json"
-F17 = ROOT / "experiments" / "results" / "hybrid_f17.json"
 REPLICATES = 1000
-SEED = 0
+SEED = 0  # the bootstrap's seed
+SEEDS = (0, 1)  # model seeds: stage 1 and both second stages
 LEVEL = 0.95
 METRICS = ("pr_auc", "f1_at_validation_threshold", "f1_at_0.5")
 
@@ -109,16 +114,32 @@ def interval(point_diff: float, diff_draws) -> dict:
             "contains_zero": bool(lo <= 0 <= hi)}
 
 
-def verdict(iv: dict) -> str:
-    return "no difference shown" if iv["contains_zero"] else (
-        "higher" if iv["difference"] > 0 else "lower")
+def band_verdict(ivs: list, band: float) -> str:
+    """The redesigned rule: "higher" only if at every seed the interval lies
+    above 0 and the point difference exceeds the seed noise band; "lower"
+    by the mirror rule; otherwise "no difference shown"."""
+    if all(iv["ci95"][0] > 0 and iv["difference"] > band for iv in ivs):
+        return "higher"
+    if all(iv["ci95"][1] < 0 and iv["difference"] < -band for iv in ivs):
+        return "lower"
+    return "no difference shown"
+
+
+def falsifier_fires(within: list, band: float) -> bool:
+    """True if the rule would call a within-family seed difference, which is
+    noise by construction: then the band understates the noise."""
+    return any(band_verdict([iv], band) != "no difference shown"
+               for iv in within)
 
 
 def main() -> int:
-    for path in (bl.SCORES, qk.SCORES, F15, F17):
+    inputs = (bl.SCORES, F15) + tuple(p for s in SEEDS
+                                      for p in qk.outputs(s))
+    for path in inputs:
         if not path.exists():
             raise SystemExit(f"REFUSING: {path} is absent; run baseline.py "
-                             "and quantum_kernel.py first")
+                             "and quantum_kernel.py --seed 0 and --seed 1 "
+                             "first")
     t0 = time.perf_counter()
     df = pdx.load()
     t1, t2 = pdx.boundaries(df["ts"])
@@ -127,30 +148,29 @@ def main() -> int:
     tail = df["ts"].to_numpy() >= np.datetime64(pdx.TAIL_START)
     y = df[pdx.LABEL].to_numpy(np.int8)
     s15 = pd.read_parquet(bl.SCORES)
-    s17 = pd.read_parquet(qk.SCORES)
     r15 = json.loads(F15.read_text(encoding="utf-8"))
-    r17 = json.loads(F17.read_text(encoding="utf-8"))
-    if not np.array_equal(s15["split"].to_numpy(), split) or not \
-            np.array_equal(s17["split"].to_numpy(), split):
-        raise SystemExit("REFUSING: a scores file is not in this split's row "
-                         "order")
-    arms = {
-        "stage1_seed0": (s15[qk.STAGE1].to_numpy(float),
-                         r15["arms"][qk.STAGE1]["validation_threshold"]),
-        "stage1_seed1": (s15["with_bank_features/seed1"].to_numpy(float),
-                         r15["arms"]["with_bank_features/seed1"]
-                         ["validation_threshold"]),
-        "quantum_kernel": (s17["quantum_kernel"].to_numpy(float),
-                           r17["arms"]["quantum_kernel"]["validation_threshold"]),
-        "rbf_kernel": (s17["rbf_kernel"].to_numpy(float),
-                       r17["arms"]["rbf_kernel"]["validation_threshold"]),
-    }
-    comparisons = {
-        "reference_seed1_minus_seed0": ("stage1_seed0", "stage1_seed1"),
-        "quantum_minus_rbf": ("rbf_kernel", "quantum_kernel"),
-        "quantum_minus_stage1": ("stage1_seed0", "quantum_kernel"),
-        "rbf_minus_stage1": ("stage1_seed0", "rbf_kernel"),
-    }
+    arms, sources = {}, {"f15": F15.relative_to(ROOT).as_posix(),
+                         "f15_scores_sha256": r15["per_row_scores"]["sha256"]}
+    check_order(s15, split)
+    for s in SEEDS:
+        col = qk.STAGE1_FMT.format(s)
+        arms[f"stage1_seed{s}"] = (s15[col].to_numpy(float),
+                                   r15["arms"][col]["validation_threshold"])
+        out, scores = qk.outputs(s)
+        s17 = pd.read_parquet(scores)
+        check_order(s17, split)
+        r17 = json.loads(out.read_text(encoding="utf-8"))
+        sources[f"f17_seed{s}"] = out.relative_to(ROOT).as_posix()
+        sources[f"f17_seed{s}_scores_sha256"] = r17["per_row_scores"]["sha256"]
+        for arm in ("quantum_kernel", "rbf_kernel"):
+            arms[f"{arm}_seed{s}"] = (
+                s17[arm].to_numpy(float),
+                r17["arms"][arm]["validation_threshold"])
+    cross = {"quantum_minus_rbf": ("rbf_kernel", "quantum_kernel"),
+             "quantum_minus_stage1": ("stage1", "quantum_kernel"),
+             "rbf_minus_stage1": ("stage1", "rbf_kernel")}
+    within = {f"{f}_seed1_minus_seed0": (f"{f}_seed0", f"{f}_seed1")
+              for f in ("stage1", "quantum_kernel", "rbf_kernel")}
     sets = {"test": test, "test_without_tail": test & ~tail}
     out = {}
     for set_name, rows in sets.items():
@@ -158,46 +178,67 @@ def main() -> int:
         sorted_arms = {a: Sorted(y[rows], p[rows]) for a, (p, _) in arms.items()}
         point, draws = replicates(sorted_arms,
                                   {a: t for a, (_, t) in arms.items()}, rng)
+
+        def iv(a, b, m):
+            return interval(point[b][m] - point[a][m],
+                            draws[b][m] - draws[a][m])
+
         res = {"arm_metrics": {a: {m: round(v, 6) for m, v in point[a].items()}
-                               for a in arms}}
-        for comp, (a, b) in comparisons.items():
-            res[comp] = {}
-            for m in METRICS:
-                iv = interval(point[b][m] - point[a][m],
-                              draws[b][m] - draws[a][m])
-                iv["verdict"] = verdict(iv)
-                res[comp][m] = iv
-        readable = {m: res["reference_seed1_minus_seed0"][m]["contains_zero"]
-                    for m in METRICS}
-        res["falsifier"] = {
-            "rule": "the seed reference interval must contain 0, or the "
-                    "comparison on that metric cannot be read",
-            "metric_readable": readable}
+                               for a in arms},
+               "within_family": {c: {m: iv(a, b, m) for m in METRICS}
+                                 for c, (a, b) in within.items()},
+               "noise_band": {}, "falsifier_fired": {}, "comparisons": {}}
+        for m in METRICS:
+            band = abs(res["within_family"]["stage1_seed1_minus_seed0"][m]
+                       ["difference"])
+            fired = falsifier_fires(
+                [res["within_family"][c][m]
+                 for c in ("quantum_kernel_seed1_minus_seed0",
+                           "rbf_kernel_seed1_minus_seed0")], band)
+            res["noise_band"][m] = round(band, 6)
+            res["falsifier_fired"][m] = fired
+            for c, (a, b) in cross.items():
+                per_seed = {f"seed{s}": iv(f"{a}_seed{s}", f"{b}_seed{s}", m)
+                            for s in SEEDS}
+                res["comparisons"].setdefault(c, {})[m] = {
+                    **per_seed,
+                    "verdict": ("unreadable: falsifier fired" if fired else
+                                band_verdict(list(per_seed.values()), band))}
         out[set_name] = res
-        print(set_name, json.dumps({c: {m: res[c][m]["ci95"] for m in METRICS}
-                                    for c in comparisons}), flush=True)
-    p, thr = arms["quantum_kernel"]
+        print(set_name, json.dumps({c: {m: v["verdict"] for m, v in d.items()}
+                                    for c, d in res["comparisons"].items()}),
+              "fired", res["falsifier_fired"], flush=True)
+    p, thr = arms["quantum_kernel_seed0"]
     metrics, conf = bl.score_sets(y, p, sets, thr)
     doc = {
         "card": "F18", "design": "docs/adr/0014-quantum-approach.md",
         "protocol": "docs/PROTOCOL_SPLIT.md",
+        "rule": "docs/sprints/SPRINT_2_PLAN.md, Task D redesign note "
+                "(2026-12-02), committed before this run",
+        "first_run": "commit 34952de: the row-bootstrap-only falsifier fired "
+                     "on the full test set",
         "arms": {a: {"validation_threshold": t} for a, (_, t) in arms.items()},
-        "sources": {"f15": F15.relative_to(ROOT).as_posix(),
-                    "f17": F17.relative_to(ROOT).as_posix(),
-                    "f15_scores_sha256": r15["per_row_scores"]["sha256"],
-                    "f17_scores_sha256": r17["per_row_scores"]["sha256"]},
+        "sources": sources,
         "bootstrap": {"kind": "paired Poisson bootstrap over test rows",
                       "replicates": REPLICATES, "level": LEVEL, "seed": SEED},
-        "comparisons": out,
-        "reported_arm": "quantum_kernel",
+        "results": out,
+        "reported_arm": "quantum_kernel_seed0",
         "test_metrics": metrics, "confusion": conf,
-        "not_an_advantage": r17["not_an_advantage"],
+        "not_an_advantage": "8 qubits are classically simulable; this "
+                            "prototype shows a working hybrid, not a "
+                            "quantum advantage (ADR-0014)",
         "runtime_seconds": round(time.perf_counter() - t0),
     }
-    provenance.write_result(OUT, doc, __file__, seeds=[SEED],
+    provenance.write_result(OUT, doc, __file__, seeds=list(SEEDS),
                             run_id=provenance.new_run_id())
     print(f"wrote {OUT.relative_to(ROOT)}", flush=True)
     return 0
+
+
+def check_order(frame, split):
+    if not np.array_equal(frame["split"].to_numpy(), split):
+        raise SystemExit("REFUSING: a scores file is not in this split's row "
+                         "order")
 
 
 if __name__ == "__main__":

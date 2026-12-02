@@ -21,9 +21,11 @@ prototype cannot show a quantum advantage, and its results must not be
 described as one (ADR-0014).
 
 Run (after baseline.py has written data/processed/f15_scores.parquet):
-    .venv\\Scripts\\python.exe experiments/src/quantum_kernel.py [--pilot]
-Writes experiments/results/hybrid_f17.json through provenance.write_result
-and the per-row scores to data/processed/f17_scores.parquet (gitignored).
+    .venv\\Scripts\\python.exe experiments/src/quantum_kernel.py --seed 0
+    .venv\\Scripts\\python.exe experiments/src/quantum_kernel.py --seed 1
+(`--pilot` times a small run and scores no test row.) Seed 0 writes
+experiments/results/hybrid_f17.json and data/processed/f17_scores.parquet
+(gitignored); seed 1 adds `_seed1` to both names (`outputs`).
 """
 from __future__ import annotations
 
@@ -42,17 +44,26 @@ import profile_data as pdx  # noqa: E402
 import provenance  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "experiments" / "results" / "hybrid_f17.json"
 PILOT_OUT = ROOT / "data" / "processed" / "hybrid_f17_pilot.json"
-SCORES = ROOT / "data" / "processed" / "f17_scores.parquet"
-STAGE1 = "with_bank_features/seed0"  # the F15 reported arm
+# Stage 1 is the F15 reported arm at seed s; the second stages use SVM seed s.
+STAGE1_FMT = "with_bank_features/seed{}"
+SEEDS = (0, 1)
+
+
+def outputs(seed: int) -> tuple[Path, Path]:
+    """(result file, per-row scores file) for one seed; seed 0 keeps the
+    first run's names."""
+    if seed not in SEEDS:
+        raise ValueError(f"seed {seed} is not one of {SEEDS}")
+    suffix = "" if seed == 0 else f"_seed{seed}"
+    return (ROOT / "experiments" / "results" / f"hybrid_f17{suffix}.json",
+            ROOT / "data" / "processed" / f"f17_scores{suffix}.parquet")
 
 ALLOWED = ("statevector", "aer_simulator")
 QUBITS = 8
 REPS = 2
 CANDIDATES = 2000  # per split; the pilot uses PILOT_CANDIDATES
 PILOT_CANDIDATES = 500
-SEED = 0
 SVM_C = 1.0
 FOLDS = 5
 # The stage-1 logit plus seven graph features fixed before any score.
@@ -89,6 +100,13 @@ def statevectors(X, backend="statevector"):
 def fidelity_kernel(A, B):
     """|<a|b>|^2 for every pair of states."""
     return np.abs(A.conj() @ B.T) ** 2
+
+
+def mean_off_diagonal(K) -> float:
+    """The mean kernel value between distinct samples: near 0 means the
+    kernel has concentrated and every pair looks unrelated."""
+    n = len(K)
+    return float((K.sum() - np.trace(K)) / (n * n - n))
 
 
 def shot_kernel_entry(x, y, shots, seed):
@@ -148,7 +166,12 @@ def main(argv=None) -> int:
     ap.add_argument("--pilot", action="store_true",
                     help=f"{PILOT_CANDIDATES} candidates per split; writes "
                          "only a gitignored timing file")
+    ap.add_argument("--seed", type=int, choices=SEEDS, default=0,
+                    help="stage-1 seed and SVM seed")
     args = ap.parse_args(argv)
+    SEED = args.seed
+    STAGE1 = STAGE1_FMT.format(SEED)
+    OUT, SCORES = outputs(SEED)
     if not bl.SCORES.exists():
         raise SystemExit(f"REFUSING: {bl.SCORES} is absent; run baseline.py "
                          "first")
@@ -172,6 +195,7 @@ def main(argv=None) -> int:
     Sv, St = statevectors(Z[vc]), statevectors(Z[tc])
     Kq_vv, Kq_tv = fidelity_kernel(Sv, Sv), fidelity_kernel(St, Sv)
     timing["quantum_kernel_s"] = round(time.perf_counter() - t, 1)
+    concentration = mean_off_diagonal(Kq_vv)
     gamma = 1.0 / (Z.shape[1] * Z[vc].var())
     Kc_vv, Kc_tv = rbf_kernel(Z[vc], Z[vc], gamma), rbf_kernel(Z[tc], Z[vc], gamma)
 
@@ -223,6 +247,7 @@ def main(argv=None) -> int:
                        "shot_check": "qiskit_aer.AerSimulator, 4000 shots, "
                                      "10 entries"},
         "shot_check_max_abs_error": round(float(max(shot_err)), 4),
+        "kernel_mean_off_diagonal": round(concentration, 6),
         "reported_arm": "quantum_kernel",
         "test_metrics": primary["test_metrics"],
         "confusion": primary["confusion"],
