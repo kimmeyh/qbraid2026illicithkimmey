@@ -4,6 +4,8 @@
 
 ## 2026-12-01
 
+- Sprint 2 Task B (F15, #11), part 1: `provenance.write_result` refuses a scored result unless its `confusion` block holds both test sets (`test`, `test_without_tail`) at both operating points (`t=0.5`, `t=validation`), before the first scored result exists. One test per missing set and point, each proven red; `docs/PROTOCOL_SPLIT.md` section 4 states the check.
+
 - Sprint 2 Task A (F16, #10): `docs/adr/0014-quantum-approach.md` (Proposed) chooses the quantum-classifier lane as a second stage: an 8-qubit quantum fidelity-kernel SVM re-scores the baseline's highest-ranked transactions, against a classical RBF-kernel control on the same candidates; Qiskit statevectors and Qiskit Aer, local only. Each claim is cited to EvidenceBasedDB. Approval asked as D5 before F17 starts (D2 option 1).
 
 - Sprint 2 planning: the team lead selected F15, F16, F17, F18, F19, F3, F6 and F7 (D1). `docs/sprints/SPRINT_2_PLAN.md` (draft for approval) with card estimates, the capability pre-flight on Python 3.14 (gradient boosting, qiskit-aer, pennylane, qbraid) and the measured runtime of F15's steps on the real rows; decisions D2 (when the F16 ADR is approved) and D3 (the results-store shape). `docs/sprints/SPRINT_1_SUMMARY.md` written (three-doc rule) and linked in the master plan.

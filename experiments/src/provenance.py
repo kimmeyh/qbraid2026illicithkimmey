@@ -11,7 +11,9 @@ so the later port lines up.
 
 Added here (standing rule, CLAUDE.md): a result that holds a test score
 carries its confusion counts at the stated operating points. `write_result`
-refuses a document with `test_metrics` and no `confusion` block.
+refuses a document with `test_metrics` unless `confusion` holds integer
+counts at both operating points (`POINTS`) on both test sets (`TEST_SETS`),
+as docs/PROTOCOL_SPLIT.md section 4 requires (F15, Sprint 2).
 
 Use:
     rid = provenance.new_run_id()
@@ -35,6 +37,11 @@ RUN_ID = re.compile(r"[0-9a-f]{32}")
 REQUIRED = ("generator", "generator_commit", "generator_clean", "seeds",
             "versions", "written_utc", "run_id")
 COUNTS = ("tp", "fp", "tn", "fn")
+# docs/PROTOCOL_SPLIT.md section 4: every scored result carries its counts
+# at both operating points on both test sets (master plan F15, Sprint 2
+# Task B). `confusion` maps each test set to each operating point.
+TEST_SETS = ("test", "test_without_tail")
+POINTS = ("t=0.5", "t=validation")
 
 
 def _git(*args: str) -> str:
@@ -106,13 +113,24 @@ def confusion_problems(doc: dict) -> list[str]:
         return []
     conf = doc.get("confusion")
     if not isinstance(conf, dict) or not conf:
-        return ["test_metrics without a confusion block (one entry per "
-                "operating point)"]
+        return ["test_metrics without a confusion block (per test set, "
+                "per operating point)"]
     out = []
-    for point, counts in conf.items():
-        if not isinstance(counts, dict) or any(
-                not isinstance(counts.get(k), int) for k in COUNTS):
-            out.append(f"confusion[{point!r}] lacks integer tp, fp, tn, fn")
+    for name in TEST_SETS:
+        if not isinstance(conf.get(name), dict):
+            out.append(f"confusion lacks test set {name!r}")
+    for name, points in conf.items():
+        if not isinstance(points, dict):
+            continue
+        for point in POINTS:
+            if point not in points:
+                out.append(f"confusion[{name!r}] lacks operating point "
+                           f"{point!r}")
+        for point, counts in points.items():
+            if not isinstance(counts, dict) or any(
+                    not isinstance(counts.get(k), int) for k in COUNTS):
+                out.append(f"confusion[{name!r}][{point!r}] lacks integer "
+                           "tp, fp, tn, fn")
     return out
 
 
