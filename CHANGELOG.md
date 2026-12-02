@@ -2,6 +2,10 @@
 
 **Policy.** An entry is written in the SAME commit as the change it describes. `.githooks/pre-commit` blocks a commit that changes code (`*.py`, `scripts/`, `.claude/hooks/`, `.githooks/`) without changing this file. Phase 8.1.1 of `docs/SPRINT_EXECUTION_WORKFLOW.md` reconciles it against git history every delivery cycle, because a same-commit policy lapsed silently for eight days in hsbc-qfraud-phase2. Newest first. US English.
 
+## 2026-12-02
+
+- Sprint 2 Task C (F17, #12): `experiments/src/quantum_kernel.py`, the quantum-kernel second stage of ADR-0014 (accepted, D5). The baseline's top 2,000 candidates per split are re-scored by an SVM on an 8-qubit ZZ-feature-map fidelity kernel (exact Qiskit statevectors, a Qiskit Aer finite-shot check), with an RBF-kernel SVM as the classical control on the same candidates; fitted on validation candidates, threshold from out-of-fold validation predictions. Only the two allowed local simulators run; any other backend is refused (Criterion H). A 1,000-row pilot (timing only, no test score) took 64 seconds. `test_quantum_kernel.py` proves each rule red; one proof first showed a vacuous assertion, fixed before commit. `qiskit` and `qiskit-aer` added to the requirements; the test inventory regenerated.
+
 ## 2026-12-01
 
 - Sprint 2 Task B (F15, #11), part 3: `experiments/results/baseline_f15.json`, the first scored result, from the clean generator at `8fa7e6e`; per-row scores in `data/processed/f15_scores.parquet` (gitignored), with their SHA-256 in the result, hand-built until F6 ports `outcome_record`.

@@ -22,3 +22,8 @@ networkx>=3.7
 # XGBoost's sklearn interface and the PR-AUC metric.
 xgboost>=3.4.1
 scikit-learn>=1.9.1
+
+# Quantum-kernel second stage (F17, Sprint 2 Task C; ADR-0014). Local
+# simulators only; qbraid is added when a hardware run (F25) is approved.
+qiskit>=2.6.2
+qiskit-aer>=0.18.4
