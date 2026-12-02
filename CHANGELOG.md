@@ -4,6 +4,8 @@
 
 ## 2026-12-02
 
+- Sprint 2 Task D (F18, #13): `experiments/src/benchmark.py`, the hybrid-against-classical benchmark. Stage 1 alone, stage 1 + quantum kernel and stage 1 + RBF kernel are scored on the same rows, with paired Poisson-bootstrap 95% intervals (1,000 replicates) for each difference on both test sets. A premise falsifier runs first: two baseline seeds, where any difference is noise; a metric whose seed interval excludes 0 is marked unreadable. `test_benchmark.py` checks the weighted PR-AUC against sklearn (with ties), the F1 against the shared counts, and the "no difference shown" verdict both ways; each rule proven red. Test inventory regenerated.
+
 - Sprint 2 Task C (F17, #12): `experiments/src/quantum_kernel.py`, the quantum-kernel second stage of ADR-0014 (accepted, D5). The baseline's top 2,000 candidates per split are re-scored by an SVM on an 8-qubit ZZ-feature-map fidelity kernel (exact Qiskit statevectors, a Qiskit Aer finite-shot check), with an RBF-kernel SVM as the classical control on the same candidates; fitted on validation candidates, threshold from out-of-fold validation predictions. Only the two allowed local simulators run; any other backend is refused (Criterion H). A 1,000-row pilot (timing only, no test score) took 64 seconds. `test_quantum_kernel.py` proves each rule red; one proof first showed a vacuous assertion, fixed before commit. `qiskit` and `qiskit-aer` added to the requirements; the test inventory regenerated. Result: `experiments/results/hybrid_f17.json` from the clean generator at `23f7381` (runtime about 76 seconds).
 
 ## 2026-12-01
