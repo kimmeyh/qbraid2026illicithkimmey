@@ -112,7 +112,7 @@ def test_the_benchmark_refuses_to_run_without_its_inputs(monkeypatch, tmp_path):
     monkeypatch.setattr(bm.pdx, "load", lambda: (_ for _ in ()).throw(
         AssertionError("the refused run started")))
     with pytest.raises(SystemExit, match="REFUSING"):
-        bm.main()
+        bm.main([])
 
 
 def test_each_rule_can_fail():

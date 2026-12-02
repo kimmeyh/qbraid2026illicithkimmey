@@ -26,6 +26,7 @@ Writes experiments/results/benchmark_f18.json through provenance.write_result.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 import time
@@ -132,7 +133,12 @@ def falsifier_fires(within: list, band: float) -> bool:
                for iv in within)
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--replace", metavar="REASON",
+                    help="replace a committed result; the reason and the "
+                         "replaced run's id are recorded")
+    args = ap.parse_args(argv)
     inputs = (bl.SCORES, F15) + tuple(p for s in SEEDS
                                       for p in qk.outputs(s))
     for path in inputs:
@@ -230,7 +236,8 @@ def main() -> int:
         "runtime_seconds": round(time.perf_counter() - t0),
     }
     provenance.write_result(OUT, doc, __file__, seeds=list(SEEDS),
-                            run_id=provenance.new_run_id())
+                            run_id=provenance.new_run_id(),
+                            replace=args.replace)
     print(f"wrote {OUT.relative_to(ROOT)}", flush=True)
     return 0
 

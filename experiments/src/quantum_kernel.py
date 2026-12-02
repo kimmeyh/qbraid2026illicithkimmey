@@ -168,6 +168,9 @@ def main(argv=None) -> int:
                          "only a gitignored timing file")
     ap.add_argument("--seed", type=int, choices=SEEDS, default=0,
                     help="stage-1 seed and SVM seed")
+    ap.add_argument("--replace", metavar="REASON",
+                    help="replace a committed result; the reason and the "
+                         "replaced run's id are recorded")
     args = ap.parse_args(argv)
     SEED = args.seed
     STAGE1 = STAGE1_FMT.format(SEED)
@@ -262,7 +265,8 @@ def main(argv=None) -> int:
         "timing_seconds": timing,
     }
     provenance.write_result(OUT, doc, __file__, seeds=[SEED],
-                            run_id=provenance.new_run_id())
+                            run_id=provenance.new_run_id(),
+                            replace=args.replace)
     print(f"wrote {OUT.relative_to(ROOT)}", flush=True)
     return 0
 
