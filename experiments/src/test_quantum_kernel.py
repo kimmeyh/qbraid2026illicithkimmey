@@ -84,6 +84,21 @@ def test_mean_off_diagonal_ignores_the_diagonal():
     assert qk.mean_off_diagonal(K) == pytest.approx(0.4)
 
 
+def test_lifted_candidates_outrank_every_non_candidate_in_order():
+    s1 = np.array([0.9, 0.8, 0.3, 0.2, 0.95])
+    split = np.array([True, True, True, True, False])  # row 4: other split
+    cand = np.array([0, 1])
+    svm_p = np.array([0.0, 0.7])
+    out = qk.lift(svm_p, s1, split, cand)
+    assert np.all(out > 0.3)          # above the split's best non-candidate
+    assert out[0] < 0.31              # the floor is the non-candidates', not
+    #                                   the candidates' own stage-1 scores
+    assert out[1] > out[0]            # the second stage's order is kept
+    assert np.all(out <= 1.0)
+    # The other split's 0.95 does not set this split's floor.
+    assert out[0] < 0.95
+
+
 def test_each_rule_can_fail():
     from injection import Mutation, assert_can_fail, run_pytest
 
@@ -106,6 +121,11 @@ def test_each_rule_can_fail():
              "test_each_seed_has_its_own_output_files_and_seed_0_keeps_its_names"),
             ("    if seed not in SEEDS:\n", "    if False:\n",
              "test_each_seed_has_its_own_output_files_and_seed_0_keeps_its_names"),
+            ("    return lo + (1.0 - lo) * np.clip(svm_p, 0.0, 1.0)\n",
+             "    return np.clip(svm_p, 0.0, 1.0)\n",
+             "test_lifted_candidates_outrank_every_non_candidate_in_order"),
+            ("    rest[cand] = False\n", "    rest[:] = True\n",
+             "test_lifted_candidates_outrank_every_non_candidate_in_order"),
             ("    return float((K.sum() - np.trace(K)) / (n * n - n))\n",
              "    return float(K.sum() / (n * n))\n",
              "test_mean_off_diagonal_ignores_the_diagonal")]:

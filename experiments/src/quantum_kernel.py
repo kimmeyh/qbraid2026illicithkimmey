@@ -156,6 +156,21 @@ def second_stage(K_fit, y_fit, K_apply, seed):
     return oof, m.predict_proba(K_apply)[:, 1]
 
 
+def lift(svm_p, s1, split_rows, cand):
+    """Candidate scores mapped into (c, 1], where c is the highest stage-1
+    score among this split's rows that are NOT candidates. Every re-scored
+    candidate then ranks above every row stage 1 did not pass on, and the
+    order among candidates is the second stage's (Sprint 2 Phase 5 review,
+    Task I: unmapped, up to 564 test candidates scored below 0.163, the
+    highest non-candidate score, so PR-AUC mixed two scales). Uses stage-1
+    scores only, never labels."""
+    rest = split_rows.copy()
+    rest[cand] = False
+    c = float(s1[rest].max()) if rest.any() else 0.0
+    lo = np.nextafter(c, 1.0)
+    return lo + (1.0 - lo) * np.clip(svm_p, 0.0, 1.0)
+
+
 def rbf_kernel(A, B, gamma):
     d = (A ** 2).sum(1)[:, None] + (B ** 2).sum(1)[None, :] - 2 * A @ B.T
     return np.exp(-gamma * np.maximum(d, 0))
@@ -217,8 +232,8 @@ def main(argv=None) -> int:
             continue
         p = s1.copy()
         p_val_oof = s1.copy()
-        p_val_oof[vc] = oof
-        p[tc] = p_test
+        p_val_oof[vc] = lift(oof, s1, val, vc)
+        p[tc] = lift(p_test, s1, test, tc)
         thr = bl.validation_threshold(y[val], p_val_oof[val])
         metrics, conf = bl.score_sets(
             y, p, {"test": test, "test_without_tail": test & ~tail}, thr)
