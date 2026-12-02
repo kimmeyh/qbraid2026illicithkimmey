@@ -23,6 +23,7 @@
   "shot_check": "qiskit_aer.AerSimulator, 4000 shots, 10 entries"
  },
  "shot_check_max_abs_error": 0.0017,
+ "kernel_mean_off_diagonal": 0.005889,
  "reported_arm": "quantum_kernel",
  "test_metrics": {
   "test": {
@@ -185,14 +186,14 @@
  },
  "not_an_advantage": "8 qubits are classically simulable; this prototype shows a working hybrid, not a quantum advantage (ADR-0014)",
  "timing_seconds": {
-  "features_s": 30.8,
-  "quantum_kernel_s": 33.1,
-  "second_stage_s": 10.6,
-  "total_s": 75.7
+  "features_s": 31.3,
+  "quantum_kernel_s": 31.9,
+  "second_stage_s": 14.3,
+  "total_s": 79.3
  },
  "provenance": {
   "generator": "experiments/src/quantum_kernel.py",
-  "generator_commit": "23f73812414e94e5baa44616bd66f9a954b27367",
+  "generator_commit": "9a3f6edcdcef1cb960040b5ab4b386d8fef0b671",
   "generator_clean": true,
   "seeds": [
    0
@@ -212,7 +213,11 @@
    "qiskit": "2.6.2",
    "qiskit-aer": "0.18.4"
   },
-  "written_utc": "2026-12-02T05:20:06+00:00",
-  "run_id": "c89e5cf69e8346ce97222c903198d898"
+  "written_utc": "2026-12-02T06:34:09+00:00",
+  "run_id": "c577c9da54ac4e75a5d5c36692e43336",
+  "replaces": {
+   "reason": "F18 redesign: rerun at both seeds from one generator commit (plan Task D note, 5172ce2)",
+   "previous_run_id": "c89e5cf69e8346ce97222c903198d898"
+  }
  }
 }

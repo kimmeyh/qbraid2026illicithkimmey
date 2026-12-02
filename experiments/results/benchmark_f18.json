@@ -2,25 +2,35 @@
  "card": "F18",
  "design": "docs/adr/0014-quantum-approach.md",
  "protocol": "docs/PROTOCOL_SPLIT.md",
+ "rule": "docs/sprints/SPRINT_2_PLAN.md, Task D redesign note (2026-12-02), committed before this run",
+ "first_run": "commit 34952de: the row-bootstrap-only falsifier fired on the full test set",
  "arms": {
   "stage1_seed0": {
    "validation_threshold": 0.29448869824409485
   },
+  "quantum_kernel_seed0": {
+   "validation_threshold": 0.2629381986105681
+  },
+  "rbf_kernel_seed0": {
+   "validation_threshold": 0.18476082012602754
+  },
   "stage1_seed1": {
    "validation_threshold": 0.27546778321266174
   },
-  "quantum_kernel": {
-   "validation_threshold": 0.2629381986105681
+  "quantum_kernel_seed1": {
+   "validation_threshold": 0.27506127059178365
   },
-  "rbf_kernel": {
-   "validation_threshold": 0.18476082012602754
+  "rbf_kernel_seed1": {
+   "validation_threshold": 0.24441885183578804
   }
  },
  "sources": {
   "f15": "experiments/results/baseline_f15.json",
-  "f17": "experiments/results/hybrid_f17.json",
   "f15_scores_sha256": "92cb6fac20248b06d095022d7f5ad95f7aada5c040895d6916bd72a68d215818",
-  "f17_scores_sha256": "45389637d53aeb5d4477d908e1b7e7eba852b65586bdcf67fa01e8b1cdb11c2a"
+  "f17_seed0": "experiments/results/hybrid_f17.json",
+  "f17_seed0_scores_sha256": "45389637d53aeb5d4477d908e1b7e7eba852b65586bdcf67fa01e8b1cdb11c2a",
+  "f17_seed1": "experiments/results/hybrid_f17_seed1.json",
+  "f17_seed1_scores_sha256": "92d5739cb05437d092ab812414ad541012c9bb5318d4d9861143204ddec59222"
  },
  "bootstrap": {
   "kind": "paired Poisson bootstrap over test rows",
@@ -28,7 +38,7 @@
   "level": 0.95,
   "seed": 0
  },
- "comparisons": {
+ "results": {
   "test": {
    "arm_metrics": {
     "stage1_seed0": {
@@ -36,144 +46,299 @@
      "f1_at_validation_threshold": 0.564551,
      "f1_at_0.5": 0.552361
     },
+    "quantum_kernel_seed0": {
+     "pr_auc": 0.462455,
+     "f1_at_validation_threshold": 0.524345,
+     "f1_at_0.5": 0.344167
+    },
+    "rbf_kernel_seed0": {
+     "pr_auc": 0.585828,
+     "f1_at_validation_threshold": 0.586152,
+     "f1_at_0.5": 0.559228
+    },
     "stage1_seed1": {
      "pr_auc": 0.58585,
      "f1_at_validation_threshold": 0.578248,
      "f1_at_0.5": 0.560028
     },
-    "quantum_kernel": {
-     "pr_auc": 0.462455,
-     "f1_at_validation_threshold": 0.524345,
-     "f1_at_0.5": 0.344167
+    "quantum_kernel_seed1": {
+     "pr_auc": 0.470781,
+     "f1_at_validation_threshold": 0.537628,
+     "f1_at_0.5": 0.357583
     },
-    "rbf_kernel": {
-     "pr_auc": 0.585828,
-     "f1_at_validation_threshold": 0.586152,
-     "f1_at_0.5": 0.559228
+    "rbf_kernel_seed1": {
+     "pr_auc": 0.595692,
+     "f1_at_validation_threshold": 0.588655,
+     "f1_at_0.5": 0.568374
     }
    },
-   "reference_seed1_minus_seed0": {
-    "pr_auc": {
-     "difference": 0.011223,
-     "ci95": [
-      0.002254,
-      0.020503
-     ],
-     "contains_zero": false,
-     "verdict": "higher"
+   "within_family": {
+    "stage1_seed1_minus_seed0": {
+     "pr_auc": {
+      "difference": 0.011223,
+      "ci95": [
+       0.002254,
+       0.020503
+      ],
+      "contains_zero": false
+     },
+     "f1_at_validation_threshold": {
+      "difference": 0.013696,
+      "ci95": [
+       0.001277,
+       0.027183
+      ],
+      "contains_zero": false
+     },
+     "f1_at_0.5": {
+      "difference": 0.007668,
+      "ci95": [
+       -0.007728,
+       0.022437
+      ],
+      "contains_zero": true
+     }
     },
-    "f1_at_validation_threshold": {
-     "difference": 0.013696,
-     "ci95": [
-      0.001277,
-      0.027183
-     ],
-     "contains_zero": false,
-     "verdict": "higher"
+    "quantum_kernel_seed1_minus_seed0": {
+     "pr_auc": {
+      "difference": 0.008325,
+      "ci95": [
+       -0.014216,
+       0.03022
+      ],
+      "contains_zero": true
+     },
+     "f1_at_validation_threshold": {
+      "difference": 0.013283,
+      "ci95": [
+       -0.004251,
+       0.030759
+      ],
+      "contains_zero": true
+     },
+     "f1_at_0.5": {
+      "difference": 0.013417,
+      "ci95": [
+       -0.016424,
+       0.041671
+      ],
+      "contains_zero": true
+     }
     },
-    "f1_at_0.5": {
-     "difference": 0.007668,
-     "ci95": [
-      -0.007728,
-      0.022437
-     ],
-     "contains_zero": true,
-     "verdict": "no difference shown"
+    "rbf_kernel_seed1_minus_seed0": {
+     "pr_auc": {
+      "difference": 0.009863,
+      "ci95": [
+       0.001106,
+       0.019542
+      ],
+      "contains_zero": false
+     },
+     "f1_at_validation_threshold": {
+      "difference": 0.002502,
+      "ci95": [
+       -0.009953,
+       0.015707
+      ],
+      "contains_zero": true
+     },
+     "f1_at_0.5": {
+      "difference": 0.009147,
+      "ci95": [
+       -0.004716,
+       0.021505
+      ],
+      "contains_zero": true
+     }
     }
    },
-   "quantum_minus_rbf": {
-    "pr_auc": {
-     "difference": -0.123373,
-     "ci95": [
-      -0.139307,
-      -0.106987
-     ],
-     "contains_zero": false,
-     "verdict": "lower"
-    },
-    "f1_at_validation_threshold": {
-     "difference": -0.061808,
-     "ci95": [
-      -0.075918,
-      -0.04873
-     ],
-     "contains_zero": false,
-     "verdict": "lower"
-    },
-    "f1_at_0.5": {
-     "difference": -0.215061,
-     "ci95": [
-      -0.238628,
-      -0.190617
-     ],
-     "contains_zero": false,
-     "verdict": "lower"
-    }
+   "noise_band": {
+    "pr_auc": 0.011223,
+    "f1_at_validation_threshold": 0.013696,
+    "f1_at_0.5": 0.007668
    },
-   "quantum_minus_stage1": {
-    "pr_auc": {
-     "difference": -0.112172,
-     "ci95": [
-      -0.127847,
-      -0.09641
-     ],
-     "contains_zero": false,
-     "verdict": "lower"
-    },
-    "f1_at_validation_threshold": {
-     "difference": -0.040207,
-     "ci95": [
-      -0.053785,
-      -0.025228
-     ],
-     "contains_zero": false,
-     "verdict": "lower"
-    },
-    "f1_at_0.5": {
-     "difference": -0.208194,
-     "ci95": [
-      -0.232145,
-      -0.183962
-     ],
-     "contains_zero": false,
-     "verdict": "lower"
-    }
+   "falsifier_fired": {
+    "pr_auc": false,
+    "f1_at_validation_threshold": false,
+    "f1_at_0.5": false
    },
-   "rbf_minus_stage1": {
-    "pr_auc": {
-     "difference": 0.011201,
-     "ci95": [
-      0.006124,
-      0.016017
-     ],
-     "contains_zero": false,
-     "verdict": "higher"
+   "comparisons": {
+    "quantum_minus_rbf": {
+     "pr_auc": {
+      "seed0": {
+       "difference": -0.123373,
+       "ci95": [
+        -0.139307,
+        -0.106987
+       ],
+       "contains_zero": false
+      },
+      "seed1": {
+       "difference": -0.124911,
+       "ci95": [
+        -0.140365,
+        -0.107868
+       ],
+       "contains_zero": false
+      },
+      "verdict": "lower"
+     },
+     "f1_at_validation_threshold": {
+      "seed0": {
+       "difference": -0.061808,
+       "ci95": [
+        -0.075918,
+        -0.04873
+       ],
+       "contains_zero": false
+      },
+      "seed1": {
+       "difference": -0.051027,
+       "ci95": [
+        -0.065431,
+        -0.036289
+       ],
+       "contains_zero": false
+      },
+      "verdict": "lower"
+     },
+     "f1_at_0.5": {
+      "seed0": {
+       "difference": -0.215061,
+       "ci95": [
+        -0.238628,
+        -0.190617
+       ],
+       "contains_zero": false
+      },
+      "seed1": {
+       "difference": -0.210791,
+       "ci95": [
+        -0.234792,
+        -0.186872
+       ],
+       "contains_zero": false
+      },
+      "verdict": "lower"
+     }
     },
-    "f1_at_validation_threshold": {
-     "difference": 0.021601,
-     "ci95": [
-      0.012682,
-      0.031982
-     ],
-     "contains_zero": false,
-     "verdict": "higher"
+    "quantum_minus_stage1": {
+     "pr_auc": {
+      "seed0": {
+       "difference": -0.112172,
+       "ci95": [
+        -0.127847,
+        -0.09641
+       ],
+       "contains_zero": false
+      },
+      "seed1": {
+       "difference": -0.11507,
+       "ci95": [
+        -0.130778,
+        -0.098406
+       ],
+       "contains_zero": false
+      },
+      "verdict": "lower"
+     },
+     "f1_at_validation_threshold": {
+      "seed0": {
+       "difference": -0.040207,
+       "ci95": [
+        -0.053785,
+        -0.025228
+       ],
+       "contains_zero": false
+      },
+      "seed1": {
+       "difference": -0.04062,
+       "ci95": [
+        -0.053123,
+        -0.026439
+       ],
+       "contains_zero": false
+      },
+      "verdict": "lower"
+     },
+     "f1_at_0.5": {
+      "seed0": {
+       "difference": -0.208194,
+       "ci95": [
+        -0.232145,
+        -0.183962
+       ],
+       "contains_zero": false
+      },
+      "seed1": {
+       "difference": -0.202445,
+       "ci95": [
+        -0.225443,
+        -0.179854
+       ],
+       "contains_zero": false
+      },
+      "verdict": "lower"
+     }
     },
-    "f1_at_0.5": {
-     "difference": 0.006867,
-     "ci95": [
-      -0.004194,
-      0.018015
-     ],
-     "contains_zero": true,
-     "verdict": "no difference shown"
-    }
-   },
-   "falsifier": {
-    "rule": "the seed reference interval must contain 0, or the comparison on that metric cannot be read",
-    "metric_readable": {
-     "pr_auc": false,
-     "f1_at_validation_threshold": false,
-     "f1_at_0.5": true
+    "rbf_minus_stage1": {
+     "pr_auc": {
+      "seed0": {
+       "difference": 0.011201,
+       "ci95": [
+        0.006124,
+        0.016017
+       ],
+       "contains_zero": false
+      },
+      "seed1": {
+       "difference": 0.009841,
+       "ci95": [
+        0.005658,
+        0.013904
+       ],
+       "contains_zero": false
+      },
+      "verdict": "no difference shown"
+     },
+     "f1_at_validation_threshold": {
+      "seed0": {
+       "difference": 0.021601,
+       "ci95": [
+        0.012682,
+        0.031982
+       ],
+       "contains_zero": false
+      },
+      "seed1": {
+       "difference": 0.010407,
+       "ci95": [
+        0.000104,
+        0.020499
+       ],
+       "contains_zero": false
+      },
+      "verdict": "no difference shown"
+     },
+     "f1_at_0.5": {
+      "seed0": {
+       "difference": 0.006867,
+       "ci95": [
+        -0.004194,
+        0.018015
+       ],
+       "contains_zero": true
+      },
+      "seed1": {
+       "difference": 0.008346,
+       "ci95": [
+        -0.002243,
+        0.019251
+       ],
+       "contains_zero": true
+      },
+      "verdict": "no difference shown"
+     }
     }
    }
   },
@@ -184,149 +349,304 @@
      "f1_at_validation_threshold": 0.425594,
      "f1_at_0.5": 0.423475
     },
+    "quantum_kernel_seed0": {
+     "pr_auc": 0.303215,
+     "f1_at_validation_threshold": 0.386299,
+     "f1_at_0.5": 0.294344
+    },
+    "rbf_kernel_seed0": {
+     "pr_auc": 0.421078,
+     "f1_at_validation_threshold": 0.446872,
+     "f1_at_0.5": 0.438306
+    },
     "stage1_seed1": {
      "pr_auc": 0.406191,
      "f1_at_validation_threshold": 0.431978,
      "f1_at_0.5": 0.414112
     },
-    "quantum_kernel": {
-     "pr_auc": 0.303215,
-     "f1_at_validation_threshold": 0.386299,
-     "f1_at_0.5": 0.294344
+    "quantum_kernel_seed1": {
+     "pr_auc": 0.304262,
+     "f1_at_validation_threshold": 0.406604,
+     "f1_at_0.5": 0.289187
     },
-    "rbf_kernel": {
-     "pr_auc": 0.421078,
-     "f1_at_validation_threshold": 0.446872,
-     "f1_at_0.5": 0.438306
+    "rbf_kernel_seed1": {
+     "pr_auc": 0.421908,
+     "f1_at_validation_threshold": 0.443986,
+     "f1_at_0.5": 0.436965
     }
    },
-   "reference_seed1_minus_seed0": {
-    "pr_auc": {
-     "difference": 0.006852,
-     "ci95": [
-      -0.006202,
-      0.020119
-     ],
-     "contains_zero": true,
-     "verdict": "no difference shown"
+   "within_family": {
+    "stage1_seed1_minus_seed0": {
+     "pr_auc": {
+      "difference": 0.006852,
+      "ci95": [
+       -0.006202,
+       0.020119
+      ],
+      "contains_zero": true
+     },
+     "f1_at_validation_threshold": {
+      "difference": 0.006384,
+      "ci95": [
+       -0.010288,
+       0.022827
+      ],
+      "contains_zero": true
+     },
+     "f1_at_0.5": {
+      "difference": -0.009363,
+      "ci95": [
+       -0.028846,
+       0.009207
+      ],
+      "contains_zero": true
+     }
     },
-    "f1_at_validation_threshold": {
-     "difference": 0.006384,
-     "ci95": [
-      -0.010288,
-      0.022827
-     ],
-     "contains_zero": true,
-     "verdict": "no difference shown"
+    "quantum_kernel_seed1_minus_seed0": {
+     "pr_auc": {
+      "difference": 0.001047,
+      "ci95": [
+       -0.022276,
+       0.024186
+      ],
+      "contains_zero": true
+     },
+     "f1_at_validation_threshold": {
+      "difference": 0.020305,
+      "ci95": [
+       0.000999,
+       0.040889
+      ],
+      "contains_zero": false
+     },
+     "f1_at_0.5": {
+      "difference": -0.005157,
+      "ci95": [
+       -0.034815,
+       0.025361
+      ],
+      "contains_zero": true
+     }
     },
-    "f1_at_0.5": {
-     "difference": -0.009363,
-     "ci95": [
-      -0.028846,
-      0.009207
-     ],
-     "contains_zero": true,
-     "verdict": "no difference shown"
+    "rbf_kernel_seed1_minus_seed0": {
+     "pr_auc": {
+      "difference": 0.000831,
+      "ci95": [
+       -0.011008,
+       0.013556
+      ],
+      "contains_zero": true
+     },
+     "f1_at_validation_threshold": {
+      "difference": -0.002886,
+      "ci95": [
+       -0.019433,
+       0.012649
+      ],
+      "contains_zero": true
+     },
+     "f1_at_0.5": {
+      "difference": -0.001341,
+      "ci95": [
+       -0.018585,
+       0.016102
+      ],
+      "contains_zero": true
+     }
     }
    },
-   "quantum_minus_rbf": {
-    "pr_auc": {
-     "difference": -0.117863,
-     "ci95": [
-      -0.1349,
-      -0.099859
-     ],
-     "contains_zero": false,
-     "verdict": "lower"
-    },
-    "f1_at_validation_threshold": {
-     "difference": -0.060573,
-     "ci95": [
-      -0.077318,
-      -0.044593
-     ],
-     "contains_zero": false,
-     "verdict": "lower"
-    },
-    "f1_at_0.5": {
-     "difference": -0.143961,
-     "ci95": [
-      -0.167373,
-      -0.11879
-     ],
-     "contains_zero": false,
-     "verdict": "lower"
-    }
+   "noise_band": {
+    "pr_auc": 0.006852,
+    "f1_at_validation_threshold": 0.006384,
+    "f1_at_0.5": 0.009363
    },
-   "quantum_minus_stage1": {
-    "pr_auc": {
-     "difference": -0.096124,
-     "ci95": [
-      -0.113409,
-      -0.076085
-     ],
-     "contains_zero": false,
-     "verdict": "lower"
-    },
-    "f1_at_validation_threshold": {
-     "difference": -0.039295,
-     "ci95": [
-      -0.055473,
-      -0.023228
-     ],
-     "contains_zero": false,
-     "verdict": "lower"
-    },
-    "f1_at_0.5": {
-     "difference": -0.129131,
-     "ci95": [
-      -0.15321,
-      -0.10309
-     ],
-     "contains_zero": false,
-     "verdict": "lower"
-    }
+   "falsifier_fired": {
+    "pr_auc": false,
+    "f1_at_validation_threshold": true,
+    "f1_at_0.5": false
    },
-   "rbf_minus_stage1": {
-    "pr_auc": {
-     "difference": 0.021739,
-     "ci95": [
-      0.015109,
-      0.02853
-     ],
-     "contains_zero": false,
-     "verdict": "higher"
+   "comparisons": {
+    "quantum_minus_rbf": {
+     "pr_auc": {
+      "seed0": {
+       "difference": -0.117863,
+       "ci95": [
+        -0.1349,
+        -0.099859
+       ],
+       "contains_zero": false
+      },
+      "seed1": {
+       "difference": -0.117647,
+       "ci95": [
+        -0.137034,
+        -0.096951
+       ],
+       "contains_zero": false
+      },
+      "verdict": "lower"
+     },
+     "f1_at_validation_threshold": {
+      "seed0": {
+       "difference": -0.060573,
+       "ci95": [
+        -0.077318,
+        -0.044593
+       ],
+       "contains_zero": false
+      },
+      "seed1": {
+       "difference": -0.037382,
+       "ci95": [
+        -0.054497,
+        -0.020094
+       ],
+       "contains_zero": false
+      },
+      "verdict": "unreadable: falsifier fired"
+     },
+     "f1_at_0.5": {
+      "seed0": {
+       "difference": -0.143961,
+       "ci95": [
+        -0.167373,
+        -0.11879
+       ],
+       "contains_zero": false
+      },
+      "seed1": {
+       "difference": -0.147777,
+       "ci95": [
+        -0.17573,
+        -0.119859
+       ],
+       "contains_zero": false
+      },
+      "verdict": "lower"
+     }
     },
-    "f1_at_validation_threshold": {
-     "difference": 0.021278,
-     "ci95": [
-      0.010245,
-      0.032682
-     ],
-     "contains_zero": false,
-     "verdict": "higher"
+    "quantum_minus_stage1": {
+     "pr_auc": {
+      "seed0": {
+       "difference": -0.096124,
+       "ci95": [
+        -0.113409,
+        -0.076085
+       ],
+       "contains_zero": false
+      },
+      "seed1": {
+       "difference": -0.101929,
+       "ci95": [
+        -0.12124,
+        -0.081445
+       ],
+       "contains_zero": false
+      },
+      "verdict": "lower"
+     },
+     "f1_at_validation_threshold": {
+      "seed0": {
+       "difference": -0.039295,
+       "ci95": [
+        -0.055473,
+        -0.023228
+       ],
+       "contains_zero": false
+      },
+      "seed1": {
+       "difference": -0.025374,
+       "ci95": [
+        -0.041173,
+        -0.00842
+       ],
+       "contains_zero": false
+      },
+      "verdict": "unreadable: falsifier fired"
+     },
+     "f1_at_0.5": {
+      "seed0": {
+       "difference": -0.129131,
+       "ci95": [
+        -0.15321,
+        -0.10309
+       ],
+       "contains_zero": false
+      },
+      "seed1": {
+       "difference": -0.124925,
+       "ci95": [
+        -0.153371,
+        -0.099807
+       ],
+       "contains_zero": false
+      },
+      "verdict": "lower"
+     }
     },
-    "f1_at_0.5": {
-     "difference": 0.01483,
-     "ci95": [
-      0.000979,
-      0.028824
-     ],
-     "contains_zero": false,
-     "verdict": "higher"
-    }
-   },
-   "falsifier": {
-    "rule": "the seed reference interval must contain 0, or the comparison on that metric cannot be read",
-    "metric_readable": {
-     "pr_auc": true,
-     "f1_at_validation_threshold": true,
-     "f1_at_0.5": true
+    "rbf_minus_stage1": {
+     "pr_auc": {
+      "seed0": {
+       "difference": 0.021739,
+       "ci95": [
+        0.015109,
+        0.02853
+       ],
+       "contains_zero": false
+      },
+      "seed1": {
+       "difference": 0.015717,
+       "ci95": [
+        0.009604,
+        0.021726
+       ],
+       "contains_zero": false
+      },
+      "verdict": "higher"
+     },
+     "f1_at_validation_threshold": {
+      "seed0": {
+       "difference": 0.021278,
+       "ci95": [
+        0.010245,
+        0.032682
+       ],
+       "contains_zero": false
+      },
+      "seed1": {
+       "difference": 0.012008,
+       "ci95": [
+        -0.002011,
+        0.024996
+       ],
+       "contains_zero": true
+      },
+      "verdict": "unreadable: falsifier fired"
+     },
+     "f1_at_0.5": {
+      "seed0": {
+       "difference": 0.01483,
+       "ci95": [
+        0.000979,
+        0.028824
+       ],
+       "contains_zero": false
+      },
+      "seed1": {
+       "difference": 0.022852,
+       "ci95": [
+        0.008554,
+        0.036678
+       ],
+       "contains_zero": false
+      },
+      "verdict": "higher"
+     }
     }
    }
   }
  },
- "reported_arm": "quantum_kernel",
+ "reported_arm": "quantum_kernel_seed0",
  "test_metrics": {
   "test": {
    "f1_at_0.5": 0.344167,
@@ -374,13 +694,14 @@
   }
  },
  "not_an_advantage": "8 qubits are classically simulable; this prototype shows a working hybrid, not a quantum advantage (ADR-0014)",
- "runtime_seconds": 549,
+ "runtime_seconds": 722,
  "provenance": {
   "generator": "experiments/src/benchmark.py",
-  "generator_commit": "d9c103b3ed43090b1b81b415e1627dbf64479300",
+  "generator_commit": "9a3f6edcdcef1cb960040b5ab4b386d8fef0b671",
   "generator_clean": true,
   "seeds": [
-   0
+   0,
+   1
   ],
   "versions": {
    "python": "3.14.10",
@@ -397,7 +718,11 @@
    "qiskit": "2.6.2",
    "qiskit-aer": "0.18.4"
   },
-  "written_utc": "2026-12-02T05:36:04+00:00",
-  "run_id": "9bc46ff0fd404459b6db41e337ecde2a"
+  "written_utc": "2026-12-02T06:47:47+00:00",
+  "run_id": "791e9d39e77e4f3996abf1cbea0aac04",
+  "replaces": {
+   "reason": "F18 redesign: rerun at both seeds from one generator commit (plan Task D note, 5172ce2)",
+   "previous_run_id": "9bc46ff0fd404459b6db41e337ecde2a"
+  }
  }
 }
