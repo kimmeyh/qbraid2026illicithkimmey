@@ -15,7 +15,9 @@
 
 ## Answers
 
-(Recorded here when given.)
+- V1 (team lead, 2026-12-02): two changes. "need to get from this to the actual paper and then reference the paper as appropriate (all these papers should be on disk and pointed to by the EDB DB)", and the fault-tolerance condition is "false ... it just needs correction for the errors, which is possible with more shots and statistical analysis of the results". Claude read each cited paper on disk and raised D6 and D7. Answer "updated: d6. 1 d7. 2". Done as Task J (#20): the argument, the three learning documents and ADR-0014 cite each outside claim by paper; the argument has a References section. Reading the papers also corrected the misused sample-complexity claim (Cerezo et al. 2023, p. 9) and moved the concentration claim to its primary paper (Thanasilp et al. 2024). V1 is open until the team lead confirms the revised text.
+- V2 (team lead, 2026-12-02, verbatim: "V2. accept to report the rerun"): the Task I rerun is the reported result.
+- V3: not yet answered.
 
 ## For information (no action needed)
 

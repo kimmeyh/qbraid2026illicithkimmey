@@ -1,6 +1,6 @@
 # ML, QML and QC Understandings about Quantum Advantage: ML Expert
 
-**Version 1.0**, 2026-12-02
+**Version 1.1**, 2026-12-02
 
 **Purpose**: What this entry has learned, for a reader who knows machine learning and evaluation but not quantum computing.
 **Audience**: Machine learning practitioners. Plain-terms definitions are in the [laymen version](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md); this document defines only what that one lacks.
@@ -26,11 +26,13 @@ Differences carry a [paired bootstrap](#ml2-paired-bootstrap) interval over test
 
 ## What outside research says
 
-- Quantum feature selection for fraud matched classical feature selection on area under the curve on an under-sampled subset (EvidenceBasedDB `fraud-qsvm-feature-selection-vs-classical-features`, low).
-- A [quantum kernel](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-quantum-kernel) blended with every classical baseline on a public fraud benchmark got a blend weight of 0.00 (EvidenceBasedDB `qubit-lab-baf-fraud-no-complementary-signal`, low).
+- Quantum feature selection for fraud matched classical feature selection on area under the curve on an under-sampled subset (Grossi et al. 2022, Table 6, p. 8; EvidenceBasedDB `fraud-qsvm-feature-selection-vs-classical-features`, low).
+- A [quantum kernel](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-quantum-kernel) blended with every classical baseline on a public fraud benchmark got a blend weight of 0.00 (qubit-lab.ch evidence page, run 5, read 2026-11-21; EvidenceBasedDB `qubit-lab-baf-fraud-no-complementary-signal`, low).
+- For data of purely classical origin no exponential quantum advantage is known; a polynomial advantage is reasonable to expect. The provable sample-complexity advantages are for data from quantum experiments (Cerezo et al. 2023, p. 9; EvidenceBasedDB `cerezo-no-known-exponential-advantage-classical-data`, moderate).
 
 ## Change list
 
+- 1.1, 2026-12-02: each outside claim now names its paper and where in it the claim is, and the classical-data limit on quantum advantage is added (Sprint 2 Task J, decision D7).
 - 1.0, 2026-12-02: first version (master plan F7).
 
 ## Appendix: Terms this document adds

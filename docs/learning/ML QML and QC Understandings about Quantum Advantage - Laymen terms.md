@@ -1,6 +1,6 @@
 # ML, QML and QC Understandings about Quantum Advantage: Laymen Terms
 
-**Version 1.0**, 2026-12-02
+**Version 1.1**, 2026-12-02
 
 **Purpose**: What this entry has learned about catching illicit payments with machine learning and with a quantum computer, in plain words.
 **Audience**: Anyone; no machine learning or quantum background is needed. The [machine learning version](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20ML%20Expert.md) and the [quantum computing version](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20QC%20Expert.md) go deeper.
@@ -33,12 +33,13 @@ At this size the quantum part does not help, and a quantum computer is not neede
 
 ## What outside research says
 
-- A quantum kernel added nothing to classical models on a public card-fraud benchmark (EvidenceBasedDB `qubit-lab-baf-fraud-no-complementary-signal`, low).
-- No one has shown an end-to-end quantum advantage on practical finance problems (EvidenceBasedDB `herman-end-to-end-quantum-advantage-for-finance-unproven`, low).
-- The dataset's authors' best score on this set leaves much room to improve (EvidenceBasedDB `altman-baseline-f1-far-below-perfect-no-ceiling`, low).
+- A quantum kernel added nothing to classical models on a public card-fraud benchmark (qubit-lab.ch evidence page, run 5, read 2026-11-21; EvidenceBasedDB `qubit-lab-baf-fraud-no-complementary-signal`, low).
+- No one has shown an end-to-end quantum advantage on practical finance problems (Herman et al. 2023, "Quantum computing for finance", Conclusion, p. 20; EvidenceBasedDB `herman-end-to-end-quantum-advantage-for-finance-unproven`, low).
+- The dataset's authors' best score on this set leaves much room to improve (Altman et al. 2024, "Realistic Synthetic Financial Transactions for Anti-Money Laundering Models", Section 4 and Table 2; EvidenceBasedDB `altman-baseline-f1-far-below-perfect-no-ceiling`, low).
 
 ## Change list
 
+- 1.1, 2026-12-02: each outside claim now names its source and where in it the claim is (Sprint 2 Task J, decision D7).
 - 1.0, 2026-12-02: first version (master plan F7).
 
 ## Appendix A: Terms

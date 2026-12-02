@@ -79,3 +79,43 @@ Each decision is written here in full before it is shown. A decision shown again
 **Recommendation.** Option 1. It is the only lane with a measurable comparison against a fair classical control inside the F17 timebox, and the ADR keeps the optimization lane for the roadmap (F21).
 
 **Answer.** 1 (team lead, 2026-12-01, verbatim: "d5. 1"). ADR-0014 accepted; F17 builds on it.
+
+## D6. The fault-tolerance condition in the advantage argument (2026-12-02, Manual Validation V1)
+
+**What.** `docs/slides/ADVANTAGE_ARGUMENT.md` says: "The proven kernel separation uses a feature map that runs Shor's algorithm, so it needs a fault-tolerant quantum computer (EDB: qml-svm-qke-learns-dlp-concept-class)." The team lead says this is false: the separation needs only correction for errors, which more shots and statistical analysis can give. The paper was read on disk (`D:\Data\Harold\EvidenceBasedDB\Papers\2020-10_Liu_A-rigorous-and-robust-quantum-speed-up-in-supervised.pdf`):
+- Abstract, p. 1: "Our quantum classifier is a conventional support vector machine that uses a fault-tolerant quantum computer to estimate a kernel function."
+- p. 4: the feature state "can be efficiently prepared on a fault tolerant quantum computer by a circuit U(x) which uses Shor's algorithm as a subroutine" (EDB: liu-feature-state-preparation-uses-shor-fault-tolerant).
+- p. 6: the robustness the title names is to finite-sampling noise, "even when the quantum computer is fully error corrected": shot noise is modeled as additive error with variance 1/R for R shots.
+So the paper separates two noise sources. More shots handle sampling noise, and the theorem covers that. Gate errors in a deep Shor circuit are a different source, and the paper assumes they are corrected. The store also holds evidence that error mitigation (statistical post-processing without error correction) costs a sampling overhead that grows exponentially with circuit depth (EDB: ehrlich-pec-unbiased-exponential-overhead) and with qubits and layers (EDB: tilly-error-mitigation-variance-exponential-in-qubits-and-layers, after Takagi et al.). It also holds the counterpoint that mitigation has given accurate results beyond brute-force simulation on pre-fault-tolerant hardware (EDB: fischer-error-mitigation-cited). That result was not for a Shor-sized circuit.
+
+**Why it matters.** This is slide text the judges score. A claim that contradicts the abstract of the paper it cites is the easiest kind for an expert judge to catch. Keeping the claim and adding the distinction answers the team lead's point inside the slide.
+
+**Options.**
+
+1. Keep the condition and add the distinction. The bullet becomes: the proof assumes a fault-tolerant quantum computer for the Shor-based feature map (Liu et al. 2021, abstract and p. 4). It is robust to shot noise, which more shots reduce (p. 6), but not to gate errors. Error mitigation can stand in for error correction only at a sampling cost that grows exponentially with circuit depth (Ehrlich et al.; Tilly et al., after Takagi et al.), so a Shor-sized circuit is out of reach without error correction. The same wording goes to the QC-expert learning document. Kind: Prevention (the slide states what the source states, and names the shots-versus-gate-errors distinction a judge would test). Cost: about 10 minutes; files: `docs/slides/ADVANTAGE_ARGUMENT.md`, the QC-expert learning document.
+2. Rewrite the condition as stated in V1: the separation needs error correction or mitigation, which more shots and statistical analysis of the results can give. Kind: Workaround (it changes the wording, but the cited paper's abstract says otherwise). Cost: about 5 minutes; same two files.
+
+**Recommendation.** Option 1. The paper's abstract names a fault-tolerant quantum computer, and the shot-noise robustness on p. 6 is stated for a machine that is already error corrected. Option 2 would put a claim on the slide that the cited source contradicts.
+
+**Options per the answer.** None depend on another decision.
+
+**Answer.** 1 (team lead, 2026-12-02, verbatim: "updated: d6. 1 d7. 2"). Done as Sprint 2 Task J.
+
+## D7. How the advantage argument cites its sources, and where else the change goes (2026-12-02, Manual Validation V1)
+
+**What.** In V1 the team lead asked that each `EDB: <id>` citation be traced to the actual paper, which should be on disk and pointed to by EvidenceBasedDB, and that the paper be referenced. All 8 ids in the argument resolve to a source whose local file exists (`paper_fields.access`): Cerezo et al. 2023 (two claims), Grossi et al. 2022, Herman et al. 2023, Liu et al. 2021, Gómez et al. 2026, Bhalgami 2026, and the qubit-lab.ch evidence page (a web page, saved locally). Reading the papers found three content errors, which are fixed whatever the answer here:
+- The sample-efficiency bullet misuses Cerezo et al. (Section IV.B, p. 9). Their provable sample-complexity advantage is for data from quantum experiments (quantum sensor and memory). For data "of a purely classical origin" they state "there is no known exponential advantage", a polynomial advantage is "reasonable to expect", and a quadratic one is provable, likely with impact once fault-tolerant machines exist. The bullet is rewritten to say that (EDB: cerezo-no-known-exponential-advantage-classical-data).
+- Two concentration claims cite second-hand records ("as cited by" Bhalgami and Gómez et al.). The primary paper, Thanasilp et al. (arXiv:2208.11060), has its own record and a local file, so it is cited directly.
+
+**Why it matters.** A judge can check a named paper; a store id alone means nothing to them. The three learning documents and ADR-0014 cite the same way, and the QC-expert document repeats the fault-tolerance claim (D6), so changing only the slide leaves them inconsistent.
+
+**Options.**
+
+1. The argument only. Each claim cites the paper inline (author, year, section and page), and a References section at the end lists each paper in full (authors, title, venue, arXiv id and DOI) with its EDB id for traceability. Local file paths are not printed, because the slide text is outward and the paths are private. Kind: Workaround (the learning documents and ADR-0014 keep id-only citations). Cost: about 25 minutes; one file.
+2. Option 1, plus the three learning documents and ADR-0014: each outside claim names its paper (author, year, section and page) beside its existing EvidenceBasedDB id and grade, which their guard checks. Kind: Prevention (one citation style everywhere the same sources appear). Cost: about 45 minutes; five files, plus a guard rerun.
+
+**Recommendation.** Option 2. The QC-expert document already repeats the fault-tolerance claim. The learning documents feed the deck later, so fixing them now stops the id-only style from spreading.
+
+**Options per the answer.** None depend on another decision.
+
+**Answer.** 2 (team lead, 2026-12-02, verbatim: "updated: d6. 1 d7. 2"). Done as Sprint 2 Task J.

@@ -1,6 +1,6 @@
 # ML, QML and QC Understandings about Quantum Advantage: QC Expert
 
-**Version 1.0**, 2026-12-02
+**Version 1.1**, 2026-12-02
 
 **Purpose**: What this entry has learned, for a reader who knows quantum computing but not fraud detection.
 **Audience**: Quantum computing researchers. Plain-terms definitions are in the [laymen version](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md), evaluation terms in the [machine learning version](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20ML%20Expert.md); this document defines only what both lack.
@@ -24,12 +24,15 @@ At 8 qubits every state has 256 amplitudes, so the [quantum kernel](ML%20QML%20a
 
 ## What outside research says
 
-- A quantum kernel can only add something if the overlaps of its encoded states are hard to simulate classically (EvidenceBasedDB `cerezo-embedding-property-hard-to-simulate`, low).
-- A quantum-kernel classifier provably learns a concept class no efficient classical learner can, but its feature map runs Shor's algorithm and needs fault tolerance (EvidenceBasedDB `qml-svm-qke-learns-dlp-concept-class`, moderate).
-- Kernel values concentrate exponentially with system size (EvidenceBasedDB `thanasilp-concentration-cited`, low).
+- A quantum kernel can only add something if the overlaps of its encoded states are hard to simulate classically (Cerezo et al. 2023, p. 6; EvidenceBasedDB `cerezo-embedding-property-hard-to-simulate`, low).
+- A quantum-kernel classifier provably learns a concept class no efficient classical learner can (Liu et al. 2021, abstract and Theorem 2; EvidenceBasedDB `qml-svm-qke-learns-dlp-concept-class`, moderate).
+- Its feature states are prepared by a circuit that uses Shor's algorithm, on a fault-tolerant quantum computer (Liu et al. 2021, p. 4; EvidenceBasedDB `liu-feature-state-preparation-uses-shor-fault-tolerant`, low). The proof is robust to shot noise, which more shots reduce, and the paper notes that this noise remains on a fully error-corrected machine (p. 6); it does not cover gate errors.
+- Error mitigation without error correction has a sampling overhead that, for common noise models, grows exponentially with circuit depth (Ehrlich et al. 2026, p. 25; EvidenceBasedDB `ehrlich-pec-unbiased-exponential-overhead`, low), and most mitigation methods raise the variance exponentially in qubits and layers (Tilly et al. 2022, Section 8.7, after Takagi et al.; EvidenceBasedDB `tilly-error-mitigation-variance-exponential-in-qubits-and-layers`, low).
+- Under certain conditions, quantum kernel values concentrate exponentially in the number of qubits toward a fixed value, so a model trained with polynomially many measurements ignores its input (Thanasilp et al. 2024, abstract; EvidenceBasedDB `kernel-exponential-concentration`, low).
 
 ## Change list
 
+- 1.1, 2026-12-02: each outside claim now names its paper and where in it the claim is. The fault-tolerance claim now separates shot noise, which the proof covers, from gate errors, which it does not, and adds the cost of error mitigation. The concentration claim now cites the primary paper (Sprint 2 Task J, decisions D6 and D7).
 - 1.0, 2026-12-02: first version (master plan F7).
 
 ## Appendix: Terms this document adds
