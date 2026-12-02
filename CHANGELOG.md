@@ -4,6 +4,8 @@
 
 ## 2026-12-01
 
+- Sprint 2 Task A (F16, #10): `docs/adr/0014-quantum-approach.md` (Proposed) chooses the quantum-classifier lane as a second stage: an 8-qubit quantum fidelity-kernel SVM re-scores the baseline's highest-ranked transactions, against a classical RBF-kernel control on the same candidates; Qiskit statevectors and Qiskit Aer, local only. Each claim is cited to EvidenceBasedDB. Approval asked as D5 before F17 starts (D2 option 1).
+
 - Sprint 2 planning: the team lead selected F15, F16, F17, F18, F19, F3, F6 and F7 (D1). `docs/sprints/SPRINT_2_PLAN.md` (draft for approval) with card estimates, the capability pre-flight on Python 3.14 (gradient boosting, qiskit-aer, pennylane, qbraid) and the measured runtime of F15's steps on the real rows; decisions D2 (when the F16 ADR is approved) and D3 (the results-store shape). `docs/sprints/SPRINT_1_SUMMARY.md` written (three-doc rule) and linked in the master plan.
 
 - Sprint 1 delivery cycle and Sprint 2 backlog refinement: PR #8 merged to develop and PR #9 develop to main; the Sprint 2 branch was created from the Sprint 1 branch (6.6). Pass 1 pruned the shipped cards (F10, F1, F2, F11, F12, F14) and F13, whose full-job time was measured on 2026-11-30. Pass 2 marked F3's trigger reached (`data_profile.json`), cleared dependencies on shipped cards, re-estimated F15 at about 110 minutes from Sprint 1's actuals, and wrote the Sprint 2 scope decision (`docs/sprints/SPRINT_2_DECISIONS.md` D1).

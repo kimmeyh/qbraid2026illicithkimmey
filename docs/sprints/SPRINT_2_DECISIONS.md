@@ -63,3 +63,19 @@ Each decision is written here in full before it is shown. A decision shown again
 **Recommendation.** Option 3. It keeps the most buffer, puts a sprint boundary (review and merge) between the evidence and the deck that cites it, and gives the Discord instructions (A3) time to arrive before the deck is built. Option 2 saves one sprint's overhead but builds the deck before the format is known.
 
 **Answer.** 1, amended by the team lead (2026-12-01; verbatim reply under D2): the selected scope is kept, and the quoted part of option 1, "Claude raises a Class 3 question at the end of E if the time left is short", is struck: "no time limit, no warning, no question, just keep going". Claude executes A to H in order without a time-based question.
+
+## D5. Approve the quantum approach, ADR-0014 (2026-12-01)
+
+**What.** Task A (F16) wrote `docs/adr/0014-quantum-approach.md`. Per D2 option 1, F17 starts only after the team lead approves the lane. The ADR proposes the "quantum classifier for rare-event detection" lane, built as a second stage: the F15 XGBoost baseline scores every transaction; the transactions it ranks highest are re-scored by an SVM with an 8-qubit quantum fidelity kernel (Qiskit 2.6.2 statevectors, Qiskit Aer 0.18.4 for a finite-shot check, local only); and a classical control arm runs the same SVM with an RBF kernel on the same candidates. The second stage is fitted on validation-period candidates only.
+
+**Why it matters.** The lane drives F17 (prototype), F18 (benchmark) and F19 (the advantage argument the judges score). The evidence says a quantum component has added nothing measurable on classical tabular data so far, and at 8 qubits the kernel is classically simulable, so the prototype cannot show an advantage itself; the ADR says so, and F19 must. What each lane gains: the kernel lane gives a measured comparison against a fair classical control inside the timebox; the optimization lane matches the "graph problem" framing but has no measurable comparison reachable in 120 minutes; the generative lane targets the imbalance directly but has the weakest evidence.
+
+**Options.**
+
+1. Approve ADR-0014 as written: the quantum-kernel second stage with the classical-kernel control. Kind: Prevention (F17 builds on an approved lane, with a fair control in the design). Cost: F17 as planned, 120 minutes; files: one new module and its tests, `experiments/requirements.txt`.
+2. Choose the optimization lane instead: QAOA on a small QUBO for a suspicious-subgraph search around the stage-1 alerts (about 20 graph nodes on a simulator), with a classical exact solver as the control. Claude rewrites ADR-0014 to that lane before F17. Kind: Prevention. Cost: about 20 minutes to rewrite the ADR; F17 at risk of its 120-minute timebox, because scoring found subgraphs against F1 and PR-AUC needs a design the ADR does not have yet.
+3. Choose the generative lane instead: a quantum circuit Born machine that generates illicit-like rows to augment training, with classical oversampling as the control. Claude rewrites ADR-0014 to that lane before F17. Kind: Prevention. Cost: about 20 minutes to rewrite the ADR; F17 within its timebox only with a coarse discretization of the features.
+
+**Recommendation.** Option 1. It is the only lane with a measurable comparison against a fair classical control inside the F17 timebox, and the ADR keeps the optimization lane for the roadmap (F21).
+
+**Answer.** Pending.
