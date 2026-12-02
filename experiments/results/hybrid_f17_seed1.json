@@ -27,16 +27,16 @@
  "reported_arm": "quantum_kernel",
  "test_metrics": {
   "test": {
-   "f1_at_0.5": 0.357583,
-   "f1_at_validation_threshold": 0.537628,
-   "pr_auc": 0.470781,
+   "f1_at_0.5": 0.468009,
+   "f1_at_validation_threshold": 0.551149,
+   "pr_auc": 0.472779,
    "rows": 1015882,
    "illicit": 1798
   },
   "test_without_tail": {
-   "f1_at_0.5": 0.289187,
-   "f1_at_validation_threshold": 0.406604,
-   "pr_auc": 0.304262,
+   "f1_at_0.5": 0.357623,
+   "f1_at_validation_threshold": 0.40915,
+   "pr_auc": 0.305895,
    "rows": 1014774,
    "illicit": 1143
   }
@@ -44,48 +44,48 @@
  "confusion": {
   "test": {
    "t=0.5": {
-    "tp": 435,
-    "fp": 200,
-    "tn": 1013884,
-    "fn": 1363
+    "tp": 651,
+    "fp": 333,
+    "tn": 1013751,
+    "fn": 1147
    },
    "t=validation": {
-    "tp": 868,
-    "fp": 563,
-    "tn": 1013521,
-    "fn": 930
+    "tp": 959,
+    "fp": 723,
+    "tn": 1013361,
+    "fn": 839
    }
   },
   "test_without_tail": {
    "t=0.5": {
-    "tp": 226,
-    "fp": 194,
-    "tn": 1013437,
-    "fn": 917
+    "tp": 319,
+    "fp": 322,
+    "tn": 1013309,
+    "fn": 824
    },
    "t=validation": {
-    "tp": 431,
-    "fp": 546,
-    "tn": 1013085,
-    "fn": 712
+    "tp": 474,
+    "fp": 700,
+    "tn": 1012931,
+    "fn": 669
    }
   }
  },
  "arms": {
   "quantum_kernel": {
-   "validation_threshold": 0.27506127059178365,
+   "validation_threshold": 0.32972588160795785,
    "test_metrics": {
     "test": {
-     "f1_at_0.5": 0.357583,
-     "f1_at_validation_threshold": 0.537628,
-     "pr_auc": 0.470781,
+     "f1_at_0.5": 0.468009,
+     "f1_at_validation_threshold": 0.551149,
+     "pr_auc": 0.472779,
      "rows": 1015882,
      "illicit": 1798
     },
     "test_without_tail": {
-     "f1_at_0.5": 0.289187,
-     "f1_at_validation_threshold": 0.406604,
-     "pr_auc": 0.304262,
+     "f1_at_0.5": 0.357623,
+     "f1_at_validation_threshold": 0.40915,
+     "pr_auc": 0.305895,
      "rows": 1014774,
      "illicit": 1143
     }
@@ -93,30 +93,30 @@
    "confusion": {
     "test": {
      "t=0.5": {
-      "tp": 435,
-      "fp": 200,
-      "tn": 1013884,
-      "fn": 1363
+      "tp": 651,
+      "fp": 333,
+      "tn": 1013751,
+      "fn": 1147
      },
      "t=validation": {
-      "tp": 868,
-      "fp": 563,
-      "tn": 1013521,
-      "fn": 930
+      "tp": 959,
+      "fp": 723,
+      "tn": 1013361,
+      "fn": 839
      }
     },
     "test_without_tail": {
      "t=0.5": {
-      "tp": 226,
-      "fp": 194,
-      "tn": 1013437,
-      "fn": 917
+      "tp": 319,
+      "fp": 322,
+      "tn": 1013309,
+      "fn": 824
      },
      "t=validation": {
-      "tp": 431,
-      "fp": 546,
-      "tn": 1013085,
-      "fn": 712
+      "tp": 474,
+      "fp": 700,
+      "tn": 1012931,
+      "fn": 669
      }
     }
    },
@@ -126,19 +126,19 @@
    }
   },
   "rbf_kernel": {
-   "validation_threshold": 0.24441885183578804,
+   "validation_threshold": 0.3013940800585483,
    "test_metrics": {
     "test": {
-     "f1_at_0.5": 0.568374,
-     "f1_at_validation_threshold": 0.588655,
-     "pr_auc": 0.59569,
+     "f1_at_0.5": 0.579957,
+     "f1_at_validation_threshold": 0.579428,
+     "pr_auc": 0.595682,
      "rows": 1015882,
      "illicit": 1798
     },
     "test_without_tail": {
-     "f1_at_0.5": 0.436965,
-     "f1_at_validation_threshold": 0.443986,
-     "pr_auc": 0.421907,
+     "f1_at_0.5": 0.448457,
+     "f1_at_validation_threshold": 0.432188,
+     "pr_auc": 0.422172,
      "rows": 1014774,
      "illicit": 1143
     }
@@ -146,30 +146,30 @@
    "confusion": {
     "test": {
      "t=0.5": {
-      "tp": 771,
-      "fp": 144,
-      "tn": 1013940,
-      "fn": 1027
+      "tp": 816,
+      "fp": 200,
+      "tn": 1013884,
+      "fn": 982
      },
      "t=validation": {
-      "tp": 908,
-      "fp": 379,
-      "tn": 1013705,
-      "fn": 890
+      "tp": 983,
+      "fp": 612,
+      "tn": 1013472,
+      "fn": 815
      }
     },
     "test_without_tail": {
      "t=0.5": {
-      "tp": 357,
-      "fp": 134,
-      "tn": 1013497,
-      "fn": 786
+      "tp": 385,
+      "fp": 189,
+      "tn": 1013442,
+      "fn": 758
      },
      "t=validation": {
-      "tp": 430,
-      "fp": 364,
-      "tn": 1013267,
-      "fn": 713
+      "tp": 478,
+      "fp": 591,
+      "tn": 1013040,
+      "fn": 665
      }
     }
    },
@@ -181,19 +181,19 @@
  },
  "per_row_scores": {
   "path": "data/processed/f17_scores_seed1.parquet",
-  "sha256": "92d5739cb05437d092ab812414ad541012c9bb5318d4d9861143204ddec59222",
+  "sha256": "3c4c64ade46407fc4a87e085faf0021785e72b52b78f17aef51a2e8c15d69fd2",
   "note": "hand-built until F6 ports outcome_record (CLAUDE.md)"
  },
  "not_an_advantage": "8 qubits are classically simulable; this prototype shows a working hybrid, not a quantum advantage (ADR-0014)",
  "timing_seconds": {
-  "features_s": 29.3,
-  "quantum_kernel_s": 31.0,
-  "second_stage_s": 13.4,
-  "total_s": 75.4
+  "features_s": 28.9,
+  "quantum_kernel_s": 28.1,
+  "second_stage_s": 6.9,
+  "total_s": 65.0
  },
  "provenance": {
   "generator": "experiments/src/quantum_kernel.py",
-  "generator_commit": "9a3f6edcdcef1cb960040b5ab4b386d8fef0b671",
+  "generator_commit": "8a4bbafcc5db9da5ac50cf11d57df7a039292c20",
   "generator_clean": true,
   "seeds": [
    1
@@ -213,7 +213,11 @@
    "qiskit": "2.6.2",
    "qiskit-aer": "0.18.4"
   },
-  "written_utc": "2026-12-02T06:35:35+00:00",
-  "run_id": "9a49cb139b7546c387697ef9e5b0d446"
+  "written_utc": "2026-12-02T08:05:42+00:00",
+  "run_id": "8c2abaecf2794832a71e48ecd5c1df4b",
+  "replaces": {
+   "reason": "Phase 5 review fix (#19): candidates ranked above non-candidates",
+   "previous_run_id": "9a49cb139b7546c387697ef9e5b0d446"
+  }
  }
 }

@@ -631,7 +631,7 @@ PROOFS = [
     (DOC2, "0.575 at seed 0", "0.775 at seed 0",
      "test_every_claim_figure_is_in_a_cited_source",
      "a figure not in its cited JSON"),
-    (DOC1, "-0.123, with a 95% interval", "-0.223, with a 95% interval",
+    (DOC1, "-0.122, with a 95% interval", "-0.222, with a 95% interval",
      "test_every_claim_figure_is_in_a_cited_source",
      "a signed figure not in its cited JSON"),
     (DOC1, "`herman-end-to-end-quantum-advantage-for-finance-unproven`, low",

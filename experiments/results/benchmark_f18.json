@@ -9,28 +9,28 @@
    "validation_threshold": 0.29448869824409485
   },
   "quantum_kernel_seed0": {
-   "validation_threshold": 0.2629381986105681
+   "validation_threshold": 0.3202695515227914
   },
   "rbf_kernel_seed0": {
-   "validation_threshold": 0.18476082012602754
+   "validation_threshold": 0.24817309443073193
   },
   "stage1_seed1": {
    "validation_threshold": 0.27546778321266174
   },
   "quantum_kernel_seed1": {
-   "validation_threshold": 0.27506127059178365
+   "validation_threshold": 0.32972588160795785
   },
   "rbf_kernel_seed1": {
-   "validation_threshold": 0.24441885183578804
+   "validation_threshold": 0.3013940800585483
   }
  },
  "sources": {
   "f15": "experiments/results/baseline_f15.json",
   "f15_scores_sha256": "92cb6fac20248b06d095022d7f5ad95f7aada5c040895d6916bd72a68d215818",
   "f17_seed0": "experiments/results/hybrid_f17.json",
-  "f17_seed0_scores_sha256": "45389637d53aeb5d4477d908e1b7e7eba852b65586bdcf67fa01e8b1cdb11c2a",
+  "f17_seed0_scores_sha256": "964cf9bc724db065576c2c9ca2529dc6c33079ad6a3c72cd9ffe23895301d8e4",
   "f17_seed1": "experiments/results/hybrid_f17_seed1.json",
-  "f17_seed1_scores_sha256": "92d5739cb05437d092ab812414ad541012c9bb5318d4d9861143204ddec59222"
+  "f17_seed1_scores_sha256": "3c4c64ade46407fc4a87e085faf0021785e72b52b78f17aef51a2e8c15d69fd2"
  },
  "bootstrap": {
   "kind": "paired Poisson bootstrap over test rows",
@@ -47,14 +47,14 @@
      "f1_at_0.5": 0.552361
     },
     "quantum_kernel_seed0": {
-     "pr_auc": 0.462455,
-     "f1_at_validation_threshold": 0.524345,
-     "f1_at_0.5": 0.344167
+     "pr_auc": 0.463981,
+     "f1_at_validation_threshold": 0.547496,
+     "f1_at_0.5": 0.443295
     },
     "rbf_kernel_seed0": {
-     "pr_auc": 0.585828,
-     "f1_at_validation_threshold": 0.586152,
-     "f1_at_0.5": 0.559228
+     "pr_auc": 0.585945,
+     "f1_at_validation_threshold": 0.556255,
+     "f1_at_0.5": 0.574201
     },
     "stage1_seed1": {
      "pr_auc": 0.58585,
@@ -62,14 +62,14 @@
      "f1_at_0.5": 0.560028
     },
     "quantum_kernel_seed1": {
-     "pr_auc": 0.470781,
-     "f1_at_validation_threshold": 0.537628,
-     "f1_at_0.5": 0.357583
+     "pr_auc": 0.472779,
+     "f1_at_validation_threshold": 0.551149,
+     "f1_at_0.5": 0.468009
     },
     "rbf_kernel_seed1": {
-     "pr_auc": 0.595692,
-     "f1_at_validation_threshold": 0.588655,
-     "f1_at_0.5": 0.568374
+     "pr_auc": 0.595684,
+     "f1_at_validation_threshold": 0.579428,
+     "f1_at_0.5": 0.579957
     }
    },
    "within_family": {
@@ -101,52 +101,52 @@
     },
     "quantum_kernel_seed1_minus_seed0": {
      "pr_auc": {
-      "difference": 0.008325,
+      "difference": 0.008798,
       "ci95": [
-       -0.014216,
-       0.03022
+       -0.01322,
+       0.030577
       ],
       "contains_zero": true
      },
      "f1_at_validation_threshold": {
-      "difference": 0.013283,
+      "difference": 0.003654,
       "ci95": [
-       -0.004251,
-       0.030759
+       -0.010844,
+       0.01859
       ],
       "contains_zero": true
      },
      "f1_at_0.5": {
-      "difference": 0.013417,
+      "difference": 0.024713,
       "ci95": [
-       -0.016424,
-       0.041671
+       0.000439,
+       0.048131
       ],
-      "contains_zero": true
+      "contains_zero": false
      }
     },
     "rbf_kernel_seed1_minus_seed0": {
      "pr_auc": {
-      "difference": 0.009863,
+      "difference": 0.009738,
       "ci95": [
-       0.001106,
-       0.019542
+       0.000773,
+       0.019263
       ],
       "contains_zero": false
      },
      "f1_at_validation_threshold": {
-      "difference": 0.002502,
+      "difference": 0.023173,
       "ci95": [
-       -0.009953,
-       0.015707
+       0.011267,
+       0.03598
       ],
-      "contains_zero": true
+      "contains_zero": false
      },
      "f1_at_0.5": {
-      "difference": 0.009147,
+      "difference": 0.005757,
       "ci95": [
-       -0.004716,
-       0.021505
+       -0.007143,
+       0.0195
       ],
       "contains_zero": true
      }
@@ -159,25 +159,25 @@
    },
    "falsifier_fired": {
     "pr_auc": false,
-    "f1_at_validation_threshold": false,
-    "f1_at_0.5": false
+    "f1_at_validation_threshold": true,
+    "f1_at_0.5": true
    },
    "comparisons": {
     "quantum_minus_rbf": {
      "pr_auc": {
       "seed0": {
-       "difference": -0.123373,
+       "difference": -0.121964,
        "ci95": [
-        -0.139307,
-        -0.106987
+        -0.137694,
+        -0.105637
        ],
        "contains_zero": false
       },
       "seed1": {
-       "difference": -0.124911,
+       "difference": -0.122904,
        "ci95": [
-        -0.140365,
-        -0.107868
+        -0.138233,
+        -0.106045
        ],
        "contains_zero": false
       },
@@ -185,58 +185,58 @@
      },
      "f1_at_validation_threshold": {
       "seed0": {
-       "difference": -0.061808,
+       "difference": -0.008759,
        "ci95": [
-        -0.075918,
-        -0.04873
+        -0.018016,
+        0.000411
        ],
-       "contains_zero": false
+       "contains_zero": true
       },
       "seed1": {
-       "difference": -0.051027,
+       "difference": -0.028279,
        "ci95": [
-        -0.065431,
-        -0.036289
+        -0.038237,
+        -0.018216
        ],
        "contains_zero": false
       },
-      "verdict": "lower"
+      "verdict": "unreadable: falsifier fired"
      },
      "f1_at_0.5": {
       "seed0": {
-       "difference": -0.215061,
+       "difference": -0.130905,
        "ci95": [
-        -0.238628,
-        -0.190617
+        -0.150262,
+        -0.111014
        ],
        "contains_zero": false
       },
       "seed1": {
-       "difference": -0.210791,
+       "difference": -0.111949,
        "ci95": [
-        -0.234792,
-        -0.186872
+        -0.132213,
+        -0.09302
        ],
        "contains_zero": false
       },
-      "verdict": "lower"
+      "verdict": "unreadable: falsifier fired"
      }
     },
     "quantum_minus_stage1": {
      "pr_auc": {
       "seed0": {
-       "difference": -0.112172,
+       "difference": -0.110646,
        "ci95": [
-        -0.127847,
-        -0.09641
+        -0.126008,
+        -0.095068
        ],
        "contains_zero": false
       },
       "seed1": {
-       "difference": -0.11507,
+       "difference": -0.113071,
        "ci95": [
-        -0.130778,
-        -0.098406
+        -0.12874,
+        -0.09648
        ],
        "contains_zero": false
       },
@@ -244,58 +244,58 @@
      },
      "f1_at_validation_threshold": {
       "seed0": {
-       "difference": -0.040207,
+       "difference": -0.017056,
        "ci95": [
-        -0.053785,
-        -0.025228
+        -0.028989,
+        -0.004558
        ],
        "contains_zero": false
       },
       "seed1": {
-       "difference": -0.04062,
+       "difference": -0.027098,
        "ci95": [
-        -0.053123,
-        -0.026439
+        -0.038029,
+        -0.015987
        ],
        "contains_zero": false
       },
-      "verdict": "lower"
+      "verdict": "unreadable: falsifier fired"
      },
      "f1_at_0.5": {
       "seed0": {
-       "difference": -0.208194,
+       "difference": -0.109066,
        "ci95": [
-        -0.232145,
-        -0.183962
+        -0.129456,
+        -0.089164
        ],
        "contains_zero": false
       },
       "seed1": {
-       "difference": -0.202445,
+       "difference": -0.09202,
        "ci95": [
-        -0.225443,
-        -0.179854
+        -0.112031,
+        -0.07321
        ],
        "contains_zero": false
       },
-      "verdict": "lower"
+      "verdict": "unreadable: falsifier fired"
      }
     },
     "rbf_minus_stage1": {
      "pr_auc": {
       "seed0": {
-       "difference": 0.011201,
+       "difference": 0.011318,
        "ci95": [
-        0.006124,
-        0.016017
+        0.006492,
+        0.016097
        ],
        "contains_zero": false
       },
       "seed1": {
-       "difference": 0.009841,
+       "difference": 0.009833,
        "ci95": [
-        0.005658,
-        0.013904
+        0.005753,
+        0.013736
        ],
        "contains_zero": false
       },
@@ -303,41 +303,41 @@
      },
      "f1_at_validation_threshold": {
       "seed0": {
-       "difference": 0.021601,
+       "difference": -0.008296,
        "ci95": [
-        0.012682,
-        0.031982
+        -0.018784,
+        0.002495
        ],
-       "contains_zero": false
+       "contains_zero": true
       },
       "seed1": {
-       "difference": 0.010407,
+       "difference": 0.001181,
        "ci95": [
-        0.000104,
-        0.020499
+        -0.006716,
+        0.008799
        ],
-       "contains_zero": false
+       "contains_zero": true
       },
-      "verdict": "no difference shown"
+      "verdict": "unreadable: falsifier fired"
      },
      "f1_at_0.5": {
       "seed0": {
-       "difference": 0.006867,
+       "difference": 0.02184,
        "ci95": [
-        -0.004194,
-        0.018015
+        0.010369,
+        0.032268
        ],
-       "contains_zero": true
+       "contains_zero": false
       },
       "seed1": {
-       "difference": 0.008346,
+       "difference": 0.019929,
        "ci95": [
-        -0.002243,
-        0.019251
+        0.00967,
+        0.030315
        ],
-       "contains_zero": true
+       "contains_zero": false
       },
-      "verdict": "no difference shown"
+      "verdict": "unreadable: falsifier fired"
      }
     }
    }
@@ -350,14 +350,14 @@
      "f1_at_0.5": 0.423475
     },
     "quantum_kernel_seed0": {
-     "pr_auc": 0.303215,
-     "f1_at_validation_threshold": 0.386299,
-     "f1_at_0.5": 0.294344
+     "pr_auc": 0.304298,
+     "f1_at_validation_threshold": 0.399309,
+     "f1_at_0.5": 0.346682
     },
     "rbf_kernel_seed0": {
-     "pr_auc": 0.421078,
-     "f1_at_validation_threshold": 0.446872,
-     "f1_at_0.5": 0.438306
+     "pr_auc": 0.420914,
+     "f1_at_validation_threshold": 0.40568,
+     "f1_at_0.5": 0.450853
     },
     "stage1_seed1": {
      "pr_auc": 0.406191,
@@ -365,14 +365,14 @@
      "f1_at_0.5": 0.414112
     },
     "quantum_kernel_seed1": {
-     "pr_auc": 0.304262,
-     "f1_at_validation_threshold": 0.406604,
-     "f1_at_0.5": 0.289187
+     "pr_auc": 0.305895,
+     "f1_at_validation_threshold": 0.40915,
+     "f1_at_0.5": 0.357623
     },
     "rbf_kernel_seed1": {
-     "pr_auc": 0.421908,
-     "f1_at_validation_threshold": 0.443986,
-     "f1_at_0.5": 0.436965
+     "pr_auc": 0.422174,
+     "f1_at_validation_threshold": 0.432188,
+     "f1_at_0.5": 0.448457
     }
    },
    "within_family": {
@@ -404,52 +404,52 @@
     },
     "quantum_kernel_seed1_minus_seed0": {
      "pr_auc": {
-      "difference": 0.001047,
+      "difference": 0.001597,
       "ci95": [
-       -0.022276,
-       0.024186
+       -0.021485,
+       0.024745
       ],
       "contains_zero": true
      },
      "f1_at_validation_threshold": {
-      "difference": 0.020305,
+      "difference": 0.009841,
       "ci95": [
-       0.000999,
-       0.040889
+       -0.006918,
+       0.025894
       ],
-      "contains_zero": false
+      "contains_zero": true
      },
      "f1_at_0.5": {
-      "difference": -0.005157,
+      "difference": 0.010941,
       "ci95": [
-       -0.034815,
-       0.025361
+       -0.016874,
+       0.038427
       ],
       "contains_zero": true
      }
     },
     "rbf_kernel_seed1_minus_seed0": {
      "pr_auc": {
-      "difference": 0.000831,
+      "difference": 0.00126,
       "ci95": [
-       -0.011008,
-       0.013556
+       -0.010903,
+       0.013417
       ],
       "contains_zero": true
      },
      "f1_at_validation_threshold": {
-      "difference": -0.002886,
+      "difference": 0.026509,
       "ci95": [
-       -0.019433,
-       0.012649
+       0.011456,
+       0.042053
       ],
-      "contains_zero": true
+      "contains_zero": false
      },
      "f1_at_0.5": {
-      "difference": -0.001341,
+      "difference": -0.002397,
       "ci95": [
-       -0.018585,
-       0.016102
+       -0.020018,
+       0.013038
       ],
       "contains_zero": true
      }
@@ -469,18 +469,18 @@
     "quantum_minus_rbf": {
      "pr_auc": {
       "seed0": {
-       "difference": -0.117863,
+       "difference": -0.116616,
        "ci95": [
-        -0.1349,
-        -0.099859
+        -0.13327,
+        -0.098565
        ],
        "contains_zero": false
       },
       "seed1": {
-       "difference": -0.117647,
+       "difference": -0.11628,
        "ci95": [
-        -0.137034,
-        -0.096951
+        -0.13493,
+        -0.09598
        ],
        "contains_zero": false
       },
@@ -488,18 +488,18 @@
      },
      "f1_at_validation_threshold": {
       "seed0": {
-       "difference": -0.060573,
+       "difference": -0.006371,
        "ci95": [
-        -0.077318,
-        -0.044593
+        -0.016544,
+        0.004075
        ],
-       "contains_zero": false
+       "contains_zero": true
       },
       "seed1": {
-       "difference": -0.037382,
+       "difference": -0.023038,
        "ci95": [
-        -0.054497,
-        -0.020094
+        -0.03494,
+        -0.010356
        ],
        "contains_zero": false
       },
@@ -507,18 +507,18 @@
      },
      "f1_at_0.5": {
       "seed0": {
-       "difference": -0.143961,
+       "difference": -0.104172,
        "ci95": [
-        -0.167373,
-        -0.11879
+        -0.127408,
+        -0.081696
        ],
        "contains_zero": false
       },
       "seed1": {
-       "difference": -0.147777,
+       "difference": -0.090833,
        "ci95": [
-        -0.17573,
-        -0.119859
+        -0.114583,
+        -0.068113
        ],
        "contains_zero": false
       },
@@ -528,18 +528,18 @@
     "quantum_minus_stage1": {
      "pr_auc": {
       "seed0": {
-       "difference": -0.096124,
+       "difference": -0.095041,
        "ci95": [
-        -0.113409,
-        -0.076085
+        -0.112184,
+        -0.074787
        ],
        "contains_zero": false
       },
       "seed1": {
-       "difference": -0.101929,
+       "difference": -0.100296,
        "ci95": [
-        -0.12124,
-        -0.081445
+        -0.119447,
+        -0.080424
        ],
        "contains_zero": false
       },
@@ -547,18 +547,18 @@
      },
      "f1_at_validation_threshold": {
       "seed0": {
-       "difference": -0.039295,
+       "difference": -0.026285,
        "ci95": [
-        -0.055473,
-        -0.023228
+        -0.039394,
+        -0.012574
        ],
        "contains_zero": false
       },
       "seed1": {
-       "difference": -0.025374,
+       "difference": -0.022828,
        "ci95": [
-        -0.041173,
-        -0.00842
+        -0.036419,
+        -0.008527
        ],
        "contains_zero": false
       },
@@ -566,18 +566,18 @@
      },
      "f1_at_0.5": {
       "seed0": {
-       "difference": -0.129131,
+       "difference": -0.076793,
        "ci95": [
-        -0.15321,
-        -0.10309
+        -0.098934,
+        -0.052983
        ],
        "contains_zero": false
       },
       "seed1": {
-       "difference": -0.124925,
+       "difference": -0.056489,
        "ci95": [
-        -0.153371,
-        -0.099807
+        -0.081278,
+        -0.032589
        ],
        "contains_zero": false
       },
@@ -587,18 +587,18 @@
     "rbf_minus_stage1": {
      "pr_auc": {
       "seed0": {
-       "difference": 0.021739,
+       "difference": 0.021575,
        "ci95": [
-        0.015109,
-        0.02853
+        0.015139,
+        0.02806
        ],
        "contains_zero": false
       },
       "seed1": {
-       "difference": 0.015717,
+       "difference": 0.015983,
        "ci95": [
-        0.009604,
-        0.021726
+        0.009972,
+        0.022018
        ],
        "contains_zero": false
       },
@@ -606,18 +606,18 @@
      },
      "f1_at_validation_threshold": {
       "seed0": {
-       "difference": 0.021278,
+       "difference": -0.019914,
        "ci95": [
-        0.010245,
-        0.032682
+        -0.032338,
+        -0.00689
        ],
        "contains_zero": false
       },
       "seed1": {
-       "difference": 0.012008,
+       "difference": 0.000211,
        "ci95": [
-        -0.002011,
-        0.024996
+        -0.009295,
+        0.010445
        ],
        "contains_zero": true
       },
@@ -625,18 +625,18 @@
      },
      "f1_at_0.5": {
       "seed0": {
-       "difference": 0.01483,
+       "difference": 0.027378,
        "ci95": [
-        0.000979,
-        0.028824
+        0.013716,
+        0.042084
        ],
        "contains_zero": false
       },
       "seed1": {
-       "difference": 0.022852,
+       "difference": 0.034344,
        "ci95": [
-        0.008554,
-        0.036678
+        0.020122,
+        0.048551
        ],
        "contains_zero": false
       },
@@ -649,16 +649,16 @@
  "reported_arm": "quantum_kernel_seed0",
  "test_metrics": {
   "test": {
-   "f1_at_0.5": 0.344167,
-   "f1_at_validation_threshold": 0.524345,
-   "pr_auc": 0.462455,
+   "f1_at_0.5": 0.443295,
+   "f1_at_validation_threshold": 0.547496,
+   "pr_auc": 0.463981,
    "rows": 1015882,
    "illicit": 1798
   },
   "test_without_tail": {
-   "f1_at_0.5": 0.294344,
-   "f1_at_validation_threshold": 0.386299,
-   "pr_auc": 0.303215,
+   "f1_at_0.5": 0.346682,
+   "f1_at_validation_threshold": 0.399309,
+   "pr_auc": 0.304298,
    "rows": 1014774,
    "illicit": 1143
   }
@@ -666,38 +666,38 @@
  "confusion": {
   "test": {
    "t=0.5": {
-    "tp": 413,
-    "fp": 189,
-    "tn": 1013895,
-    "fn": 1385
+    "tp": 600,
+    "fp": 309,
+    "tn": 1013775,
+    "fn": 1198
    },
    "t=validation": {
-    "tp": 840,
-    "fp": 566,
-    "tn": 1013518,
-    "fn": 958
+    "tp": 951,
+    "fp": 725,
+    "tn": 1013359,
+    "fn": 847
    }
   },
   "test_without_tail": {
    "t=0.5": {
-    "tp": 229,
-    "fp": 184,
-    "tn": 1013447,
-    "fn": 914
+    "tp": 303,
+    "fp": 302,
+    "tn": 1013329,
+    "fn": 840
    },
    "t=validation": {
-    "tp": 406,
-    "fp": 553,
-    "tn": 1013078,
-    "fn": 737
+    "tp": 462,
+    "fp": 709,
+    "tn": 1012922,
+    "fn": 681
    }
   }
  },
  "not_an_advantage": "8 qubits are classically simulable; this prototype shows a working hybrid, not a quantum advantage (ADR-0014)",
- "runtime_seconds": 722,
+ "runtime_seconds": 713,
  "provenance": {
   "generator": "experiments/src/benchmark.py",
-  "generator_commit": "9a3f6edcdcef1cb960040b5ab4b386d8fef0b671",
+  "generator_commit": "8a4bbafcc5db9da5ac50cf11d57df7a039292c20",
   "generator_clean": true,
   "seeds": [
    0,
@@ -718,11 +718,11 @@
    "qiskit": "2.6.2",
    "qiskit-aer": "0.18.4"
   },
-  "written_utc": "2026-12-02T06:47:47+00:00",
-  "run_id": "791e9d39e77e4f3996abf1cbea0aac04",
+  "written_utc": "2026-12-02T08:17:42+00:00",
+  "run_id": "f242df249de44547851827a7a7e4aeed",
   "replaces": {
-   "reason": "F18 redesign: rerun at both seeds from one generator commit (plan Task D note, 5172ce2)",
-   "previous_run_id": "9bc46ff0fd404459b6db41e337ecde2a"
+   "reason": "Phase 5 review fix (#19): candidates ranked above non-candidates",
+   "previous_run_id": "791e9d39e77e4f3996abf1cbea0aac04"
   }
  }
 }

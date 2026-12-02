@@ -17,9 +17,9 @@ At 8 qubits every state has 256 amplitudes, so the [quantum kernel](ML%20QML%20a
 
 - [SIM] The finite-shot check agreed with the exact kernel: the largest error over 10 entries at 4,000 shots was 0.0017 (`experiments/results/hybrid_f17.json`).
 - [SIM] [Kernel concentration](#qc3-kernel-concentration) appeared: the mean off-diagonal entry over the validation candidates was 0.006 at seed 0 and at seed 1 (`experiments/results/hybrid_f17.json`, `experiments/results/hybrid_f17_seed1.json`).
-- [SIM] With that kernel the second stage ranked worse than the classical one: its [PR-AUC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-pr-auc) on the test period was 0.462 at seed 0 and 0.471 at seed 1 (`experiments/results/hybrid_f17.json`, `experiments/results/hybrid_f17_seed1.json`).
+- [SIM] With that kernel the second stage ranked worse than the classical one: its [PR-AUC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-pr-auc) on the test period was 0.464 at seed 0 and 0.473 at seed 1 (`experiments/results/hybrid_f17.json`, `experiments/results/hybrid_f17_seed1.json`).
 - [SIM] The [RBF](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-rbf) control on the same candidates reached 0.586 and 0.596 (`experiments/results/hybrid_f17.json`, `experiments/results/hybrid_f17_seed1.json`).
-- [SIM] The quantum-minus-classical gap was -0.123 at seed 0, with an interval from -0.139 to -0.107, about ten times the [noise band](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ml-noise-band) (`experiments/results/benchmark_f18.json`).
+- [SIM] The quantum-minus-classical gap was -0.122 at seed 0, with an interval from -0.138 to -0.106, about ten times the [noise band](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#ml-noise-band) (`experiments/results/benchmark_f18.json`).
 - [PROJ] A narrower angle range would likely raise the mean off-diagonal entry and reduce the concentration; this was not tested (`docs/slides/ADVANTAGE_ARGUMENT.md`).
 
 ## What outside research says

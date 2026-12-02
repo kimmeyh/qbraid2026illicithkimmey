@@ -22,8 +22,8 @@ A [classical baseline](#ml-classical-baseline) scores every payment from facts a
 ## What our experiments showed
 
 - [SIM] The classical baseline reached a [PR-AUC](#acr-pr-auc) of 0.575 on the test days, and an F1 score of 0.565 at the threshold chosen on earlier days (`experiments/results/baseline_f15.json`).
-- [SIM] The quantum second stage made the ranking worse: [PR-AUC](#acr-pr-auc) 0.462, against 0.586 for the classical kernel on the same payments (`experiments/results/hybrid_f17.json`).
-- [SIM] The gap between the quantum and the classical kernel was -0.123, with a 95% interval from -0.139 to -0.107, far outside the [noise band](#ml-noise-band) of 0.011 between two retrained baselines (`experiments/results/benchmark_f18.json`).
+- [SIM] The quantum second stage made the ranking worse: [PR-AUC](#acr-pr-auc) 0.464, against 0.586 for the classical kernel on the same payments (`experiments/results/hybrid_f17.json`).
+- [SIM] The gap between the quantum and the classical kernel was -0.122, with a 95% interval from -0.138 to -0.106, far outside the [noise band](#ml-noise-band) of 0.011 between two retrained baselines (`experiments/results/benchmark_f18.json`).
 - [SIM] The quantum kernel saw almost every pair of payments as unrelated: its average similarity between two different payments was 0.006 (`experiments/results/hybrid_f17.json`).
 - [SIM] The first comparison method failed its own check for noise, so it was replaced by a stricter rule written down before the rerun (`docs/sprints/SPRINT_2_PLAN.md`).
 
