@@ -4,7 +4,7 @@
 
 ## 2026-12-02
 
-- Sprint 2 Task C (F17, #12): `experiments/src/quantum_kernel.py`, the quantum-kernel second stage of ADR-0014 (accepted, D5). The baseline's top 2,000 candidates per split are re-scored by an SVM on an 8-qubit ZZ-feature-map fidelity kernel (exact Qiskit statevectors, a Qiskit Aer finite-shot check), with an RBF-kernel SVM as the classical control on the same candidates; fitted on validation candidates, threshold from out-of-fold validation predictions. Only the two allowed local simulators run; any other backend is refused (Criterion H). A 1,000-row pilot (timing only, no test score) took 64 seconds. `test_quantum_kernel.py` proves each rule red; one proof first showed a vacuous assertion, fixed before commit. `qiskit` and `qiskit-aer` added to the requirements; the test inventory regenerated.
+- Sprint 2 Task C (F17, #12): `experiments/src/quantum_kernel.py`, the quantum-kernel second stage of ADR-0014 (accepted, D5). The baseline's top 2,000 candidates per split are re-scored by an SVM on an 8-qubit ZZ-feature-map fidelity kernel (exact Qiskit statevectors, a Qiskit Aer finite-shot check), with an RBF-kernel SVM as the classical control on the same candidates; fitted on validation candidates, threshold from out-of-fold validation predictions. Only the two allowed local simulators run; any other backend is refused (Criterion H). A 1,000-row pilot (timing only, no test score) took 64 seconds. `test_quantum_kernel.py` proves each rule red; one proof first showed a vacuous assertion, fixed before commit. `qiskit` and `qiskit-aer` added to the requirements; the test inventory regenerated. Result: `experiments/results/hybrid_f17.json` from the clean generator at `23f7381` (runtime about 76 seconds).
 
 ## 2026-12-01
 

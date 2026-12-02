@@ -1,0 +1,218 @@
+{
+ "card": "F17",
+ "design": "docs/adr/0014-quantum-approach.md",
+ "protocol": "docs/PROTOCOL_SPLIT.md",
+ "stage1": "F15 with_bank_features/seed0",
+ "qubits": 8,
+ "feature_map": "ZZ, reps=2",
+ "kernel_features": [
+  "log_amount_paid",
+  "src_out_prior",
+  "dst_in_prior",
+  "src_distinct_receivers_prior",
+  "dst_distinct_senders_prior",
+  "src_out_24h",
+  "dst_in_24h",
+  "stage1_logit"
+ ],
+ "candidates_per_split": 2000,
+ "svm_c": 1.0,
+ "folds": 5,
+ "simulators": {
+  "kernel": "qiskit.quantum_info.Statevector (exact)",
+  "shot_check": "qiskit_aer.AerSimulator, 4000 shots, 10 entries"
+ },
+ "shot_check_max_abs_error": 0.0017,
+ "reported_arm": "quantum_kernel",
+ "test_metrics": {
+  "test": {
+   "f1_at_0.5": 0.344167,
+   "f1_at_validation_threshold": 0.524345,
+   "pr_auc": 0.462455,
+   "rows": 1015882,
+   "illicit": 1798
+  },
+  "test_without_tail": {
+   "f1_at_0.5": 0.294344,
+   "f1_at_validation_threshold": 0.386299,
+   "pr_auc": 0.303215,
+   "rows": 1014774,
+   "illicit": 1143
+  }
+ },
+ "confusion": {
+  "test": {
+   "t=0.5": {
+    "tp": 413,
+    "fp": 189,
+    "tn": 1013895,
+    "fn": 1385
+   },
+   "t=validation": {
+    "tp": 840,
+    "fp": 566,
+    "tn": 1013518,
+    "fn": 958
+   }
+  },
+  "test_without_tail": {
+   "t=0.5": {
+    "tp": 229,
+    "fp": 184,
+    "tn": 1013447,
+    "fn": 914
+   },
+   "t=validation": {
+    "tp": 406,
+    "fp": 553,
+    "tn": 1013078,
+    "fn": 737
+   }
+  }
+ },
+ "arms": {
+  "quantum_kernel": {
+   "validation_threshold": 0.2629381986105681,
+   "test_metrics": {
+    "test": {
+     "f1_at_0.5": 0.344167,
+     "f1_at_validation_threshold": 0.524345,
+     "pr_auc": 0.462455,
+     "rows": 1015882,
+     "illicit": 1798
+    },
+    "test_without_tail": {
+     "f1_at_0.5": 0.294344,
+     "f1_at_validation_threshold": 0.386299,
+     "pr_auc": 0.303215,
+     "rows": 1014774,
+     "illicit": 1143
+    }
+   },
+   "confusion": {
+    "test": {
+     "t=0.5": {
+      "tp": 413,
+      "fp": 189,
+      "tn": 1013895,
+      "fn": 1385
+     },
+     "t=validation": {
+      "tp": 840,
+      "fp": 566,
+      "tn": 1013518,
+      "fn": 958
+     }
+    },
+    "test_without_tail": {
+     "t=0.5": {
+      "tp": 229,
+      "fp": 184,
+      "tn": 1013447,
+      "fn": 914
+     },
+     "t=validation": {
+      "tp": 406,
+      "fp": 553,
+      "tn": 1013078,
+      "fn": 737
+     }
+    }
+   },
+   "candidates_illicit": {
+    "validation": 602,
+    "test": 1027
+   }
+  },
+  "rbf_kernel": {
+   "validation_threshold": 0.18476082012602754,
+   "test_metrics": {
+    "test": {
+     "f1_at_0.5": 0.559228,
+     "f1_at_validation_threshold": 0.586152,
+     "pr_auc": 0.585828,
+     "rows": 1015882,
+     "illicit": 1798
+    },
+    "test_without_tail": {
+     "f1_at_0.5": 0.438306,
+     "f1_at_validation_threshold": 0.446872,
+     "pr_auc": 0.421078,
+     "rows": 1014774,
+     "illicit": 1143
+    }
+   },
+   "confusion": {
+    "test": {
+     "t=0.5": {
+      "tp": 753,
+      "fp": 142,
+      "tn": 1013942,
+      "fn": 1045
+     },
+     "t=validation": {
+      "tp": 927,
+      "fp": 438,
+      "tn": 1013646,
+      "fn": 871
+     }
+    },
+    "test_without_tail": {
+     "t=0.5": {
+      "tp": 357,
+      "fp": 129,
+      "tn": 1013502,
+      "fn": 786
+     },
+     "t=validation": {
+      "tp": 450,
+      "fp": 421,
+      "tn": 1013210,
+      "fn": 693
+     }
+    }
+   },
+   "candidates_illicit": {
+    "validation": 602,
+    "test": 1027
+   }
+  }
+ },
+ "per_row_scores": {
+  "path": "data/processed/f17_scores.parquet",
+  "sha256": "45389637d53aeb5d4477d908e1b7e7eba852b65586bdcf67fa01e8b1cdb11c2a",
+  "note": "hand-built until F6 ports outcome_record (CLAUDE.md)"
+ },
+ "not_an_advantage": "8 qubits are classically simulable; this prototype shows a working hybrid, not a quantum advantage (ADR-0014)",
+ "timing_seconds": {
+  "features_s": 30.8,
+  "quantum_kernel_s": 33.1,
+  "second_stage_s": 10.6,
+  "total_s": 75.7
+ },
+ "provenance": {
+  "generator": "experiments/src/quantum_kernel.py",
+  "generator_commit": "23f73812414e94e5baa44616bd66f9a954b27367",
+  "generator_clean": true,
+  "seeds": [
+   0
+  ],
+  "versions": {
+   "python": "3.14.10",
+   "pytest": "9.2.0",
+   "pytest-xdist": "3.8.0",
+   "coverage": "7.18.0",
+   "diff-cover": "11.0.5",
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "pyarrow": "26.0.1",
+   "networkx": "3.7",
+   "xgboost": "3.4.1",
+   "scikit-learn": "1.9.1",
+   "qiskit": "2.6.2",
+   "qiskit-aer": "0.18.4"
+  },
+  "written_utc": "2026-12-02T05:20:06+00:00",
+  "run_id": "c89e5cf69e8346ce97222c903198d898"
+ }
+}
