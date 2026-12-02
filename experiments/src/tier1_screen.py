@@ -131,7 +131,7 @@ def aml_phases():
     ts = df["ts"].iloc[vc]
     minute = (ts.dt.hour * 60 + ts.dt.minute).to_numpy(float)
     cyclic = np.column_stack([2 * np.pi * minute / 1440 - np.pi,
-                              2 * np.pi * ts.dt.dayofweek.to_numpy(float) / 7
+                              2 * np.pi * ts.dt.day_of_week.to_numpy(float) / 7
                               - np.pi])
     return base, cyclic, y[vc]
 

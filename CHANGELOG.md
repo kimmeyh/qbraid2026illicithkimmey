@@ -4,6 +4,13 @@
 
 ## 2026-12-02
 
+- Sprint 2 Task N (F30, #24): new `experiments/src/classical_bar.py` fits the five bar members as second stages, on F17's candidates, inputs, folds and lift.
+  - Primary comparison: F29's tuned quantum kernel against the member chosen on validation, under F18's rule unchanged.
+  - Secondary: the paper's gate g6, against the largest member per bootstrap replicate.
+  - The row-order check reuses `benchmark.check_order`.
+  - New `test_classical_bar.py`, each rule proven red.
+  - `tier1_screen.py` uses `day_of_week`, because pandas deprecates `dayofweek`. This does not change the committed F28 result.
+
 - Sprint 2 Task M (F29, #23): new `experiments/src/bandwidth.py` tunes the quantum kernel's angle scale and the RBF gamma on grids of the same size, chosen by out-of-fold validation PR-AUC. Scale 1 reproduces F17; the run records the largest difference from F17's scores.
   - It compares the arms under F18's rule, unchanged, reusing `benchmark.py`'s functions.
   - New `test_bandwidth.py`, each rule proven red. F17 and F18 results are not replaced.
