@@ -4,6 +4,11 @@
 
 ## 2026-12-02
 
+- Sprint 2 Task L (F28, #22): new `experiments/src/tier1_screen.py` codes the published tier-1 gates (Fourier Wall p. 4 Algorithm 1, p. 5 C1 to C5) with the card's fixed thresholds.
+  - It calibrates on three SPECTRA Energy substrates whose verdict the paper states, then screens the seed-0 AML validation candidates in two encodings. No test row is read.
+  - Gate g4 follows the paper's worked text, not Algorithm 1, which states it the other way round; the card records the disagreement.
+  - New `test_tier1_screen.py`: each gate and the refusal are tested and proven red.
+
 - Sprint 2 Task K (F27, #21, added at Phase 5 by the team lead): a positive control on quantum-process labels. New `experiments/src/spectral_bar.py` provides:
   - rank phases and whitening;
   - the Fourier Wall substrates on the SPECTRA Energy covariates: the real target, the sparse pocket and the dense chain;
