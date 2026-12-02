@@ -4,6 +4,17 @@
 
 ## 2026-12-02
 
+- Sprint 2 Task K (F27, #21, added at Phase 5 by the team lead): a positive control on quantum-process labels. New `experiments/src/spectral_bar.py` provides:
+  - rank phases and whitening;
+  - the Fourier Wall substrates on the SPECTRA Energy covariates: the real target, the sparse pocket and the dense chain;
+  - the complete classical bar: logistic regression, trained-frequency GAM and GA2M, HGB and the JOINT twin, plus an integer-frequency surrogate.
+
+  These are reconstructions from Mancilla and Tagliani 2026, arXiv:2607.15815; the authors' code is proprietary.
+  - New `positive_control.py` runs the card's rule.
+  - `provenance.write_result` takes a protocol's own `test_sets`, recorded in the block, and refuses an empty list. The AML default is unchanged.
+  - `data/MANIFEST.md` records the SPECTRA Energy file and its SHA-256; the loader refuses any other hash. Its Kaggle origin is unverified, because the Kaggle CLI was not available to this session.
+  - New tests in `test_spectral_bar.py` and `test_provenance.py`, each rule proven red.
+
 - Sprint 2 Task J (#20, Manual Validation V1, decisions D6 option 1 and D7 option 2): every outside claim in `docs/slides/ADVANTAGE_ARGUMENT.md`, the three learning documents (now version 1.1) and ADR-0014 now names its paper and where in it the claim is, beside its EvidenceBasedDB id; the argument has a References section. Each cited passage was read in the paper's local copy. The fault-tolerance condition is kept as Liu et al. (2021) state it (abstract, p. 4), and now separates shot noise, which their proof covers (p. 6), from gate errors, with the exponential cost of error mitigation (Ehrlich et al. 2026; Tilly et al. 2022). Two misused sources were corrected: the sample-complexity advantage in Cerezo et al. (2023, p. 9) is for quantum data, so the argument and ADR-0014 now cite that paper's classical-data statement instead; the concentration claim now cites Thanasilp et al. (2024) directly rather than two papers that cite it.
 
 - Sprint 2 Phase 5: CI's diff-coverage step found two refusals that no test ran: `provenance.run_id_for` refusing a sidecar that does not start with a run id, and `figures.values` refusing a cited file that is not JSON. Each now has a test and a red proof. Both were Phase 4 misses of the per-term rule, recorded for the retrospective. Test inventory regenerated.

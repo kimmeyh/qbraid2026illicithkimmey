@@ -28,3 +28,14 @@ The byte counts match the sizes Kaggle's file listing reported before the downlo
 - `HI-Small_Patterns.txt`: laundering attempts as blocks, each opened by a line such as `BEGIN LAUNDERING ATTEMPT - FAN-OUT:  Max 16-degree Fan-Out` and followed by its transactions in the CSV row format.
 
 The row counts, illicit rate and time span are measured by `experiments/src/profile_data.py` into `experiments/results/data_profile.json`; they are not restated here.
+
+## SPECTRA Energy (master plan F27 and F28, added 2026-12-02)
+
+- What it is: the SPECTRA Energy release by Javier Mancilla (Falcondale), a CC BY 4.0 derivative of the UCI "Steel Industry Energy Consumption" dataset, id 851, DOI 10.24432/C52G8C (Sathishkumar, Shin and Cho 2021). Cite both the release and the UCI original (EDB: spectra-license-cc-by-4, spectra-energy-dataset-size).
+- Where this copy came from: the team lead's local copy of the full release file, copied 2026-12-02. It was not downloaded by this session: the Kaggle CLI was not available to it.
+  - The Kaggle slug is unverified, and so is this copy's identity with the Kaggle file.
+  - The pre-split `train_` and `test_` copies beside it were not used: their split method is not known.
+- Columns used: the real meter fields only (`NSM`, `Usage_kWh`, the two reactive powers, the two power factors, `day_of_year`, `Day_of_week`) and the real operating-regime label `target_real`.
+  - The released `target` and `in_pocket` columns are not used: their construction is withheld (EDB: spectra-construction-withheld).
+  - F27's labels are rebuilt from the Fourier Wall paper's published construction.
+- Local path: `data/raw/spectra/spectra_energy_steel.csv`, 4229424 bytes, SHA-256 `b07007b5db6b619b31073e46ea802dc575f6eb617d71a048a2775ad481020142`. `experiments/src/spectral_bar.py` refuses a file whose hash differs.

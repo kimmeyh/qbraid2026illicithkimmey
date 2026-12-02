@@ -117,6 +117,30 @@ def test_a_scored_result_with_its_counts_is_written(tmp_path):
     assert out["confusion"] == _full()
 
 
+# Sprint 2 Task K (F27): a result on other data names its own test sets.
+def _one_set():
+    return {"test": {p: dict(COUNTS) for p in ("t=0.5", "t=validation")}}
+
+
+def test_a_protocols_own_test_sets_are_accepted_and_recorded(tmp_path):
+    out = _write(tmp_path / "r.json", _scored(_one_set()),
+                 test_sets=("test",))
+    assert out["provenance"]["test_sets"] == ["test"]
+
+
+def test_a_protocols_own_test_set_is_still_required(tmp_path, no_replace):
+    conf = {"holdout": _one_set()["test"]}
+    with pytest.raises(ValueError, match="lacks test set 'test'"):
+        _write(tmp_path / "r.json", _scored(conf), test_sets=("test",))
+    assert not (tmp_path / "r.json").exists()
+
+
+def test_an_empty_test_set_list_is_refused(tmp_path, no_replace):
+    with pytest.raises(ValueError, match="at least one test set"):
+        _write(tmp_path / "r.json", _scored(_full()), test_sets=())
+    assert not (tmp_path / "r.json").exists()
+
+
 def test_another_runs_result_is_refused_without_a_reason(tmp_path, monkeypatch):
     _write(tmp_path / "r.json")
     def _fail(*_a, **_k):
@@ -237,6 +261,24 @@ def test_each_field_and_refusal_can_fail():
              "test_a_missing_operating_point_is_refused[t=validation]")]:
         assert_can_fail([Mutation(PROV, line, new, expect_occurrences=1)],
                         test(target), f"{target} not checked")
+    # A protocol's own test sets (Sprint 2 Task K, F27).
+    own = "test_a_protocols_own_test_sets_are_accepted_and_recorded"
+    for line, new in [
+            ("    for name in test_sets:\n", "    for name in TEST_SETS:\n"),
+            ("    missing = confusion_problems(doc, test_sets)\n",
+             "    missing = confusion_problems(doc)\n"),
+            ('        block["test_sets"] = list(test_sets)\n', "")]:
+        assert_can_fail([Mutation(PROV, line, new, expect_occurrences=1)],
+                        test(own), "a protocol's own test sets ignored")
+    assert_can_fail([Mutation(PROV, "    if not test_sets:\n",
+                              "    if False:\n", expect_occurrences=1)],
+                    test("test_an_empty_test_set_list_is_refused"),
+                    "an empty test set list")
+    assert_can_fail([Mutation(PROV, "        if not isinstance(conf.get(name)"
+                              ", dict):\n", "        if False:\n",
+                              expect_occurrences=1)],
+                    test("test_a_protocols_own_test_set_is_still_required"),
+                    "a protocol's own test set not required")
     assert_can_fail([Mutation(PROV, "            if replace is None:\n",
                               "            if False:\n",
                               expect_occurrences=1)],

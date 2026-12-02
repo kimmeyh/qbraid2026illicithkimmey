@@ -190,9 +190,10 @@ def _resumes(path, run_id: str) -> int:
     return sum(1 for ln in lines[1:] if ln.strip() == "resumed")
 
 
-def confusion_problems(doc: dict) -> list[str]:
+def confusion_problems(doc: dict, test_sets=TEST_SETS) -> list[str]:
     """Why a scored document lacks its confusion counts; empty when it
-    has them or holds no test score."""
+    has them or holds no test score. `test_sets` is the protocol's own
+    list; the default is the AML protocol's."""
     if "test_metrics" not in doc:
         return []
     conf = doc.get("confusion")
@@ -200,7 +201,7 @@ def confusion_problems(doc: dict) -> list[str]:
         return ["test_metrics without a confusion block (per test set, "
                 "per operating point)"]
     out = []
-    for name in TEST_SETS:
+    for name in test_sets:
         if not isinstance(conf.get(name), dict):
             out.append(f"confusion lacks test set {name!r}")
     for name, points in conf.items():
@@ -226,9 +227,14 @@ def _plain(value):
 
 
 def write_result(path, doc: dict, generator, seeds, run_id: str,
-                 replace: str | None = None) -> dict:
+                 replace: str | None = None,
+                 test_sets=TEST_SETS) -> dict:
     """Write `doc` with its provenance block to `path`; return what was
-    written. Refuses, with nothing written:
+    written. `test_sets` names the protocol's test sets: the default is the
+    AML protocol's (docs/PROTOCOL_SPLIT.md); a result on other data (F27,
+    F28) names its own, and the block records them. Refuses, with nothing
+    written:
+      - an empty `test_sets`;
       - a run id that is not 32 hex characters;
       - a blank `replace` reason;
       - a scored document (`test_metrics`) without its confusion counts;
@@ -242,12 +248,16 @@ def write_result(path, doc: dict, generator, seeds, run_id: str,
                          "(32 hex characters)")
     if replace is not None and not str(replace).strip():
         raise ValueError("replace must state why the recorded result goes")
-    missing = confusion_problems(doc)
+    if not test_sets:
+        raise ValueError("test_sets must name at least one test set")
+    missing = confusion_problems(doc, test_sets)
     if missing:
         raise ValueError("REFUSING to write a scored result: "
                          + "; ".join(missing))
     block = record(generator, seeds)
     block["run_id"] = run_id
+    if tuple(test_sets) != TEST_SETS:
+        block["test_sets"] = list(test_sets)
     resumes = _resumes(path, run_id)
     if resumes:
         block["resumed"] = resumes
