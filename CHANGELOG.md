@@ -4,6 +4,10 @@
 
 ## 2026-12-02
 
+- Sprint 2 Task M (F29, #23): new `experiments/src/bandwidth.py` tunes the quantum kernel's angle scale and the RBF gamma on grids of the same size, chosen by out-of-fold validation PR-AUC. Scale 1 reproduces F17; the run records the largest difference from F17's scores.
+  - It compares the arms under F18's rule, unchanged, reusing `benchmark.py`'s functions.
+  - New `test_bandwidth.py`, each rule proven red. F17 and F18 results are not replaced.
+
 - Sprint 2 Task L (F28, #22): new `experiments/src/tier1_screen.py` codes the published tier-1 gates (Fourier Wall p. 4 Algorithm 1, p. 5 C1 to C5) with the card's fixed thresholds.
   - It calibrates on three SPECTRA Energy substrates whose verdict the paper states, then screens the seed-0 AML validation candidates in two encodings. No test row is read.
   - Gate g4 follows the paper's worked text, not Algorithm 1, which states it the other way round; the card records the disagreement.
