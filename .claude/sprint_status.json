@@ -24,7 +24,8 @@
       "D": 90,
       "E": 2,
       "F": 21,
-      "G": 22
+      "G": 22,
+      "H": 13
     },
     "task_started": {
       "A": "2026-12-01T23:19:05-05:00",
@@ -80,7 +81,8 @@
       "D": "gaps over 30 min and pauses subtracted",
       "E": "gaps over 30 min and pauses subtracted; under a fifth of its 45-minute estimate: check the timer, the parallel tasks and the activity log before using it",
       "F": "gaps over 30 min and pauses subtracted",
-      "G": "gaps over 30 min and pauses subtracted"
+      "G": "gaps over 30 min and pauses subtracted",
+      "H": "gaps over 30 min and pauses subtracted"
     },
     "task_elapsed": {
       "A": 3,
@@ -89,7 +91,8 @@
       "D": 90,
       "E": 2,
       "F": 21,
-      "G": 22
+      "G": 22,
+      "H": 13
     },
     "task_parallel": {
       "D": [
