@@ -25,6 +25,7 @@ Structure adapted 2026-11-24 from hsbc-qfraud-phase2's ALL_SPRINTS_MASTER_PLAN.m
 
 | Sprint | Summary doc | Status | Duration |
 |---|---|---|---|
+| 1 | `docs/sprints/SPRINT_1_SUMMARY.md` | Merged (PR #8, main PR #9) | 2026-11-24 to 2026-12-01 |
 
 ## Last Completed Sprint
 
@@ -45,7 +46,7 @@ Sprint 2 scope (Sprint 1 retrospective i7): asked at Sprint 2 backlog refinement
 
 ## Next Sprint Candidates
 
-**Sprint 2 selection**: pending `docs/sprints/SPRINT_2_DECISIONS.md` D1 (recommended: F15 and F16).
+**Sprint 2 selection** (team lead, 2026-12-01; `docs/sprints/SPRINT_2_DECISIONS.md` D1): F15, F16, F17, F18, F19, F3, F6, F7. Plan: `docs/sprints/SPRINT_2_PLAN.md`.
 
 Refined 2026-12-01 (Sprint 2 Phase 1): Sprint 1's cards pruned, F13 closed as measured, dependencies on shipped cards cleared, F15 re-estimated from Sprint 1's actuals. First refined 2026-11-30 (Sprint 1 Phase 1). The deadline (December 2, 11:59 PM CT) reorders everything: items that produce the two deliverables come first, and process items that guard evidence come only where a deliverable needs them. Estimates use the inherited hsbc-qfraud-phase2 rows in `docs/VELOCITY_LOG.md` (docs and tooling ran at about 0.5 to 0.7 of estimate there); the experiment cards are `[no-history]` for this dataset.
 

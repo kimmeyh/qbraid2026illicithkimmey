@@ -16,4 +16,34 @@ Each decision is written here in full before it is shown. A decision shown again
 
 **Recommendation.** Option 1. F16 does not wait on F15, so the two can run together, and it unblocks three later cards. Option 3 adds F21 for 30 more minutes, but it takes Sprint 2 further over the time target. F21 fits in Sprint 3 beside F17, which is timeboxed.
 
+**Answer.** None of the three options; the team lead's own selection (2026-12-01), verbatim: "Sprint 2 Scope should include the below items. Please complete sprint planning (/docs/sprint_planning.md) for the below items and present for approval." Items: F15, F16, F17, F18, F19, F3, F6, F7 (560 estimated minutes).
+
+## D2. When the F16 ADR (the quantum approach) is approved (2026-12-01)
+
+**What.** `docs/SPRINT_PLANNING.md` "ADR-first approach": an architectural or protocol-shaping decision gets an ADR approved by the team lead BEFORE implementation. F16 is that ADR: it picks the quantum lane, the SDK and the simulator, and F17 builds on it. The question is when the approval happens inside the auto-advance window.
+
+**Why it matters.** The lane choice drives the prototype (F17), the benchmark (F18) and the advantage argument (F19), and the judges score that argument more than the score. Building F17 on a lane the team lead would not choose costs up to 120 minutes of rework. A stop for approval costs only the wait, and the plan puts F15 (110 minutes, independent of F16) right after F16, so work continues during the wait.
+
+**Options.**
+
+1. Claude writes the F16 ADR first (Task A), then stops once for its approval, shown as a decision with the lane options. F15 (Task B) runs while it waits; F17 starts only after the answer. Kind: Prevention (no implementation on an unapproved lane). Cost: the team lead's reading time, about 5 to 10 minutes; no Claude time lost while F15 runs.
+2. Plan approval pre-approves the ADR if it meets its acceptance criteria (cited evidence, a named SDK and simulator, a runtime that fits). The team lead reviews it at Manual Validation. Kind: Workaround (saves one stop, but a rejected lane at Manual Validation means rework after F17, F18 and F19). Cost: no stop; up to about 230 minutes of rework if the lane is rejected late.
+
+**Recommendation.** Option 1. The ADR-first rule exists for exactly this case, and the wait overlaps F15, so it costs no sprint time.
+
+**Answer.** Pending.
+
+## D3. The shape of the results store for F6 (2026-12-01)
+
+**What.** F6 adopts a results store. The candidate, ADR-0008 (`docs/adr/0008-results-store.md`, status "Proposed here", ported from hsbc-qfraud-phase2), is one append-only `results.json` file. Sprint 1 already writes one JSON file per result through `provenance.write_result` (`experiments/results/data_profile.json`), and the protocol and the tests cite that file.
+
+**Why it matters.** F15, F17 and F18 write the first scored results in this sprint, and the slides cite them. The store shape decides where each result lands and what F6 ports. Changing it after the scored results exist means moving evidence files that the slides cite.
+
+**Options.**
+
+1. Keep one file per result (`experiments/results/<name>.json`, written by `write_result`). F6 amends ADR-0008 to that shape, ports `outcome_record` (per-row score hashes), `provenance.start` (resumable runs) and `device_store`, and adds a test that every result file carries the required blocks. Kind: Prevention (the results this sprint writes do not move later). Cost: within F6's 75 minutes; files: ADR-0008, `provenance.py`, two new modules, their tests.
+2. Adopt ADR-0008 as ported: one append-only `results.json`. F6 also moves `data_profile.json` into it and changes `write_result`, `profile_data.py`, `docs/PROTOCOL_SPLIT.md` and its tests. Kind: Prevention (one store, as hsbc-qfraud-phase2 ran). Cost: about 30 more minutes and 5 more files, and F6 then has to run before F15 writes its result.
+
+**Recommendation.** Option 1. Per-file results already work and are cited. The single store's main benefit in hsbc-qfraud-phase2 was hundreds of rows across many runs, and this entry will have a handful of result files before the deadline.
+
 **Answer.** Pending.

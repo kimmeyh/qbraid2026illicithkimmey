@@ -1,10 +1,10 @@
 {
   "current_sprint": {
     "number": 2,
-    "name": "Scope selected at Phase 1",
+    "name": "Baseline, Quantum Prototype and the Evidence Guards",
     "branch": "feature/20261201_Sprint_2",
-    "status": "phase_1_backlog_refinement",
-    "plan_doc": null,
+    "status": "phase_3_planning",
+    "plan_doc": "docs/sprints/SPRINT_2_PLAN.md",
     "pr": null,
     "plan_approved": false,
     "github_issues": [],
