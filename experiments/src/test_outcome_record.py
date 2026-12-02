@@ -38,7 +38,10 @@ def test_every_committed_result_records_its_outcomes(path):
     doc = json.loads(path.read_text(encoding="utf-8"))
     assert orec.problems(doc) == []
     assert provenance.problems(doc.get("provenance")) == []
-    assert provenance.confusion_problems(doc) == []
+    # A result on other data names its own test sets in its block, which
+    # write_result checked (Sprint 2 Task K, F27); the AML default otherwise.
+    sets = doc["provenance"].get("test_sets", provenance.TEST_SETS)
+    assert provenance.confusion_problems(doc, sets) == []
 
 
 @pytest.mark.parametrize("path", COMMITTED, ids=lambda p: p.name)

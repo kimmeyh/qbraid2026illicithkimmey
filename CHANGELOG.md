@@ -4,6 +4,10 @@
 
 ## 2026-12-02
 
+- Sprint 2 Tasks K to N, the pre-push gate found two misses, both fixed here:
+  - **Recorded test sets ignored.** The committed-results check in `test_outcome_record.py` applied the AML test sets to every result. It now uses the test sets a result's provenance block records, which `write_result` checked, so the F27 result is no longer flagged.
+  - **Test inventory stale.** `F180_TEST_INVENTORY.md` is regenerated with the four new test files.
+
 - Sprint 2 Task N (F30, #24): new `experiments/src/classical_bar.py` fits the five bar members as second stages, on F17's candidates, inputs, folds and lift.
   - Primary comparison: F29's tuned quantum kernel against the member chosen on validation, under F18's rule unchanged.
   - Secondary: the paper's gate g6, against the largest member per bootstrap replicate.
