@@ -61,6 +61,12 @@ def f29_arms() -> tuple[dict, pd.DataFrame]:
     return doc["thresholds"], pd.read_parquet(path)
 
 
+def check_split(split, f29_split) -> None:
+    """F29's recorded scores must be over these rows, in this order."""
+    if not np.array_equal(split, f29_split):
+        raise SystemExit("REFUSING: the split differs from F29's rows")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--replace", metavar="REASON",
@@ -71,8 +77,7 @@ def main(argv=None) -> int:
     df = pdx.load()
     t1, t2 = pdx.boundaries(df["ts"])
     split = pdx.assign(df["ts"], t1, t2).to_numpy()
-    if not np.array_equal(split, f29["split"].to_numpy()):
-        raise SystemExit("REFUSING: the split differs from F29's rows")
+    check_split(split, f29["split"].to_numpy())
     val, test = split == "validation", split == "test"
     tail = df["ts"].to_numpy() >= np.datetime64(pdx.TAIL_START)
     y = df[pdx.LABEL].to_numpy(np.int8)

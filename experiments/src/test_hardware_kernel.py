@@ -76,6 +76,14 @@ def test_each_job_has_its_own_hash_and_the_store_refuses_a_resend(
         ds.begin("F25", "pair00", "dev", hashes[0], tmp_path)
 
 
+def test_a_qbraid_run_without_a_device_is_refused(tmp_path):
+    import json
+    pts = tmp_path / "points.json"
+    pts.write_text(json.dumps(_points()), encoding="utf-8")
+    with pytest.raises(SystemExit, match="--device is required"):
+        hk.main(["run", "--points", str(pts)])
+
+
 def test_zero_probability_reads_each_key_format():
     assert hk.zero_probability({"00000000": 3, "00000001": 1}) == 0.75
     assert hk.zero_probability({"0x0": 1, "0x5": 1}) == 0.5

@@ -38,6 +38,24 @@ def test_f29_scores_that_are_not_the_recorded_file_are_refused(
     assert list(frame.columns) == ["a"]
 
 
+def test_absent_f29_scores_are_refused(tmp_path, monkeypatch):
+    doc = tmp_path / "f29.json"
+    doc.write_text(json.dumps({"thresholds": {}, "per_row_scores": {
+        "path": "missing.parquet", "sha256": "0" * 64}}), encoding="utf-8")
+    monkeypatch.setattr(nb, "ROOT", tmp_path)
+    monkeypatch.setattr(nb, "F29", doc)
+    with pytest.raises(SystemExit, match="is absent"):
+        nb.f29_arms()
+
+
+def test_a_split_that_differs_from_f29s_is_refused():
+    import numpy as np
+    a = np.array(["train", "test"])
+    nb.check_split(a, a.copy())
+    with pytest.raises(SystemExit, match="split differs"):
+        nb.check_split(a, a[::-1])
+
+
 def test_the_grid_is_the_cards_and_ends_at_f29s_choice():
     assert nb.S_GRID == (0.005, 0.01, 0.02, 0.035, 0.05)
 

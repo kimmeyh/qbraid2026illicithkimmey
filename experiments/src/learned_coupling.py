@@ -100,6 +100,12 @@ def f27_scores() -> tuple[dict, pd.DataFrame]:
     return doc, pd.read_parquet(path)
 
 
+def check_rows(f27_rows, rows) -> None:
+    """F27's recorded test rows must be these rows, in this order."""
+    if not np.array_equal(f27_rows, rows):
+        raise SystemExit("REFUSING: F27's test rows differ from these")
+
+
 def main(argv=None) -> int:
     from sklearn.metrics import average_precision_score, roc_auc_score
     ap = argparse.ArgumentParser()
@@ -111,8 +117,7 @@ def main(argv=None) -> int:
     df = sb.sample(sb.load_energy(), pc.ROWS, pc.SAMPLE_SEED)
     P, y = sb.dense_substrate(df, pc.GENERATOR_SEED, pc.T_LABEL)
     tr, va, te = sb.stratified_split(y, (0.6, 0.2, 0.2), pc.SEED)
-    if not np.array_equal(frame["row"].to_numpy(), df.index.to_numpy()[te]):
-        raise SystemExit("REFUSING: F27's test rows differ from these")
+    check_rows(frame["row"].to_numpy(), df.index.to_numpy()[te])
     n = P.shape[1]
     J_start = np.random.default_rng(pc.KERNEL_SEED).uniform(0.5, 1.5, n - 1)
     J_true = np.random.default_rng(pc.GENERATOR_SEED).uniform(0.5, 1.5,

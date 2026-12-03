@@ -58,6 +58,23 @@ def test_f27_scores_that_are_not_the_recorded_file_are_refused(
         lc.f27_scores()
 
 
+def test_absent_f27_scores_are_refused(tmp_path, monkeypatch):
+    doc = tmp_path / "f27.json"
+    doc.write_text(json.dumps({"per_row_scores": {
+        "path": "missing.parquet", "sha256": "0" * 64}}), encoding="utf-8")
+    monkeypatch.setattr(lc, "ROOT", tmp_path)
+    monkeypatch.setattr(lc, "F27", doc)
+    with pytest.raises(SystemExit, match="is absent"):
+        lc.f27_scores()
+
+
+def test_test_rows_that_differ_from_f27s_are_refused():
+    rows = np.array([4, 7, 9])
+    lc.check_rows(rows, rows.copy())
+    with pytest.raises(SystemExit, match="test rows differ"):
+        lc.check_rows(rows, rows[::-1])
+
+
 def test_each_rule_can_fail():
     from injection import Mutation, assert_can_fail, run_pytest
     src = SRC / "learned_coupling.py"
