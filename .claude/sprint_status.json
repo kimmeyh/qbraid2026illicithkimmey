@@ -30,7 +30,8 @@
       30,
       31,
       32,
-      33
+      33,
+      34
     ],
     "task_actuals": {
       "A": 3,
@@ -55,7 +56,8 @@
       "T": 4,
       "U": 7,
       "V": 24,
-      "W": 5
+      "W": 5,
+      "X": 1
     },
     "task_started": {
       "A": "2026-12-01T23:19:05-05:00",
@@ -80,7 +82,8 @@
       "T": "2026-12-02T20:22:37-05:00",
       "U": "2026-12-02T20:25:38-05:00",
       "V": "2026-12-02T20:44:47-05:00",
-      "W": "2026-12-02T21:07:59-05:00"
+      "W": "2026-12-02T21:07:59-05:00",
+      "X": "2026-12-02T21:26:02-05:00"
     },
     "task_issues": {
       "A": [
@@ -151,6 +154,9 @@
       ],
       "W": [
         33
+      ],
+      "X": [
+        34
       ]
     },
     "review_task": null,
@@ -173,7 +179,8 @@
       "T": 20,
       "U": 10,
       "V": 30,
-      "W": 60
+      "W": 60,
+      "X": 15
     },
     "task_actual_method": {
       "A": "gaps over 30 min and pauses subtracted; under a fifth of its 45-minute estimate: check the timer, the parallel tasks and the activity log before using it",
@@ -198,7 +205,8 @@
       "T": "gaps over 30 min and pauses subtracted",
       "U": "gaps over 30 min and pauses subtracted",
       "V": "gaps over 30 min and pauses subtracted",
-      "W": "gaps over 30 min and pauses subtracted; under a fifth of its 60-minute estimate: check the timer, the parallel tasks and the activity log before using it"
+      "W": "gaps over 30 min and pauses subtracted; under a fifth of its 60-minute estimate: check the timer, the parallel tasks and the activity log before using it",
+      "X": "no activity logged during the task: elapsed less pauses; check the activity hook; under a fifth of its 15-minute estimate: check the timer, the parallel tasks and the activity log before using it"
     },
     "task_elapsed": {
       "A": 3,
@@ -223,7 +231,8 @@
       "T": 4,
       "U": 7,
       "V": 24,
-      "W": 5
+      "W": 5,
+      "X": 1
     },
     "task_parallel": {
       "D": [
