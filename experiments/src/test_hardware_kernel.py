@@ -1,0 +1,91 @@
+"""Tests for the F25 hardware kernel check (Sprint 2 Task P). No device is
+called: the device path needs --run and the typed-back counts, and that
+refusal is proven red by `test_each_refusal_can_fail`."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+SRC = Path(__file__).resolve().parent
+ROOT = SRC.parents[1]
+THIS = Path(__file__).resolve()
+sys.path.insert(0, str(SRC))
+import hardware_kernel as hk  # noqa: E402
+import quantum_kernel as qk  # noqa: E402
+
+
+def _points(k=hk.K, seed=0):
+    X = np.random.default_rng(seed).uniform(0, np.pi, (k, qk.QUBITS))
+    X = X * hk.SCALE
+    S = qk.statevectors(X)
+    return {"angles": X.tolist(), "exact_kernel":
+            qk.fidelity_kernel(S, S).tolist(), "rows": list(range(k)),
+            "scale": hk.SCALE, "k": k}
+
+
+def test_the_plan_is_ten_tasks_and_ten_thousand_shots():
+    p = hk.plan(_points())
+    assert p["tasks"] == 10 and p["shots"] == 10_000
+    assert p["pairs"][:4] == [(0, 0), (1, 1), (2, 2), (3, 3)]
+
+
+def test_a_device_run_without_run_is_refused():
+    p = {"tasks": 10, "shots": 10_000}
+    with pytest.raises(SystemExit, match="DRY RUN"):
+        hk.check_confirmation(p, False, 10, 10_000)
+
+
+def test_a_device_run_with_wrong_counts_is_refused():
+    p = {"tasks": 10, "shots": 10_000}
+    with pytest.raises(SystemExit, match="REFUSING"):
+        hk.check_confirmation(p, True, 10, 1_000)
+    with pytest.raises(SystemExit, match="REFUSING"):
+        hk.check_confirmation(p, True, None, None)
+    hk.check_confirmation(p, True, 10, 10_000)
+
+
+def test_zero_probability_reads_each_key_format():
+    assert hk.zero_probability({"00000000": 3, "00000001": 1}) == 0.75
+    assert hk.zero_probability({"0x0": 1, "0x5": 1}) == 0.5
+    assert hk.zero_probability({"0000 0000": 2, "1000 0000": 2}) == 0.5
+
+
+def test_the_verdict_separates_signal_from_depolarized_noise():
+    exact = [1, 1, 0.3, 0.6]
+    assert hk.verdict(exact, exact)["verdict"] == "signal survives"
+    flat = [hk.DEPOLARIZED] * 4
+    assert hk.verdict(flat, exact)["verdict"] == "noise dominates"
+
+
+def test_the_falsifier_passes_on_the_noiseless_simulator():
+    points = _points()
+    p = hk.plan(points)
+    counts = hk.run_aer(p["circuits"], hk.SHOTS)
+    doc = hk.score_doc(points, {"backend": "aer", "shots": hk.SHOTS,
+                                "pairs": p["pairs"], "counts": counts})
+    assert doc["verdict"] == "signal survives"
+    assert doc["mad"] < hk.FALSIFIER_MAD
+    assert doc["diagonal_mean"] == 1.0
+
+
+def test_each_refusal_can_fail():
+    from injection import Mutation, assert_can_fail, run_pytest
+    src = SRC / "hardware_kernel.py"
+
+    def test(name):
+        return lambda: run_pytest(f"{THIS}::{name}", ROOT)
+
+    for old, new, target in [
+            ("    if not run:\n", "    if False:\n",
+             "test_a_device_run_without_run_is_refused"),
+            ("    if tasks != p[\"tasks\"] or shots != p[\"shots\"]:\n",
+             "    if False:\n",
+             "test_a_device_run_with_wrong_counts_is_refused"),
+            ("\"signal survives\" if mad < ref else",
+             "\"signal survives\" if True else",
+             "test_the_verdict_separates_signal_from_depolarized_noise")]:
+        assert_can_fail([Mutation(src, old, new, expect_occurrences=1)],
+                        test(target), target)

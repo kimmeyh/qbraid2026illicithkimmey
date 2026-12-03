@@ -4,6 +4,12 @@
 
 ## 2026-12-02
 
+- Sprint 2 Task P (F25, #26): new `experiments/src/hardware_kernel.py`, a hardware check of the tuned quantum kernel that the team lead runs on qBraid. Claude never calls a device.
+  - `prepare` writes `experiments/f25/points.json`: 4 seed-0 validation candidates (no test row) at F29's scale 0.05, with their exact kernel.
+  - `run` builds 10 compute-uncompute circuits (10 tasks, 10,000 shots). A device run needs `--run` and the task and shot counts typed back; otherwise it only prints.
+  - `score` writes the result through `write_result`. The local Aer falsifier writes its own file, so it cannot stand in for the device result.
+  - New `test_hardware_kernel.py`, each refusal proven red. The qBraid submit path is written against the documented qbraid runtime API and is not executed here.
+
 - Sprint 2 Tasks K to N, the pre-push gate found two misses, both fixed here:
   - **Recorded test sets ignored.** The committed-results check in `test_outcome_record.py` applied the AML test sets to every result. It now uses the test sets a result's provenance block records, which `write_result` checked, so the F27 result is no longer flagged.
   - **Test inventory stale.** `F180_TEST_INVENTORY.md` is regenerated with the four new test files.

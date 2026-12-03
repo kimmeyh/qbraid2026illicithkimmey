@@ -1,0 +1,266 @@
+"""Hardware kernel check on a qBraid QPU (master plan F25, Sprint 2 Task P).
+The card in docs/ALL_SPRINTS_MASTER_PLAN.md fixes the points, circuits,
+metric and rule; it was committed (7953f1a) before any run.
+
+Claude never calls a device (Criterion H). The TEAM LEAD runs `run` on
+qBraid after reading the device's price there. Three steps:
+
+  prepare  (local, needs the AML data and baseline.py's scores)
+      .venv\\Scripts\\python.exe experiments/src/hardware_kernel.py prepare
+      Writes experiments/f25/points.json: the k = 4 seed-0 validation
+      candidates with the highest stage-1 scores (no test row), their F17
+      kernel inputs times F29's tuned scale 0.05, and the exact kernel.
+
+  run      (on qBraid Lab, or locally with --backend aer for the falsifier)
+      python experiments/src/hardware_kernel.py run --device DEVICE_ID
+      Without --run it builds the 10 circuits, prints their size, the task
+      and shot counts, and stops. With --run it also needs
+      --confirm-tasks 10 --confirm-shots 10000, typed back.
+      Writes experiments/f25/counts_<backend>.json.
+
+  score    (local)
+      .venv\\Scripts\\python.exe experiments/src/hardware_kernel.py score \\
+          experiments/f25/counts_<backend>.json
+      Writes experiments/results/hardware_kernel_f25.json through
+      write_result (a clean tree is needed).
+
+Rule (card F25): "signal survives" if the mean absolute deviation (MAD) of
+the measured entries from the exact ones is below the MAD of the fully
+depolarized reference, 1/256 for every entry; else "noise dominates".
+Falsifier: the local noiseless Aer run must give "signal survives" with a
+MAD under 0.05 before any device run.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from itertools import combinations
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import quantum_kernel as qk  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+F25_DIR = ROOT / "experiments" / "f25"
+POINTS = F25_DIR / "points.json"
+OUT = ROOT / "experiments" / "results" / "hardware_kernel_f25.json"
+K = 4
+SCALE = 0.05  # F29's tuned scale at both seeds (bandwidth_f29.json)
+SHOTS = 1000
+SEED = 0
+DEPOLARIZED = 1 / 2 ** qk.QUBITS
+FALSIFIER_MAD = 0.05
+
+
+def pairs(k: int = K) -> list[tuple[int, int]]:
+    """The diagonal entries first, then every off-diagonal pair once."""
+    return [(i, i) for i in range(k)] + list(combinations(range(k), 2))
+
+
+def circuit(x, y):
+    """U(x) then U(y) inverse, measured: P(all zeros) = |<y|x>|^2."""
+    qc = qk.feature_map(x).compose(qk.feature_map(y).inverse())
+    qc.measure_all()
+    return qc
+
+
+def plan(points: dict) -> dict:
+    X = np.asarray(points["angles"])
+    idx = pairs(len(X))
+    return {"pairs": idx, "circuits": [circuit(X[i], X[j]) for i, j in idx],
+            "tasks": len(idx), "shots": len(idx) * SHOTS}
+
+
+def check_confirmation(p: dict, run: bool, tasks, shots) -> None:
+    """Refuse a device run unless the counts were typed back exactly."""
+    if not run:
+        raise SystemExit("DRY RUN: nothing was submitted. Add --run "
+                         f"--confirm-tasks {p['tasks']} --confirm-shots "
+                         f"{p['shots']} to submit.")
+    if tasks != p["tasks"] or shots != p["shots"]:
+        raise SystemExit(f"REFUSING: --confirm-tasks {tasks} and "
+                         f"--confirm-shots {shots} do not match this plan "
+                         f"({p['tasks']} tasks, {p['shots']} shots).")
+
+
+def zero_probability(counts: dict, qubits: int = qk.QUBITS) -> float:
+    """P(all zeros) from a counts dict, whatever its key format."""
+    total = sum(counts.values())
+    zero = 0
+    for key, n in counts.items():
+        bits = str(key).replace(" ", "")
+        if bits.startswith("0x"):
+            bits = format(int(bits, 16), f"0{qubits}b")
+        if set(bits) <= {"0"}:
+            zero += n
+    return zero / total
+
+
+def verdict(measured, exact) -> dict:
+    m, e = np.asarray(measured, float), np.asarray(exact, float)
+    mad = float(np.mean(np.abs(m - e)))
+    ref = float(np.mean(np.abs(DEPOLARIZED - e)))
+    return {"mad": round(mad, 6), "depolarized_mad": round(ref, 6),
+            "verdict": "signal survives" if mad < ref else "noise dominates"}
+
+
+def run_aer(circuits, shots):
+    from qiskit import transpile
+    from qiskit_aer import AerSimulator
+    sim = AerSimulator(seed_simulator=SEED)
+    res = sim.run(transpile(circuits, sim), shots=shots).result()
+    return [res.get_counts(i) for i in range(len(circuits))]
+
+
+def run_qbraid(circuits, shots, device_id):  # pragma: no cover - device
+    """Submit through qBraid. Written against the qbraid runtime API as
+    documented (QbraidProvider, get_device, run, result); not executed by
+    Claude, because Claude never calls a device (Criterion H)."""
+    from qbraid.runtime import QbraidProvider
+    device = QbraidProvider().get_device(device_id)
+    print("device:", device_id, "status:", device.status(), flush=True)
+    jobs = [device.run(c, shots=shots) for c in circuits]
+    out = []
+    for j in jobs:
+        print("job", j.id, flush=True)
+        out.append({str(k): int(v) for k, v in
+                    j.result().data.get_counts().items()})
+    return out
+
+
+def prepare() -> int:
+    import pandas as pd
+    import baseline as bl
+    import profile_data as pdx
+    df = pdx.load()
+    t1, t2 = pdx.boundaries(df["ts"])
+    split = pdx.assign(df["ts"], t1, t2).to_numpy()
+    val = split == "validation"
+    s1 = pd.read_parquet(bl.SCORES)[qk.STAGE1_FMT.format(SEED)] \
+        .to_numpy(float)
+    F = bl.features(df, split == "train")
+    vc = qk.top(s1, val, qk.CANDIDATES)
+    fit = np.zeros(len(df), bool)
+    fit[vc] = True
+    Z = qk.kernel_inputs(F, s1, fit)
+    chosen = vc[np.argsort(-s1[vc], kind="stable")[:K]]
+    X = Z[chosen] * SCALE
+    S = qk.statevectors(X)
+    Kx = qk.fidelity_kernel(S, S)
+    F25_DIR.mkdir(parents=True, exist_ok=True)
+    POINTS.write_text(json.dumps({
+        "card": "F25", "scale": SCALE, "seed": SEED, "k": K,
+        "rows": [int(r) for r in chosen],
+        "labels": [int(v) for v in df[pdx.LABEL].to_numpy()[chosen]],
+        "angles": X.round(10).tolist(), "exact_kernel": Kx.round(10).tolist(),
+        "source": "seed-0 validation candidates, highest stage-1 scores; "
+                  "no test row"}, indent=1), encoding="utf-8")
+    print("wrote", POINTS.relative_to(ROOT))
+    return 0
+
+
+def run(args) -> int:
+    points = json.loads(Path(args.points).read_text(encoding="utf-8"))
+    p = plan(points)
+    depth = [c.depth() for c in p["circuits"]]
+    print(f"{p['tasks']} circuits, {SHOTS} shots each: {p['tasks']} tasks, "
+          f"{p['shots']} shots in all. Depth before transpiling: "
+          f"{min(depth)} to {max(depth)}.", flush=True)
+    if args.backend == "aer":
+        counts = run_aer(p["circuits"], SHOTS)
+        name = "aer"
+    else:
+        if not args.device:
+            raise SystemExit("REFUSING: --device is required for qbraid")
+        check_confirmation(p, args.run, args.confirm_tasks,
+                           args.confirm_shots)
+        counts = run_qbraid(p["circuits"], SHOTS, args.device)
+        name = args.device.replace(":", "_").replace("/", "_")
+    out = Path(args.out) if args.out else F25_DIR / f"counts_{name}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"backend": name, "shots": SHOTS,
+                               "pairs": p["pairs"], "counts": counts,
+                               "finished": time.strftime("%Y-%m-%dT%H:%M:%S")},
+                              indent=1), encoding="utf-8")
+    print("wrote", out, flush=True)
+    return 0
+
+
+def score_doc(points: dict, counts_doc: dict) -> dict:
+    E = np.asarray(points["exact_kernel"])
+    idx = [tuple(x) for x in counts_doc["pairs"]]
+    measured = [zero_probability(c) for c in counts_doc["counts"]]
+    exact = [float(E[i, j]) for i, j in idx]
+    off = [n for n, (i, j) in enumerate(idx) if i != j]
+    from scipy.stats import spearmanr
+    rho = spearmanr([measured[n] for n in off], [exact[n] for n in off])[0]
+    v = verdict(measured, exact)
+    return {
+        "card": "F25", "rule": "docs/ALL_SPRINTS_MASTER_PLAN.md F25, "
+                               "committed in 7953f1a before any run",
+        "backend": counts_doc["backend"], "shots": counts_doc["shots"],
+        "points": {"rows": points["rows"], "scale": points["scale"],
+                   "k": points["k"]},
+        "entries": [{"pair": list(p), "exact": round(e, 6),
+                     "measured": round(m, 6)}
+                    for p, e, m in zip(idx, exact, measured)],
+        "diagonal_mean": round(float(np.mean(
+            [measured[n] for n, (i, j) in enumerate(idx) if i == j])), 6),
+        "off_diagonal_spearman": None if np.isnan(rho) else round(float(rho),
+                                                                   6),
+        **v,
+        "falsifier_threshold_mad": FALSIFIER_MAD,
+        "cannot_show": "an advantage: 8 qubits are classically simulable "
+                       "and 4 points train no model",
+    }
+
+
+def output_for(backend: str) -> Path:
+    """The falsifier run on Aer gets its own file, so it can never stand
+    in for the device result."""
+    if backend == "aer":
+        return OUT.with_name("hardware_kernel_f25_aer_falsifier.json")
+    return OUT
+
+
+def score(args) -> int:
+    import provenance
+    points = json.loads(POINTS.read_text(encoding="utf-8"))
+    counts_doc = json.loads(Path(args.counts).read_text(encoding="utf-8"))
+    doc = score_doc(points, counts_doc)
+    print(json.dumps({k: doc[k] for k in ("backend", "mad",
+                                          "depolarized_mad", "verdict")}))
+    out = output_for(doc["backend"])
+    provenance.write_result(out, doc, __file__, seeds=[SEED],
+                            run_id=provenance.new_run_id(),
+                            replace=args.replace)
+    print("wrote", out.relative_to(ROOT))
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("prepare")
+    r = sub.add_parser("run")
+    r.add_argument("--backend", choices=("qbraid", "aer"), default="qbraid")
+    r.add_argument("--device")
+    r.add_argument("--points", default=str(POINTS))
+    r.add_argument("--out")
+    r.add_argument("--run", action="store_true")
+    r.add_argument("--confirm-tasks", type=int)
+    r.add_argument("--confirm-shots", type=int)
+    s = sub.add_parser("score")
+    s.add_argument("counts")
+    s.add_argument("--replace", metavar="REASON")
+    args = ap.parse_args(argv)
+    return {"prepare": lambda: prepare(), "run": lambda: run(args),
+            "score": lambda: score(args)}[args.cmd]()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
