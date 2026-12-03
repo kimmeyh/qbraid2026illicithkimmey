@@ -2,12 +2,12 @@
 
 **Purpose**: What is ready to submit, what the pre-share review found, and the steps only the team lead takes (master plan F23 and F24).
 **Audience**: The team lead.
-**Status**: Written 2026-12-02, 8:25 PM Eastern, Sprint 2 Tasks T and U. The submission closes December 2, 11:59 PM CT (December 3, 12:59 AM Eastern). Claude does not submit, share or post anything outward.
+**Status**: Written 2026-12-02, 8:25 PM Eastern, Sprint 2 Tasks T and U. The submission closes December 3, 11:59 PM CT (December 4, 12:59 AM Eastern), after a one-day extension (team lead, 2026-12-03; originally December 2). Claude does not submit, share or post anything outward.
 
 ## Ready
 
 - **Deck, 8 slides** (a cover and 7 content slides; the challenge asks for 5 to 8). Text with a source for every number: `docs/slides/DECK.md`. Designed slides: the private Slides artifact named "Quantum-Augmented Detection of Illicit High-Value Payments", which exports to .pptx and PDF; its source is in `docs/slides/deck_source/`.
-- **Prototype**: this repository. `README.md` "For judges: start here" says what it is, where to read and how to run it.
+- **Prototype**: this repository, on `main` (`https://github.com/kimmeyh/qbraid2026illicithkimmey/tree/main`, D8 answer), once the team lead has merged PR #18 into `develop` and `develop` into `main`. `README.md` "For judges: start here" says what it is, where to read and how to run it.
 - **Benchmark results** (optional for the challenge): `experiments/results/`.
 - **Argument and roadmap**: `docs/slides/ADVANTAGE_ARGUMENT.md`, `docs/slides/ROADMAP.md`.
 
@@ -24,7 +24,7 @@
 ## Team-lead actions, in order
 
 1. Read the submission instructions in the qBraid Discord (item A3). They say the deck format and how to share the repository.
-2. Answer D8 (which branch the judges see: the default branch `develop` does not have this work) and D9 (the employer pattern above), in `docs/sprints/SPRINT_2_DECISIONS.md`.
+2. D8 is answered (the judges read `main`). D9 was answered on a condition that is not met; answer D10 (removing the employer name) in `docs/sprints/SPRINT_2_DECISIONS.md`. Then merge PR #18 into `develop`, and `develop` into `main`, after Claude's D10 changes are pushed.
 3. Open the deck artifact, check slides 3 and 5 for text that overflows, then export it as the format the instructions ask for (.pptx or PDF).
 4. Optional, before or after submitting: run the F25 hardware check on qBraid (steps below). Its result is not needed for the submission.
 5. Submit the deck and give the judges read access to this repository, as the instructions say.
@@ -35,7 +35,7 @@
 Claude never calls a device. Run these in a qBraid Lab terminal, from a clone of this repository. Each line is 80 characters or fewer.
 
 ```
-git clone https://github.com/kimmeyh/qbraid2026illicithkimmey.git
+git clone -b main https://github.com/kimmeyh/qbraid2026illicithkimmey.git
 cd qbraid2026illicithkimmey
 pip install qiskit qiskit-aer qbraid numpy scipy
 python experiments/src/hardware_kernel.py run --backend aer

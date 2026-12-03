@@ -15,7 +15,7 @@ Keep the classical gains now, test on hardware early and cheaply, and spend quan
 - Measured: a tuned 8-qubit quantum kernel ties a tuned classical kernel and beats stage 1 alone, but loses to a classical additive model (`experiments/results/bandwidth_f29.json`, `experiments/results/classical_bar_f30.json`).
 - A hardware check is ready to run on qBraid: 10 circuits, 10,000 shots. Its noiseless-simulator check passed (`experiments/results/hardware_kernel_f25_aer_falsifier.json`).
 
-## Stage 1. Develop (months 0 to 3)
+## Stage 1. Develop (weeks 0 to 3)
 
 - **Ship the classical gain.** The additive second stage beat stage 1 alone by about 0.025 PR-AUC on the test period without its final days (`experiments/results/classical_bar_f30.json`). It goes into the monitoring pipeline now, quantum or not.
 - **Build features with interaction.** Our current candidates are additive: trees did not beat the additive model (`experiments/results/tier1_screen_f28.json`). The challenge's own patterns, fan-in, fan-out, cycles and rapid layering, are multi-account interactions. Encode them as subgraph features of each candidate.
@@ -23,21 +23,21 @@ Keep the classical gains now, test on hardware early and cheaply, and spend quan
 - **Learn the circuit, not only the angle.** Train the feature map's couplings end to end on the classification loss, first on the quantum-process dataset where the edge is known to exist (`experiments/results/positive_control_f27.json`). Fitting them by kernel alignment alone did not reach it (`experiments/results/learned_coupling_f33.json`).
 - **Gate to Stage 2:** a quantum model beats the complete classical bar, including the additive model and its interaction twin, on the paper's gate, on at least one dataset.
 
-## Stage 2. Validate on hardware (months 2 to 6)
+## Stage 2. Validate on hardware (weeks 2 to 6)
 
 - **First block, ready now:** the F25 kernel check on a qBraid device. Go if the hardware values sit closer to the exact kernel than to fully depolarized noise.
 - **Then:** the Stage 1 winner on hardware at 8 to 16 qubits, with error mitigation, re-scoring a few hundred candidates, under the same rule as on the simulator.
 - **Cost control:** every metered block is approved in advance with its task and shot counts.
 - **Gate to Stage 3:** hardware scores stay inside the simulator's noise band.
 
-## Stage 3. Validate on real data (months 4 to 9)
+## Stage 3. Validate on real data (weeks 4 to 9)
 
 - **Partner data:** a bank's payments with incomplete labels and real drift. Results on synthetic data may not transfer one-to-one to real data (Altman et al. 2024, Appendix B, p. 18).
 - **Same harness:** a time-based split, a complete classical bar, a rule committed before the run, and analyst review of the alerts.
 - **Shared graph:** test across banks, where sharing the transaction graph raised F1 in the dataset authors' experiments (Altman et al. 2024, Section 4, p. 9).
 - **Gate to Stage 4:** the quantum second stage beats the bar on partner data at both seeds.
 
-## Stage 4. Scale (months 9 to 18)
+## Stage 4. Scale (weeks 9 to 18)
 
 - **Where the advantage could appear:** the published certified advantage is a resource-scaling claim. The only classical model that matches it pays a simulation cost that grows exponentially with width, with a measured crossover at about 13 to 19 sites (Mancilla and Tagliani 2026, Section 6.3, p. 7). Test widths across and beyond that range on hardware.
 - **Throughput:** the second stage runs only on the candidates stage 1 passes (2,000 per period here), so the quantum cost grows with the alert volume, not with the payment volume (`experiments/results/hybrid_f17.json`).

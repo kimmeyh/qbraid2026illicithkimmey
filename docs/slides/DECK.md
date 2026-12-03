@@ -77,10 +77,10 @@ Sources: `experiments/results/classical_bar_f30.json`, `docs/slides/ROADMAP.md`.
 
 ## Slide 7. Roadmap: develop, validate, scale, with stop rules
 
-- **Develop (months 0 to 3):** ship the classical gain; build multi-account interaction features; screen each feature set; learn the circuit's couplings.
-- **Validate on hardware (months 2 to 6):** a 10-circuit qBraid kernel check is ready (its simulator check passed); then 8 to 16 qubits with error mitigation.
-- **Validate on real data (months 4 to 9):** partner payments with incomplete labels, same harness and rules.
-- **Scale (months 9 to 18):** widths across the 13 to 19 qubit crossover, where exact simulation becomes costly.
+- **Develop (weeks 0 to 3):** ship the classical gain; build multi-account interaction features; screen each feature set; learn the circuit's couplings.
+- **Validate on hardware (weeks 2 to 6):** a 10-circuit qBraid kernel check is ready (its simulator check passed); then 8 to 16 qubits with error mitigation.
+- **Validate on real data (weeks 4 to 9):** partner payments with incomplete labels, same harness and rules.
+- **Scale (weeks 9 to 18):** widths across the 13 to 19 qubit crossover, where exact simulation becomes costly.
 - **Stop rules:** no interaction found, so stop the classifier path and move to quantum subgraph search; hardware at noise level, so wait and keep the classical gain; classical matches quantum at equal cost, so stop.
 
 Sources: `docs/slides/ROADMAP.md`, `experiments/results/hardware_kernel_f25_aer_falsifier.json`.

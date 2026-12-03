@@ -2,6 +2,12 @@
 
 **Policy.** An entry is written in the SAME commit as the change it describes. `.githooks/pre-commit` blocks a commit that changes code (`*.py`, `scripts/`, `.claude/hooks/`, `.githooks/`) without changing this file. Phase 8.1.1 of `docs/SPRINT_EXECUTION_WORKFLOW.md` reconciles it against git history every delivery cycle, because a same-commit policy lapsed silently for eight days in hsbc-qfraud-phase2. Newest first. US English.
 
+## 2026-12-03
+
+- Roadmap durations are in weeks, not months (team lead, 2026-12-03: "3 months becomes 3 weeks"), in `docs/slides/ROADMAP.md`, `docs/slides/DECK.md`, the deck source and the deck artifact.
+- D8 answered: the judges read `main`, after the team lead merges PR #18 into `develop` and `develop` into `main`. The submission deadline is extended by one day, to December 3, 11:59 PM CT (team lead's statement). `CHECKLIST.md`, `docs/SUBMISSION.md`, the master plan and `docs/SPRINT_PROCESS.md` say so; the F25 clone line names `main`.
+- D9 answered on a condition that is not met; D10 (removing the employer name before the judges read the repository) written and asked.
+
 ## 2026-12-02
 
 - CI's diff-coverage rule found 5 new refusal lines with no test, in `hardware_kernel.py`, `learned_coupling.py` and `narrow_bandwidth.py`. Each now has one. The two row-order checks moved into `check_rows` and `check_split` so they can be tested without the data.

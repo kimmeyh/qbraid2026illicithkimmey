@@ -56,7 +56,7 @@ Surface with the template phrasing; wait.
 Planned rows follow D8 option 2 (SPRINT_1_DECISIONS.md); each sprint's own Phase 1 refinement confirms its scope.
 
 Challenge deadlines (from `docs/challenge/challenge_page.txt`; the master plan's "Challenge facts" hold the full list):
-- Submission: **December 2, 2026, 11:59 PM CT** (December 3, 12:59 AM Eastern). Slides and a working prototype in a private GitHub repository shared with the judges; instructions are posted in the qBraid Discord (F10).
+- Submission: **December 2, 2026, 11:59 PM CT** (December 3, 12:59 AM Eastern). Extended by one day (team lead, 2026-12-03): due **December 3, 2026, 11:59 PM CT** (December 4, 12:59 AM Eastern); the Discord notice was not read by Claude. Slides and a working prototype in a private GitHub repository shared with the judges; instructions are posted in the qBraid Discord (F10).
 - Quantum Developer Day, where the winning team presents: December 7, 2026.
 
 Keep this table reconciled with ALL_SPRINTS_MASTER_PLAN.md at every sprint close; the master plan wins on scope, this table only mirrors it.

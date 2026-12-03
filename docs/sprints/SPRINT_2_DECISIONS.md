@@ -137,6 +137,8 @@ So the paper separates two noise sources. More shots handle sampling noise, and 
 
 **Options per the answer.** None depend on another decision.
 
+**Answer.** None of the numbered options (team lead, 2026-12-03, verbatim: "d8. plan on the branch being main as I will merge to develop and then to main after you make the changes. We were given a 1 day extension."). The judges see `main`. The team lead merges PR #18 into `develop`, then `develop` into `main`, after Claude's changes are pushed; this is the team lead's choice to merge before the Phase 6 review, and Phase 6 runs after it. The prototype link is `https://github.com/kimmeyh/qbraid2026illicithkimmey/tree/main`. The F24 tag goes on `main`'s merge commit, with the submission date in its name. The deadline is now December 3, 11:59 PM CT (December 4, 12:59 AM Eastern), on the team lead's statement; the Discord was not read by Claude.
+
 ## D9. The employer name in the confidentiality scanner (2026-12-02, 9:20 PM Eastern, before submission)
 
 **What.** The pre-share review (F23) found that `scripts/confidentiality_scan.py` names the team lead's employer in plain text, as one of its patterns, and four test fixtures in `experiments/src/test_confidentiality_scan.py` repeat it. Both have been tracked since the first commit (`6c1c293`, carried over from hsbc-qfraud-phase2). Sharing the repository shows them to the judges. Removing them now does not remove them from git history, which the judges can also read.
@@ -151,3 +153,21 @@ So the paper separates two noise sources. More shots handle sampling noise, and 
 **Recommendation.** Option 1, unless the team lead does not want the name shown at all. Option 2 hides it only from a reader who does not open the history, and it changes a guard and its tests 3 hours before the deadline.
 
 **Options per the answer.** None depend on another decision.
+
+**Answer.** Conditional (team lead, 2026-12-03, verbatim: "d9 If it is Kimmey Consulting, LLC then that is OK."). The condition is not met: the pattern at `scripts/confidentiality_scan.py` line 41, and its four fixtures in `experiments/src/test_confidentiality_scan.py`, name a different company. Nothing is changed on this answer; the follow-up is D10.
+
+## D10. Remove the employer name before the judges read the repository (2026-12-03, 8:50 AM Eastern, follows D9)
+
+**What.** D9 was answered "OK if it is Kimmey Consulting, LLC". It is not: the scanner pattern and four test fixtures name a different company, in plain text, on every branch since the first commit (`6c1c293`). D8 is answered: the judges read `main`. `block_frozen_history_rewrite.py` blocks a force-push, so the history of this repository cannot be cleaned. This entry does not write the name, so that it is not repeated in a tracked file.
+
+**Why it matters.** With D8's answer, every judge who opens `scripts/confidentiality_scan.py` on `main` reads the name. A change to the current files removes it from that view only; `git log -p` on those two files still shows it. Only a repository without this history removes it from every view.
+
+**Options.**
+
+1. Share as is. The name stays in the current files and in history. Kind: Workaround (nothing changes). Cost: none.
+2. Remove it from the current files. Claude adds `.employer-patterns.txt` to `.gitignore` (checked with `git check-ignore` before the file is written), writes the pattern into that local file, and makes the scanner read it, as it already reads `.secrets-patterns.txt`. The four fixtures use the placeholder `acme-employer`, which the test plants in its own patterns file. History keeps the name. Kind: Prevention for the current files; history unchanged. Cost: about 20 minutes; `scripts/confidentiality_scan.py`, `experiments/src/test_confidentiality_scan.py`, `.gitignore`, one local file; one gate run and a push, before the team lead merges.
+3. Option 2, and after both merges Claude creates the private repository `kimmeyh/qbraid2026illicit-submission` with one commit that holds `main`'s tree and no history, and the judges get `https://github.com/kimmeyh/qbraid2026illicit-submission` in place of D8's `main` link. This repository keeps its history and stays the working repository. Kind: Prevention (no view shows the name). Cost: about 30 minutes; one new private GitHub repository; the team lead gives the judges access to it in place of this one.
+
+**Recommendation.** Option 3. D9's answer says the name may be shown only if it is the team lead's own company, and option 3 is the only one where no reader can find it. The one-day extension pays for the 30 minutes. Option 2 alone leaves the name one command away.
+
+**Options per the answer.** Written for D8's answer (`main`). Option 3 replaces that link; options 1 and 2 keep it.

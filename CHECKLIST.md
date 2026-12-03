@@ -8,12 +8,12 @@ Challenge: 2026 Quantum Applications Hackathon (qBraid, NQAC, Polsky Center), Ch
 
 ## Deadline
 
-- [ ] Submit by **December 2, 2026, 11:59 PM CT** (December 3, 12:59 AM Eastern). Submission instructions are posted in the qBraid Discord; the team lead posts them here before submission (Task A item A3, deferred by the team lead 2026-11-30).
+- [ ] Submit by **December 3, 2026, 11:59 PM CT** (December 4, 12:59 AM Eastern), after the one-day extension (team lead, 2026-12-03; originally December 2). Submission instructions are posted in the qBraid Discord; the team lead posts them here before submission (Task A item A3, deferred by the team lead 2026-11-30).
 
 ## Deliverables
 
 - [ ] **Slide deck, 5 to 8 slides** that (a) proposes an application approach to the selected problem, (b) justifies why a quantum or quantum-AI hybrid approach offers potential advantage over classical methods, and (c) sets out a research roadmap: how the approach will be developed, validated and scaled. Draft outline: `docs/slides/OUTLINE_DRAFT.md`. Cards: F19, F20, F21. Format: PENDING the Discord instructions (A3, before submission). Status 2026-12-02: 8 slides ready (`docs/slides/DECK.md`); submission steps in `docs/SUBMISSION.md`.
-- [ ] **Application prototype in a private GitHub repository**, shared with the judges. This repository is private (`docs/SPRINT_PROCESS.md`). Cards: F15, F17, F22. Sharing method: PENDING the Discord instructions (A3, before submission). Status 2026-12-02: ready on `feature/20261201_Sprint_2` (README "For judges"); the default branch `develop` does not have it yet (D8).
+- [ ] **Application prototype in a private GitHub repository**, shared with the judges. This repository is private (`docs/SPRINT_PROCESS.md`). Cards: F15, F17, F22. Sharing method: PENDING the Discord instructions (A3, before submission). Status 2026-12-03: ready on `feature/20261201_Sprint_2` (README "For judges"). The judges read `main`: the team lead merges PR #18 into `develop`, then `develop` into `main` (D8 answer).
 - [x] Benchmarking results that show application performance: optional ("welcome but not required"). Card: F18. Done 2026-12-02: F18 and F27 to F33 in `experiments/results/`.
 
 ## Judging questions (each deliverable is checked against all three)
