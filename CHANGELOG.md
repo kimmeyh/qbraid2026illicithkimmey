@@ -11,6 +11,7 @@
   - New `test_hardware_kernel.py`, each refusal proven red. The qBraid submit path is written against the documented qbraid runtime API and is not executed here.
   - Task T: `run` now imports only qiskit and qbraid, with its own copy of the F17 map (a test checks that it equals `quantum_kernel.feature_map`), so it runs on a qBraid Lab Python that cannot install this repository's floors.
 - Sprint 2 Tasks T and U (F23, F24, #30, #31): new `docs/SUBMISSION.md`, with the pre-share review's findings and the team lead's submission steps.
+  - Two red proofs in `test_learning_docs.py` targeted the QC-expert bullet that Task O replaced, so their injections refused. They now target the bullet that replaced it. `F180_TEST_INVENTORY.md` is regenerated with `test_hardware_kernel.py`.
 
 - Sprint 2 Tasks K to N, the pre-push gate found two misses, both fixed here:
   - **Recorded test sets ignored.** The committed-results check in `test_outcome_record.py` applied the AML test sets to every result. It now uses the test sets a result's provenance block records, which `write_result` checked, so the F27 result is no longer flagged.
