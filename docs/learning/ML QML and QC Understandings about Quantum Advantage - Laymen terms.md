@@ -1,6 +1,6 @@
 # ML, QML and QC Understandings about Quantum Advantage: Laymen Terms
 
-**Version 1.1**, 2026-12-02
+**Version 1.2**, 2026-12-02
 
 **Purpose**: What this entry has learned about catching illicit payments with machine learning and with a quantum computer, in plain words.
 **Audience**: Anyone; no machine learning or quantum background is needed. The [machine learning version](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20ML%20Expert.md) and the [quantum computing version](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20QC%20Expert.md) go deeper.
@@ -26,6 +26,9 @@ A [classical baseline](#ml-classical-baseline) scores every payment from facts a
 - [SIM] The gap between the quantum and the classical kernel was -0.122, with a 95% interval from -0.138 to -0.106, far outside the [noise band](#ml-noise-band) of 0.011 between two retrained baselines (`experiments/results/benchmark_f18.json`).
 - [SIM] The quantum kernel saw almost every pair of payments as unrelated: its average similarity between two different payments was 0.006 (`experiments/results/hybrid_f17.json`).
 - [SIM] The first comparison method failed its own check for noise, so it was replaced by a stricter rule written down before the rerun (`docs/sprints/SPRINT_2_PLAN.md`).
+- [SIM] Shrinking the angles the quantum kernel uses fixed most of that: its average similarity rose to 0.32, and its [PR-AUC](#acr-pr-auc) rose to 0.581, against 0.586 for the tuned classical kernel (`experiments/results/bandwidth_f29.json`).
+- [SIM] A simple classical model that adds up one curve per input still beat the tuned quantum kernel: [PR-AUC](#acr-pr-auc) 0.593 against 0.581 (`experiments/results/classical_bar_f30.json`).
+- [SIM] On data built so that a quantum model should win, a quantum kernel given the true settings of the process scored 0.895, above the best classical model at 0.799, but our kernel, which guesses those settings, scored 0.776 (`experiments/results/positive_control_f27.json`).
 
 ## What this means
 
@@ -39,6 +42,7 @@ At this size the quantum part does not help, and a quantum computer is not neede
 
 ## Change list
 
+- 1.2, 2026-12-02: the tuned kernel, the complete classical comparison and the quantum-process test (Sprint 2 Task O).
 - 1.1, 2026-12-02: each outside claim now names its source and where in it the claim is (Sprint 2 Task J, decision D7).
 - 1.0, 2026-12-02: first version (master plan F7).
 

@@ -1,6 +1,6 @@
 # ML, QML and QC Understandings about Quantum Advantage: ML Expert
 
-**Version 1.1**, 2026-12-02
+**Version 1.2**, 2026-12-02
 
 **Purpose**: What this entry has learned, for a reader who knows machine learning and evaluation but not quantum computing.
 **Audience**: Machine learning practitioners. Plain-terms definitions are in the [laymen version](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md); this document defines only what that one lacks.
@@ -23,6 +23,9 @@ Differences carry a [paired bootstrap](#ml2-paired-bootstrap) interval over test
 - [SIM] The [RBF](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-rbf) second stage showed no difference from the baseline on the full test period; on the period without its final days it was higher on [PR-AUC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-pr-auc), by 0.022 and 0.016 at the two seeds (`experiments/results/benchmark_f18.json`).
 - [SIM] The falsifier fired for both F1 metrics on the full test period, and for F1 at the validation threshold on the period without its final days: a second stage's own seed difference passed the rule, so those verdicts are marked unreadable (`experiments/results/benchmark_f18.json`).
 - [SIM] Second-stage scores are lifted above the split's highest non-candidate stage-1 score, so the [PR-AUC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-pr-auc) ranks one scale; an earlier run mixed the two scales, and a review found it before these figures (`CHANGELOG.md`).
+- [SIM] Tuning bandwidth on validation, with equal grids for both kernels, closed the quantum-minus-[RBF](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-rbf) gap: test [PR-AUC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-pr-auc) 0.581 and 0.593 against 0.586 and 0.594, "no difference shown" on the period without its final days; the chosen angle scale, 0.05, is the edge of the grid (`experiments/results/bandwidth_f29.json`).
+- [SIM] A trained-frequency additive model, chosen on validation from five classical second stages, beat the tuned [quantum kernel](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#qc-quantum-kernel): test [PR-AUC](ML%20QML%20and%20QC%20Understandings%20about%20Quantum%20Advantage%20-%20Laymen%20terms.md#acr-pr-auc) 0.593 and 0.600 against 0.581 and 0.593, "lower" for quantum at -0.013 on the period without its final days (`experiments/results/classical_bar_f30.json`).
+- [SIM] On the validation candidates, gradient-boosted trees did not beat the additive model on held-out area under the curve, 0.883 against 0.878 with a lower bound of -0.016, so the candidates show little interaction; the screen matched its paper on one of three calibration sets and is reported as not calibrated (`experiments/results/tier1_screen_f28.json`).
 
 ## What outside research says
 
@@ -32,6 +35,7 @@ Differences carry a [paired bootstrap](#ml2-paired-bootstrap) interval over test
 
 ## Change list
 
+- 1.2, 2026-12-02: the bandwidth, complete-bar and interaction-screen results (Sprint 2 Task O).
 - 1.1, 2026-12-02: each outside claim now names its paper and where in it the claim is, and the classical-data limit on quantum advantage is added (Sprint 2 Task J, decision D7).
 - 1.0, 2026-12-02: first version (master plan F7).
 
