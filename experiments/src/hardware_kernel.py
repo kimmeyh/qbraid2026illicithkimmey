@@ -126,19 +126,40 @@ def run_aer(circuits, shots):
     return [res.get_counts(i) for i in range(len(circuits))]
 
 
-def run_qbraid(circuits, shots, device_id):  # pragma: no cover - device
-    """Submit through qBraid. Written against the qbraid runtime API as
-    documented (QbraidProvider, get_device, run, result); not executed by
-    Claude, because Claude never calls a device (Criterion H)."""
+def job_hashes(circuits, shots, device_id) -> list[str]:
+    """Each job's identity for device_store: its QASM, shots and device."""
+    import device_store
+    from qiskit import qasm2
+    return [device_store.job_sha256(f"{qasm2.dumps(c)}\nshots={shots}\n"
+                                    f"device={device_id}") for c in circuits]
+
+
+def run_qbraid(circuits, shots, device_id, pairs_,
+               store_dir=None):  # pragma: no cover - device
+    """Submit through qBraid, one job at a time. Before each send,
+    device_store.begin refuses a job already sent and writes its intent;
+    each response is saved before it is read (require_saved), so a stopped
+    run is never resent by accident. Written against the qbraid runtime API
+    as documented (QbraidProvider, get_device, run, result); not executed
+    by Claude, because Claude never calls a device (Criterion H)."""
+    import device_store
     from qbraid.runtime import QbraidProvider
+    hashes = job_hashes(circuits, shots, device_id)
     device = QbraidProvider().get_device(device_id)
     print("device:", device_id, "status:", device.status(), flush=True)
-    jobs = [device.run(c, shots=shots) for c in circuits]
     out = []
-    for j in jobs:
-        print("job", j.id, flush=True)
-        out.append({str(k): int(v) for k, v in
-                    j.result().data.get_counts().items()})
+    for c, h, (i, j) in zip(circuits, hashes, pairs_):
+        unit = f"pair{i}{j}"
+        device_store.begin("F25", unit, device_id, h, store_dir)
+        job = device.run(c, shots=shots)
+        print("job", job.id, unit, flush=True)
+        counts = {str(k): int(v) for k, v in
+                  job.result().data.get_counts().items()}
+        saved = device_store.save_response("F25", unit, device_id, h,
+                                           str(job.id), {"counts": counts},
+                                           store_dir)
+        device_store.require_saved(saved)
+        out.append(counts)
     return out
 
 
@@ -189,7 +210,7 @@ def run(args) -> int:
             raise SystemExit("REFUSING: --device is required for qbraid")
         check_confirmation(p, args.run, args.confirm_tasks,
                            args.confirm_shots)
-        counts = run_qbraid(p["circuits"], SHOTS, args.device)
+        counts = run_qbraid(p["circuits"], SHOTS, args.device, p["pairs"])
         name = args.device.replace(":", "_").replace("/", "_")
     out = Path(args.out) if args.out else F25_DIR / f"counts_{name}.json"
     out.parent.mkdir(parents=True, exist_ok=True)

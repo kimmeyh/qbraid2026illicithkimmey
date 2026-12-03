@@ -51,6 +51,6 @@ python experiments/src/hardware_kernel.py run --device DEVICE_ID \
     --run --confirm-tasks 10 --confirm-shots 10000
 ```
 
-- It writes `experiments/f25/counts_<device>.json`. Bring that file back to this clone, and Claude scores it with `hardware_kernel.py score`.
+- It writes `experiments/f25/counts_<device>.json`, and one record per job in `experiments/results/device_store/`. Before each send it refuses a job that was already sent, so a rerun after a stop never pays twice. Bring the counts file and that folder back to this clone, and Claude scores it with `hardware_kernel.py score`.
 - Each circuit is 224 CNOTs deep in 8 qubits before transpiling, so device noise may dominate; that is what the check measures.
 - The qBraid submit code follows the qbraid runtime API as documented (`QbraidProvider`, `get_device`, `run`, `result`); it was not executed here, so a first run may need a small fix.

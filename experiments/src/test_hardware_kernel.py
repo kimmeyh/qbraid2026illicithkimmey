@@ -64,6 +64,18 @@ def test_a_device_run_with_wrong_counts_is_refused():
     hk.check_confirmation(p, True, 10, 10_000)
 
 
+def test_each_job_has_its_own_hash_and_the_store_refuses_a_resend(
+        tmp_path):
+    import device_store as ds
+    p = hk.plan(_points())
+    hashes = hk.job_hashes(p["circuits"], hk.SHOTS, "dev")
+    assert len(set(hashes)) == p["tasks"]
+    assert hashes != hk.job_hashes(p["circuits"], hk.SHOTS, "other")
+    ds.begin("F25", "pair00", "dev", hashes[0], tmp_path)
+    with pytest.raises(ValueError, match="already sent"):
+        ds.begin("F25", "pair00", "dev", hashes[0], tmp_path)
+
+
 def test_zero_probability_reads_each_key_format():
     assert hk.zero_probability({"00000000": 3, "00000001": 1}) == 0.75
     assert hk.zero_probability({"0x0": 1, "0x5": 1}) == 0.5

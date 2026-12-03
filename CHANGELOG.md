@@ -4,6 +4,7 @@
 
 ## 2026-12-02
 
+- Sprint 2 Task X (F25, #34), found by CI's device-store guard: the qBraid path of `hardware_kernel.py` sent jobs without `device_store`. Each job now gets a hash (QASM, shots, device), `device_store.begin` refuses a resend and writes the intent before the send, and each response is saved and checked with `require_saved` before it is read. New test: each job's hash is distinct and a second send is refused.
 - Sprint 2 Task W (F33, #33): new `experiments/src/learned_coupling.py` fits the chain feature map's couplings and time by centered kernel-target alignment on training rows, then applies F27's gate, unchanged, against F27's recorded bar scores. It refuses if those scores are not the file F27 recorded. The falsifier checks that the learned couplings move toward the generator's.
   - New `test_learned_coupling.py`, each rule proven red.
 
