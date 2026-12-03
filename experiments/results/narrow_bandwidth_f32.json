@@ -1,0 +1,676 @@
+{
+ "card": "F32",
+ "rule": "docs/ALL_SPRINTS_MASTER_PLAN.md F32 and the F18 rule unchanged; card committed in 7953f1a before this run",
+ "protocol": "docs/PROTOCOL_SPLIT.md",
+ "design": "F29 (bandwidth.py) with a narrower quantum grid; the tuned RBF and F29 tuned quantum arms are F29's recorded per-row scores",
+ "sources": {
+  "f29_scores_sha256": "cc067b9c2ec6fd946330f0cde58670f678b7a824f9ab66e3570bb7e5f01f36c3"
+ },
+ "grid": [
+  0.005,
+  0.01,
+  0.02,
+  0.035,
+  0.05
+ ],
+ "grids": {
+  "seed0": {
+   "0.005": {
+    "oof_pr_auc": 0.713001,
+    "kernel_mean_off_diagonal": 0.961505
+   },
+   "0.01": {
+    "oof_pr_auc": 0.808727,
+    "kernel_mean_off_diagonal": 0.866021
+   },
+   "0.02": {
+    "oof_pr_auc": 0.816586,
+    "kernel_mean_off_diagonal": 0.655955
+   },
+   "0.035": {
+    "oof_pr_auc": 0.823018,
+    "kernel_mean_off_diagonal": 0.440087
+   },
+   "0.05": {
+    "oof_pr_auc": 0.826811,
+    "kernel_mean_off_diagonal": 0.323496
+   }
+  },
+  "seed1": {
+   "0.005": {
+    "oof_pr_auc": 0.663133,
+    "kernel_mean_off_diagonal": 0.967684
+   },
+   "0.01": {
+    "oof_pr_auc": 0.795368,
+    "kernel_mean_off_diagonal": 0.886368
+   },
+   "0.02": {
+    "oof_pr_auc": 0.806264,
+    "kernel_mean_off_diagonal": 0.696692
+   },
+   "0.035": {
+    "oof_pr_auc": 0.805944,
+    "kernel_mean_off_diagonal": 0.480361
+   },
+   "0.05": {
+    "oof_pr_auc": 0.805227,
+    "kernel_mean_off_diagonal": 0.349531
+   }
+  }
+ },
+ "chosen": {
+  "seed0": {
+   "quantum_scale": 0.05,
+   "same_as_f29_max_abs_diff": 0.0
+  },
+  "seed1": {
+   "quantum_scale": 0.02
+  }
+ },
+ "thresholds": {
+  "narrow_quantum_seed0": 0.23504865598970115,
+  "stage1_seed0": 0.29448869824409485,
+  "tuned_rbf_seed0": 0.24817309443073193,
+  "tuned_quantum_seed0": 0.23504865598970115,
+  "narrow_quantum_seed1": 0.2831081516876238,
+  "stage1_seed1": 0.27546778321266174,
+  "tuned_rbf_seed1": 0.24078783109029694,
+  "tuned_quantum_seed1": 0.2739935466285074
+ },
+ "bootstrap": {
+  "kind": "paired Poisson bootstrap over test rows",
+  "replicates": 1000,
+  "level": 0.95,
+  "seed": 0
+ },
+ "results": {
+  "test": {
+   "arm_metrics": {
+    "narrow_quantum_seed0": {
+     "pr_auc": 0.580883,
+     "f1_at_validation_threshold": 0.55236,
+     "f1_at_0.5": 0.571837
+    },
+    "stage1_seed0": {
+     "pr_auc": 0.574627,
+     "f1_at_validation_threshold": 0.564551,
+     "f1_at_0.5": 0.552361
+    },
+    "tuned_rbf_seed0": {
+     "pr_auc": 0.585945,
+     "f1_at_validation_threshold": 0.556255,
+     "f1_at_0.5": 0.574201
+    },
+    "tuned_quantum_seed0": {
+     "pr_auc": 0.580883,
+     "f1_at_validation_threshold": 0.55236,
+     "f1_at_0.5": 0.571837
+    },
+    "narrow_quantum_seed1": {
+     "pr_auc": 0.589409,
+     "f1_at_validation_threshold": 0.567181,
+     "f1_at_0.5": 0.570526
+    },
+    "stage1_seed1": {
+     "pr_auc": 0.58585,
+     "f1_at_validation_threshold": 0.578248,
+     "f1_at_0.5": 0.560028
+    },
+    "tuned_rbf_seed1": {
+     "pr_auc": 0.594062,
+     "f1_at_validation_threshold": 0.55041,
+     "f1_at_0.5": 0.578744
+    },
+    "tuned_quantum_seed1": {
+     "pr_auc": 0.593116,
+     "f1_at_validation_threshold": 0.566818,
+     "f1_at_0.5": 0.578125
+    }
+   },
+   "within_family": {
+    "stage1_seed1_minus_seed0": {
+     "pr_auc": {
+      "difference": 0.011223,
+      "ci95": [
+       0.002254,
+       0.020503
+      ],
+      "contains_zero": false
+     },
+     "f1_at_validation_threshold": {
+      "difference": 0.013696,
+      "ci95": [
+       0.001277,
+       0.027183
+      ],
+      "contains_zero": false
+     },
+     "f1_at_0.5": {
+      "difference": 0.007668,
+      "ci95": [
+       -0.007728,
+       0.022437
+      ],
+      "contains_zero": true
+     }
+    },
+    "narrow_quantum_seed1_minus_seed0": {
+     "pr_auc": {
+      "difference": 0.008526,
+      "ci95": [
+       -0.001517,
+       0.019658
+      ],
+      "contains_zero": true
+     },
+     "f1_at_validation_threshold": {
+      "difference": 0.014821,
+      "ci95": [
+       0.003387,
+       0.027607
+      ],
+      "contains_zero": false
+     },
+     "f1_at_0.5": {
+      "difference": -0.001311,
+      "ci95": [
+       -0.014274,
+       0.01114
+      ],
+      "contains_zero": true
+     }
+    },
+    "tuned_rbf_seed1_minus_seed0": {
+     "pr_auc": {
+      "difference": 0.008116,
+      "ci95": [
+       -0.000447,
+       0.017761
+      ],
+      "contains_zero": true
+     },
+     "f1_at_validation_threshold": {
+      "difference": -0.005845,
+      "ci95": [
+       -0.017696,
+       0.006139
+      ],
+      "contains_zero": true
+     },
+     "f1_at_0.5": {
+      "difference": 0.004544,
+      "ci95": [
+       -0.009354,
+       0.019487
+      ],
+      "contains_zero": true
+     }
+    }
+   },
+   "noise_band": {
+    "pr_auc": 0.011223,
+    "f1_at_validation_threshold": 0.013696,
+    "f1_at_0.5": 0.007668
+   },
+   "falsifier_fired": {
+    "pr_auc": false,
+    "f1_at_validation_threshold": true,
+    "f1_at_0.5": false
+   },
+   "comparisons": {
+    "narrow_quantum_minus_tuned_rbf": {
+     "pr_auc": {
+      "seed0": {
+       "difference": -0.005062,
+       "ci95": [
+        -0.009668,
+        -0.001069
+       ],
+       "contains_zero": false
+      },
+      "seed1": {
+       "difference": -0.004653,
+       "ci95": [
+        -0.006302,
+        -0.002928
+       ],
+       "contains_zero": false
+      },
+      "verdict": "no difference shown"
+     },
+     "f1_at_validation_threshold": {
+      "seed0": {
+       "difference": -0.003895,
+       "ci95": [
+        -0.006979,
+        -0.000963
+       ],
+       "contains_zero": false
+      },
+      "seed1": {
+       "difference": 0.016771,
+       "ci95": [
+        0.011207,
+        0.022632
+       ],
+       "contains_zero": false
+      },
+      "verdict": "unreadable: falsifier fired"
+     },
+     "f1_at_0.5": {
+      "seed0": {
+       "difference": -0.002363,
+       "ci95": [
+        -0.008866,
+        0.004627
+       ],
+       "contains_zero": true
+      },
+      "seed1": {
+       "difference": -0.008218,
+       "ci95": [
+        -0.016417,
+        -0.001286
+       ],
+       "contains_zero": false
+      },
+      "verdict": "no difference shown"
+     }
+    },
+    "narrow_quantum_minus_f29_quantum": {
+     "pr_auc": {
+      "seed0": {
+       "difference": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "contains_zero": true
+      },
+      "seed1": {
+       "difference": -0.003707,
+       "ci95": [
+        -0.007392,
+        -0.000404
+       ],
+       "contains_zero": false
+      },
+      "verdict": "no difference shown"
+     },
+     "f1_at_validation_threshold": {
+      "seed0": {
+       "difference": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "contains_zero": true
+      },
+      "seed1": {
+       "difference": 0.000363,
+       "ci95": [
+        -0.004856,
+        0.006026
+       ],
+       "contains_zero": true
+      },
+      "verdict": "unreadable: falsifier fired"
+     },
+     "f1_at_0.5": {
+      "seed0": {
+       "difference": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "contains_zero": true
+      },
+      "seed1": {
+       "difference": -0.007599,
+       "ci95": [
+        -0.013637,
+        -0.000931
+       ],
+       "contains_zero": false
+      },
+      "verdict": "no difference shown"
+     }
+    }
+   }
+  },
+  "test_without_tail": {
+   "arm_metrics": {
+    "narrow_quantum_seed0": {
+     "pr_auc": 0.41574,
+     "f1_at_validation_threshold": 0.401442,
+     "f1_at_0.5": 0.441056
+    },
+    "stage1_seed0": {
+     "pr_auc": 0.399339,
+     "f1_at_validation_threshold": 0.425594,
+     "f1_at_0.5": 0.423475
+    },
+    "tuned_rbf_seed0": {
+     "pr_auc": 0.420914,
+     "f1_at_validation_threshold": 0.40568,
+     "f1_at_0.5": 0.450853
+    },
+    "tuned_quantum_seed0": {
+     "pr_auc": 0.41574,
+     "f1_at_validation_threshold": 0.401442,
+     "f1_at_0.5": 0.441056
+    },
+    "narrow_quantum_seed1": {
+     "pr_auc": 0.412198,
+     "f1_at_validation_threshold": 0.421053,
+     "f1_at_0.5": 0.427998
+    },
+    "stage1_seed1": {
+     "pr_auc": 0.406191,
+     "f1_at_validation_threshold": 0.431978,
+     "f1_at_0.5": 0.414112
+    },
+    "tuned_rbf_seed1": {
+     "pr_auc": 0.420284,
+     "f1_at_validation_threshold": 0.403101,
+     "f1_at_0.5": 0.444444
+    },
+    "tuned_quantum_seed1": {
+     "pr_auc": 0.417816,
+     "f1_at_validation_threshold": 0.418942,
+     "f1_at_0.5": 0.436768
+    }
+   },
+   "within_family": {
+    "stage1_seed1_minus_seed0": {
+     "pr_auc": {
+      "difference": 0.006852,
+      "ci95": [
+       -0.006202,
+       0.020119
+      ],
+      "contains_zero": true
+     },
+     "f1_at_validation_threshold": {
+      "difference": 0.006384,
+      "ci95": [
+       -0.010288,
+       0.022827
+      ],
+      "contains_zero": true
+     },
+     "f1_at_0.5": {
+      "difference": -0.009363,
+      "ci95": [
+       -0.028846,
+       0.009207
+      ],
+      "contains_zero": true
+     }
+    },
+    "narrow_quantum_seed1_minus_seed0": {
+     "pr_auc": {
+      "difference": -0.003542,
+      "ci95": [
+       -0.016598,
+       0.009972
+      ],
+      "contains_zero": true
+     },
+     "f1_at_validation_threshold": {
+      "difference": 0.01961,
+      "ci95": [
+       0.004487,
+       0.034067
+      ],
+      "contains_zero": false
+     },
+     "f1_at_0.5": {
+      "difference": -0.013058,
+      "ci95": [
+       -0.030029,
+       0.002447
+      ],
+      "contains_zero": true
+     }
+    },
+    "tuned_rbf_seed1_minus_seed0": {
+     "pr_auc": {
+      "difference": -0.00063,
+      "ci95": [
+       -0.012201,
+       0.01113
+      ],
+      "contains_zero": true
+     },
+     "f1_at_validation_threshold": {
+      "difference": -0.002579,
+      "ci95": [
+       -0.016795,
+       0.010912
+      ],
+      "contains_zero": true
+     },
+     "f1_at_0.5": {
+      "difference": -0.006409,
+      "ci95": [
+       -0.024647,
+       0.010317
+      ],
+      "contains_zero": true
+     }
+    }
+   },
+   "noise_band": {
+    "pr_auc": 0.006852,
+    "f1_at_validation_threshold": 0.006384,
+    "f1_at_0.5": 0.009363
+   },
+   "falsifier_fired": {
+    "pr_auc": false,
+    "f1_at_validation_threshold": true,
+    "f1_at_0.5": false
+   },
+   "comparisons": {
+    "narrow_quantum_minus_tuned_rbf": {
+     "pr_auc": {
+      "seed0": {
+       "difference": -0.005174,
+       "ci95": [
+        -0.011362,
+        -2.1e-05
+       ],
+       "contains_zero": false
+      },
+      "seed1": {
+       "difference": -0.008087,
+       "ci95": [
+        -0.010827,
+        -0.005373
+       ],
+       "contains_zero": false
+      },
+      "verdict": "no difference shown"
+     },
+     "f1_at_validation_threshold": {
+      "seed0": {
+       "difference": -0.004237,
+       "ci95": [
+        -0.007642,
+        -0.001032
+       ],
+       "contains_zero": false
+      },
+      "seed1": {
+       "difference": 0.017952,
+       "ci95": [
+        0.010414,
+        0.025174
+       ],
+       "contains_zero": false
+      },
+      "verdict": "unreadable: falsifier fired"
+     },
+     "f1_at_0.5": {
+      "seed0": {
+       "difference": -0.009798,
+       "ci95": [
+        -0.01881,
+        -0.001167
+       ],
+       "contains_zero": false
+      },
+      "seed1": {
+       "difference": -0.016447,
+       "ci95": [
+        -0.025803,
+        -0.007173
+       ],
+       "contains_zero": false
+      },
+      "verdict": "lower"
+     }
+    },
+    "narrow_quantum_minus_f29_quantum": {
+     "pr_auc": {
+      "seed0": {
+       "difference": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "contains_zero": true
+      },
+      "seed1": {
+       "difference": -0.005618,
+       "ci95": [
+        -0.010938,
+        -0.000333
+       ],
+       "contains_zero": false
+      },
+      "verdict": "no difference shown"
+     },
+     "f1_at_validation_threshold": {
+      "seed0": {
+       "difference": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "contains_zero": true
+      },
+      "seed1": {
+       "difference": 0.002111,
+       "ci95": [
+        -0.005598,
+        0.009866
+       ],
+       "contains_zero": true
+      },
+      "verdict": "unreadable: falsifier fired"
+     },
+     "f1_at_0.5": {
+      "seed0": {
+       "difference": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ],
+       "contains_zero": true
+      },
+      "seed1": {
+       "difference": -0.00877,
+       "ci95": [
+        -0.018478,
+        -0.000333
+       ],
+       "contains_zero": false
+      },
+      "verdict": "no difference shown"
+     }
+    }
+   }
+  }
+ },
+ "reported_arm": "narrow_quantum_seed0",
+ "test_metrics": {
+  "test": {
+   "f1_at_0.5": 0.571837,
+   "f1_at_validation_threshold": 0.55236,
+   "pr_auc": 0.580883,
+   "rows": 1015882,
+   "illicit": 1798
+  },
+  "test_without_tail": {
+   "f1_at_0.5": 0.441056,
+   "f1_at_validation_threshold": 0.401442,
+   "pr_auc": 0.41574,
+   "rows": 1014774,
+   "illicit": 1143
+  }
+ },
+ "confusion": {
+  "test": {
+   "t=0.5": {
+    "tp": 800,
+    "fp": 200,
+    "tn": 1013884,
+    "fn": 998
+   },
+   "t=validation": {
+    "tp": 1018,
+    "fp": 870,
+    "tn": 1013214,
+    "fn": 780
+   }
+  },
+  "test_without_tail": {
+   "t=0.5": {
+    "tp": 376,
+    "fp": 186,
+    "tn": 1013445,
+    "fn": 767
+   },
+   "t=validation": {
+    "tp": 501,
+    "fp": 852,
+    "tn": 1012779,
+    "fn": 642
+   }
+  }
+ },
+ "per_row_scores": {
+  "path": "data/processed/f32_scores.parquet",
+  "sha256": "85c082d012ba4f45f14cafaa375115083b5e6e3882a876347e7a65b21c82a397"
+ },
+ "not_an_advantage": "8 qubits are classically simulable (ADR-0014)",
+ "runtime_seconds": 1249,
+ "provenance": {
+  "generator": "experiments/src/narrow_bandwidth.py",
+  "generator_commit": "8313e6b3997ffdc55dae60cb958fe456c056515f",
+  "generator_clean": true,
+  "seeds": [
+   0,
+   1
+  ],
+  "versions": {
+   "python": "3.14.10",
+   "pytest": "9.2.0",
+   "pytest-xdist": "3.8.0",
+   "coverage": "7.18.0",
+   "diff-cover": "11.0.5",
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "pyarrow": "26.0.1",
+   "networkx": "3.7",
+   "xgboost": "3.4.1",
+   "scikit-learn": "1.9.1",
+   "qiskit": "2.6.2",
+   "qiskit-aer": "0.18.4"
+  },
+  "written_utc": "2026-12-03T02:07:27+00:00",
+  "run_id": "9178c24b0a714bbfbc7127039c8f969d"
+ }
+}
