@@ -72,14 +72,19 @@ def arm_scores(s1, y, val, test, vc, tc, oof, p_test):
     return p, bl.validation_threshold(y[val], p_val[val])
 
 
-def compare(arms: dict, y, sets: dict) -> dict:
-    """F18's rule, unchanged, over these arms (benchmark.py)."""
-    cross = {"tuned_quantum_minus_tuned_rbf": ("tuned_rbf", "tuned_quantum"),
-             "tuned_quantum_minus_stage1": ("stage1", "tuned_quantum"),
-             "tuned_quantum_minus_f17_quantum": ("f17_quantum",
-                                                 "tuned_quantum")}
+CROSS = {"tuned_quantum_minus_tuned_rbf": ("tuned_rbf", "tuned_quantum"),
+         "tuned_quantum_minus_stage1": ("stage1", "tuned_quantum"),
+         "tuned_quantum_minus_f17_quantum": ("f17_quantum", "tuned_quantum")}
+FALSIFIER_FAMILIES = ("tuned_quantum", "tuned_rbf")
+
+
+def compare(arms: dict, y, sets: dict, cross: dict = CROSS,
+            falsifier_families: tuple = FALSIFIER_FAMILIES) -> dict:
+    """F18's rule, unchanged, over these arms (benchmark.py). F32 passes
+    its own comparisons and falsifier families; the defaults are F29's."""
+    families = ("stage1",) + tuple(falsifier_families)
     within = {f"{f}_seed1_minus_seed0": (f"{f}_seed0", f"{f}_seed1")
-              for f in ("stage1", "tuned_quantum", "tuned_rbf")}
+              for f in families}
     out = {}
     for set_name, rows in sets.items():
         rng = np.random.default_rng(bm.SEED)
@@ -100,9 +105,8 @@ def compare(arms: dict, y, sets: dict) -> dict:
             band = abs(res["within_family"]["stage1_seed1_minus_seed0"][m]
                        ["difference"])
             fired = bm.falsifier_fires(
-                [res["within_family"][c][m]
-                 for c in ("tuned_quantum_seed1_minus_seed0",
-                           "tuned_rbf_seed1_minus_seed0")], band)
+                [res["within_family"][f"{f}_seed1_minus_seed0"][m]
+                 for f in falsifier_families], band)
             res["noise_band"][m] = round(band, 6)
             res["falsifier_fired"][m] = fired
             for c, (a, b) in cross.items():

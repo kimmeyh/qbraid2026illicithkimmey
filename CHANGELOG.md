@@ -4,6 +4,10 @@
 
 ## 2026-12-02
 
+- Sprint 2 Task V (F32, #32): new `experiments/src/narrow_bandwidth.py` tunes the quantum angle scale on a narrower grid (0.005 to 0.05), as F29 did. It compares against F29's tuned RBF and tuned quantum arms, read back from F29's per-row scores; it refuses if that file is not the one F29 recorded.
+  - `bandwidth.compare` takes its comparisons and falsifier families as arguments. The defaults are F29's, so F29's result is unchanged.
+  - New `test_narrow_bandwidth.py`, its refusal proven red.
+
 - Sprint 2 Task P (F25, #26): new `experiments/src/hardware_kernel.py`, a hardware check of the tuned quantum kernel that the team lead runs on qBraid. Claude never calls a device.
   - `prepare` writes `experiments/f25/points.json`: 4 seed-0 validation candidates (no test row) at F29's scale 0.05, with their exact kernel.
   - `run` builds 10 compute-uncompute circuits (10 tasks, 10,000 shots). A device run needs `--run` and the task and shot counts typed back; otherwise it only prints.
