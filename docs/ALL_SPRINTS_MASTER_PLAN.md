@@ -6,7 +6,7 @@ Structure adapted 2026-11-24 from hsbc-qfraud-phase2's ALL_SPRINTS_MASTER_PLAN.m
 
 - **After each sprint (Phase 7.7 / 8.2)**: update "Last Completed Sprint"; add the sprint's row to "Past Sprint Summary" once its SUMMARY doc exists; prune shipped items from "Next Sprint Candidates" BY HAND (never with a script; `SPRINT_EXECUTION_WORKFLOW.md` 8.2); add retro Category-14 items with new F#s.
 - **During Sprint N+1 planning (Phase 3.2.1)**: create `docs/sprints/SPRINT_N_SUMMARY.md` for the just-finished sprint and link it here.
-- **IDs**: F# for all features/process/tech-debt items; next available number; never reuse. Next available: **F32**.
+- **IDs**: F# for all features/process/tech-debt items; next available number; never reuse. Next available: **F34**.
 - **Estimates**: minutes/hours from recorded actuals (`docs/VELOCITY_LOG.md`, including its inherited rows); `[no-history]` where uncalibrated.
 - Repo-root `CHECKLIST.md` is the LIVE deliverable ledger; this document is the sprint-scoping view over it. Keep them consistent; the checklist wins on deliverable truth, this file wins on sprint sequencing.
 
@@ -191,6 +191,43 @@ Carded in the order the team lead gave (6, 3, 1, 4, 5 of the follow-up list); F2
 - Trigger: F28 returns "candidate", or F30 shows a specialist that beats the bar on its own rows. Otherwise it is not run, because blending a specialist that loses its rows cannot help (the paper's undertrained variant turned the blend negative, -0.043).
 - Depends on: F28, F30.
 
+### Experiments after F30 (team lead, 2026-12-02 evening, Sprint 2 Phase 5)
+
+The team lead's words: "convert these to sprint cards (like in sprint planning), determine the order and execute them - I approve", and "also include this so I can run it on the qbraid system: F25". "These" are the follow-ups of the F27 to F30 report: fold the results into the write-up, a learned-coupling kernel, a narrower bandwidth grid, and the hardware block. Run order and task letters: `docs/sprints/SPRINT_2_PLAN.md`, "Added at Phase 5, evening: Tasks O to V". The write-up path to submission runs before the two new experiments, because the submission closes at 12:59 AM Eastern and neither experiment can change the write-up's conclusion.
+
+**F25. Hardware kernel check on a qBraid QPU (~40m to build; the run is the team lead's) Priority 58**
+- Phase: Experiments
+- Platform: quantum device through qBraid, RUN BY THE TEAM LEAD. Claude never calls a device (Criterion H).
+- Moved out of HOLD 2026-12-02: the team lead asked for a script to run on qBraid. The question is narrow: does a real device reproduce the tuned quantum kernel's values on a few payments, or does noise erase them?
+- Points: the k = 4 seed-0 validation candidates with the highest stage-1 scores. No test row is read. Inputs are the F17 kernel inputs times F29's tuned scale 0.05. At scale 1 (F17), the mean off-diagonal value is 0.006, next to the fully depolarized value 1/256 = 0.0039, so hardware noise and signal could not be told apart.
+- Circuits: one compute-uncompute circuit per pair, U(x_j)^dagger U(x_i) on 8 qubits (the F17 ZZ map, 2 repetitions), measuring the probability of all zeros. There are k(k-1)/2 = 6 off-diagonal circuits and k = 4 diagonal circuits, whose exact value is 1.0 (a direct noise measure). That makes **10 circuits at 1,000 shots each: 10 tasks and 10,000 shots**.
+- Cost: the per-task and per-shot price depends on the device. It is NOT stated here, because it was not read from qBraid (unverified). The script prints the task and shot counts, and the team lead reads the device's price on qBraid before running. The run needs `--run` and the exact task and shot counts typed back; without them the script only builds and prints the circuits.
+- Metric, on the 10 entries: the mean absolute deviation (MAD) of the hardware value from the exact statevector value. Also reported: the mean of the diagonal entries, and the Spearman rank agreement on the 6 off-diagonal entries.
+- Rule: "signal survives" if the hardware MAD is below the MAD of the fully depolarized reference (1/256 for every entry). Otherwise "noise dominates".
+- Falsifier, a check on the harness: the same script on the local noiseless Aer simulator (shots only) must give "signal survives" with MAD under 0.05, before any device run. If it does not, the circuits or the scoring are wrong.
+- What it cannot show: an advantage. 8 qubits are classically simulable, and 4 points train no model. It measures whether today's hardware can reproduce this kernel at all.
+- Writes `experiments/results/hardware_kernel_f25.json` through `write_result`, from the counts file the run saves.
+- Depends on: F17, F29.
+
+**F32. Narrower bandwidth grid for the quantum kernel (~30m) Priority 59** `[no-history]`
+- Phase: Experiments
+- Platform: simulator (exact statevector)
+- Purpose: F29 chose s = 0.05, the smallest value on its grid, at both seeds, so the best scale may be smaller.
+- Grid: s in {0.005, 0.01, 0.02, 0.035, 0.05}, chosen per seed by out-of-fold validation PR-AUC, exactly as in F29. The F29 code, candidates and C are unchanged.
+- Comparisons, under the F18 rule unchanged: the newly tuned quantum kernel minus F29's tuned RBF kernel, and minus F29's tuned quantum kernel, at both seeds, on both test sets.
+- Expected: no change to the F30 conclusion, because the bar's best member beat tuned quantum by 0.013.
+- Depends on: F29.
+
+**F33. Learned-coupling kernel on the positive control (~60m) Priority 60** `[no-history]`
+- Phase: Experiments
+- Platform: simulator (numpy Trotter simulation, as in F27)
+- Purpose: F27's Q1 drew its chain couplings at random and lost to its own zero-coupling ablation. The paper's dynamics-matched model learns its couplings. This card tests whether learning them recovers the edge the leaked oracle showed (0.895).
+- Design: the six couplings J_k and the time t of the F27 Q1 feature map are fitted by kernel-target alignment on the training rows only (scipy L-BFGS-B, J in [0, 2], t in [0.5, 4]), starting from the seed-1 draw. Then the SVM C is chosen on validation, as in F27. The rows, splits and bar are F27's.
+- Rule: F27's rule unchanged (gate g6: certify if the lower bound of AUC(Q) minus the best bar member is above 0, else refuse). Mechanism check: the learned kernel minus F27's Q1-off.
+- Falsifier: if the learned couplings do not move toward the generator's (the mean absolute error of J does not fall below the seed-1 draw's), the fit is not finding the process, and a refusal says nothing about the edge.
+- What it cannot show: hardware advantage. At 7 qubits this is an exact classical simulation.
+- Depends on: F27.
+
 ### Write-up
 
 **F19. Quantum advantage argument with cited evidence (~45m) Priority 60**
@@ -233,12 +270,6 @@ Carded in the order the team lead gave (6, 3, 1, 4, 5 of the follow-up list); F2
 - Depends on: F23; the submission instructions (A3).
 
 ### HOLD Items (trigger not reached yet)
-
-**F25. Hardware run on a qBraid QPU (~unknown) Priority HOLD**
-- Phase: Experiments
-- Platform: quantum device (via qBraid credits)
-- One small, approved block of the F17 component on hardware, with call count and expected cost stated before the run (Criterion H).
-- Trigger: the team lead opts in to qBraid credits (F10; done, opted in 2026-11-30) and F18 shows a result worth a hardware check.
 
 **F26. Quantum Developer Day presentation (~unknown) Priority HOLD**
 - Phase: External

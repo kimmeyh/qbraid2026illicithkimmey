@@ -117,6 +117,29 @@ The team lead's words: "Card experiements 6, 3, 1, 4, 5 and then run 6, 3, 1 and
 - **N. F30, complete classical bar (45m).**
   - [ ] `classical_bar_f30.json` has both comparisons, at both seeds.
 
+### Added at Phase 5, evening (team lead, 2026-12-02): Tasks O to W
+
+The team lead's words: "convert these to sprint cards (like in sprint planning), determine the order and execute them - I approve. Provide a summary and status for submission", and "also include this so I can run it on the qbraid system: F25". Cards: F25, F32 and F33 in `docs/ALL_SPRINTS_MASTER_PLAN.md`, "Experiments after F30"; F19 to F24 as carded.
+
+**Order and why.** The submission closes at 12:59 AM Eastern (December 3), and F20 to F24 are unstarted. The write-up path therefore runs first: the deck cites the argument, so the argument is corrected first. The F25 script comes second, so the team lead can run it on qBraid while the deck is built. The two new experiments run last, because neither can change the write-up's conclusion. F20 to F23 are included, because without them the entry is not submittable.
+
+- **O. F19, fold F27 to F30 into the argument and the learning documents (30m).**
+  - [ ] The argument's lines that say the angle range and the feature map were not tuned are replaced by the F29 result.
+  - [ ] F27 to F30 are added, each with its caveat (F28 is "screen not calibrated"; GAM was chosen on validation, not best on test).
+- **P. F25, the hardware kernel check script (40m).**
+  - [ ] Without `--run` and the typed-back counts, the script builds and prints only; the refusal is tested and proven red.
+  - [ ] The local Aer falsifier run gives "signal survives".
+  - [ ] The team lead's run steps are on screen, each line 80 characters or fewer.
+- **Q. F21, research roadmap (30m).**
+- **R. F20, slide deck, 5 to 8 slides (90m).**
+  - [ ] Every number traces to a committed result file.
+- **S. F22, judge-facing README (30m).**
+- **T. F23, pre-share review (20m).**
+  - [ ] The confidentiality scan and the outward-readability check pass on the tracked files.
+- **U. F24, the submission checklist of team-lead actions (10m).** Claude does not submit or share.
+- **V. F32, narrower bandwidth grid (30m).**
+- **W. F33, learned-coupling kernel (60m).**
+
 ## Plan-to-branch-state verification (3.2.2.1)
 
 Checked 2026-12-01 against branch head `a793576`:
