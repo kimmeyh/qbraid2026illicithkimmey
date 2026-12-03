@@ -4,6 +4,9 @@
 
 ## 2026-12-02
 
+- Sprint 2 Task W (F33, #33): new `experiments/src/learned_coupling.py` fits the chain feature map's couplings and time by centered kernel-target alignment on training rows, then applies F27's gate, unchanged, against F27's recorded bar scores. It refuses if those scores are not the file F27 recorded. The falsifier checks that the learned couplings move toward the generator's.
+  - New `test_learned_coupling.py`, each rule proven red.
+
 - Sprint 2 Task V (F32, #32): new `experiments/src/narrow_bandwidth.py` tunes the quantum angle scale on a narrower grid (0.005 to 0.05), as F29 did. It compares against F29's tuned RBF and tuned quantum arms, read back from F29's per-row scores; it refuses if that file is not the one F29 recorded.
   - `bandwidth.compare` takes its comparisons and falsifier families as arguments. The defaults are F29's, so F29's result is unchanged.
   - New `test_narrow_bandwidth.py`, its refusal proven red.
