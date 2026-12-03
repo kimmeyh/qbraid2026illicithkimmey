@@ -12,7 +12,7 @@ Challenge: 2026 Quantum Applications Hackathon (qBraid, NQAC, Polsky Center), Ch
 
 ## Deliverables
 
-- [ ] **Slide deck, 5 to 8 slides** that (a) proposes an application approach to the selected problem, (b) justifies why a quantum or quantum-AI hybrid approach offers potential advantage over classical methods, and (c) sets out a research roadmap: how the approach will be developed, validated and scaled. Draft outline: `docs/slides/OUTLINE_DRAFT.md`. Cards: F19, F20, F21. Format: PENDING the Discord instructions (A3, before submission).
+- [ ] **Slide deck, 5 to 8 slides** that (a) proposes an application approach to the selected problem, (b) justifies why a quantum or quantum-AI hybrid approach offers potential advantage over classical methods, and (c) sets out a research roadmap: how the approach will be developed, validated and scaled. Draft outline: `docs/slides/OUTLINE_DRAFT.md`. Cards: F19, F20, F21. Format: PENDING the Discord instructions (A3, before submission). Status 2026-12-02: 8 slides ready (`docs/slides/DECK.md`); submission steps in `docs/SUBMISSION.md`.
 - [ ] **Application prototype in a private GitHub repository**, shared with the judges. This repository is private (`docs/SPRINT_PROCESS.md`). Cards: F15, F17, F22. Sharing method: PENDING the Discord instructions (A3, before submission).
 - [ ] Benchmarking results that show application performance: optional ("welcome but not required"). Card: F18.
 

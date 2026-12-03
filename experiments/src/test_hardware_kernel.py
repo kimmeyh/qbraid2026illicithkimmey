@@ -26,6 +26,23 @@ def _points(k=hk.K, seed=0):
             "scale": hk.SCALE, "k": k}
 
 
+def test_the_local_feature_map_is_the_f17_map():
+    """`run` builds its own map so qBraid Lab needs no pipeline module; it
+    must be the same map as quantum_kernel's."""
+    from qiskit.quantum_info import Statevector
+    assert (hk.QUBITS, hk.REPS) == (qk.QUBITS, qk.REPS)
+    x = np.linspace(0.01, 0.15, qk.QUBITS)
+    assert np.allclose(Statevector(hk.feature_map(x)).data,
+                       Statevector(qk.feature_map(x)).data)
+
+
+def test_the_run_step_does_not_import_the_pipeline():
+    src = (SRC / "hardware_kernel.py").read_text(encoding="utf-8")
+    top = src.split("\ndef ", 1)[0]
+    assert "import quantum_kernel" not in top
+    assert "import baseline" not in top and "import pandas" not in top
+
+
 def test_the_plan_is_ten_tasks_and_ten_thousand_shots():
     p = hk.plan(_points())
     assert p["tasks"] == 10 and p["shots"] == 10_000

@@ -42,8 +42,10 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import quantum_kernel as qk  # noqa: E402
 
+# `run` imports only qiskit (and qbraid), so it works on a qBraid Lab Python
+# that cannot install this repository's pinned floors. The pipeline modules
+# are imported inside `prepare` and `score` only.
 ROOT = Path(__file__).resolve().parents[2]
 F25_DIR = ROOT / "experiments" / "f25"
 POINTS = F25_DIR / "points.json"
@@ -52,7 +54,9 @@ K = 4
 SCALE = 0.05  # F29's tuned scale at both seeds (bandwidth_f29.json)
 SHOTS = 1000
 SEED = 0
-DEPOLARIZED = 1 / 2 ** qk.QUBITS
+QUBITS = 8  # quantum_kernel.QUBITS; a test checks they agree
+REPS = 2  # quantum_kernel.REPS; same test
+DEPOLARIZED = 1 / 2 ** QUBITS
 FALSIFIER_MAD = 0.05
 
 
@@ -61,9 +65,15 @@ def pairs(k: int = K) -> list[tuple[int, int]]:
     return [(i, i) for i in range(k)] + list(combinations(range(k), 2))
 
 
+def feature_map(x):
+    """The F17 ZZ feature map, as in quantum_kernel.feature_map."""
+    from qiskit.circuit.library import zz_feature_map
+    return zz_feature_map(QUBITS, reps=REPS).assign_parameters(list(x))
+
+
 def circuit(x, y):
     """U(x) then U(y) inverse, measured: P(all zeros) = |<y|x>|^2."""
-    qc = qk.feature_map(x).compose(qk.feature_map(y).inverse())
+    qc = feature_map(x).compose(feature_map(y).inverse())
     qc.measure_all()
     return qc
 
@@ -87,7 +97,7 @@ def check_confirmation(p: dict, run: bool, tasks, shots) -> None:
                          f"({p['tasks']} tasks, {p['shots']} shots).")
 
 
-def zero_probability(counts: dict, qubits: int = qk.QUBITS) -> float:
+def zero_probability(counts: dict, qubits: int = QUBITS) -> float:
     """P(all zeros) from a counts dict, whatever its key format."""
     total = sum(counts.values())
     zero = 0
@@ -136,6 +146,7 @@ def prepare() -> int:
     import pandas as pd
     import baseline as bl
     import profile_data as pdx
+    import quantum_kernel as qk
     df = pdx.load()
     t1, t2 = pdx.boundaries(df["ts"])
     split = pdx.assign(df["ts"], t1, t2).to_numpy()
