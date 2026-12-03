@@ -46,7 +46,16 @@
       "K": 28,
       "L": 5,
       "M": 24,
-      "N": 30
+      "N": 30,
+      "O": 6,
+      "P": 4,
+      "Q": 2,
+      "R": 3,
+      "S": 1,
+      "T": 4,
+      "U": 7,
+      "V": 24,
+      "W": 5
     },
     "task_started": {
       "A": "2026-12-01T23:19:05-05:00",
@@ -63,7 +72,15 @@
       "L": "2026-12-02T15:12:22-05:00",
       "M": "2026-12-02T15:17:08-05:00",
       "N": "2026-12-02T15:40:30-05:00",
-      "O": "2026-12-02T20:09:22-05:00"
+      "O": "2026-12-02T20:09:22-05:00",
+      "P": "2026-12-02T20:14:38-05:00",
+      "Q": "2026-12-02T20:17:48-05:00",
+      "R": "2026-12-02T20:18:57-05:00",
+      "S": "2026-12-02T20:21:45-05:00",
+      "T": "2026-12-02T20:22:37-05:00",
+      "U": "2026-12-02T20:25:38-05:00",
+      "V": "2026-12-02T20:44:47-05:00",
+      "W": "2026-12-02T21:07:59-05:00"
     },
     "task_issues": {
       "A": [
@@ -172,7 +189,16 @@
       "K": "gaps over 30 min and pauses subtracted",
       "L": "gaps over 30 min and pauses subtracted",
       "M": "gaps over 30 min and pauses subtracted",
-      "N": "gaps over 30 min and pauses subtracted"
+      "N": "gaps over 30 min and pauses subtracted",
+      "O": "gaps over 30 min and pauses subtracted",
+      "P": "gaps over 30 min and pauses subtracted; under a fifth of its 40-minute estimate: check the timer, the parallel tasks and the activity log before using it",
+      "Q": "gaps over 30 min and pauses subtracted; under a fifth of its 30-minute estimate: check the timer, the parallel tasks and the activity log before using it",
+      "R": "gaps over 30 min and pauses subtracted; under a fifth of its 90-minute estimate: check the timer, the parallel tasks and the activity log before using it",
+      "S": "gaps over 30 min and pauses subtracted; under a fifth of its 30-minute estimate: check the timer, the parallel tasks and the activity log before using it",
+      "T": "gaps over 30 min and pauses subtracted",
+      "U": "gaps over 30 min and pauses subtracted",
+      "V": "gaps over 30 min and pauses subtracted",
+      "W": "gaps over 30 min and pauses subtracted; under a fifth of its 60-minute estimate: check the timer, the parallel tasks and the activity log before using it"
     },
     "task_elapsed": {
       "A": 3,
@@ -188,7 +214,16 @@
       "K": 28,
       "L": 5,
       "M": 24,
-      "N": 30
+      "N": 30,
+      "O": 6,
+      "P": 4,
+      "Q": 2,
+      "R": 3,
+      "S": 1,
+      "T": 4,
+      "U": 7,
+      "V": 24,
+      "W": 5
     },
     "task_parallel": {
       "D": [

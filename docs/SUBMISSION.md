@@ -24,7 +24,7 @@
 ## Team-lead actions, in order
 
 1. Read the submission instructions in the qBraid Discord (item A3). They say the deck format and how to share the repository.
-2. Decide on the employer pattern above. Options: share as is, or ask Claude to move the pattern into the gitignored `.secrets-patterns.txt` before sharing (history keeps the old text either way).
+2. Answer D8 (which branch the judges see: the default branch `develop` does not have this work) and D9 (the employer pattern above), in `docs/sprints/SPRINT_2_DECISIONS.md`.
 3. Open the deck artifact, check slides 3 and 5 for text that overflows, then export it as the format the instructions ask for (.pptx or PDF).
 4. Optional, before or after submitting: run the F25 hardware check on qBraid (steps below). Its result is not needed for the submission.
 5. Submit the deck and give the judges read access to this repository, as the instructions say.
@@ -52,4 +52,5 @@ python experiments/src/hardware_kernel.py run --device DEVICE_ID \
 ```
 
 - It writes `experiments/f25/counts_<device>.json`. Bring that file back to this clone, and Claude scores it with `hardware_kernel.py score`.
+- Each circuit is 224 CNOTs deep in 8 qubits before transpiling, so device noise may dominate; that is what the check measures.
 - The qBraid submit code follows the qbraid runtime API as documented (`QbraidProvider`, `get_device`, `run`, `result`); it was not executed here, so a first run may need a small fix.

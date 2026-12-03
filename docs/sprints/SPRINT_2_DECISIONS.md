@@ -119,3 +119,35 @@ So the paper separates two noise sources. More shots handle sampling noise, and 
 **Options per the answer.** None depend on another decision.
 
 **Answer.** 2 (team lead, 2026-12-02, verbatim: "updated: d6. 1 d7. 2"). Done as Sprint 2 Task J.
+
+
+## D8. Which branch the judges see (2026-12-02, 9:20 PM Eastern, before submission)
+
+**What.** The repository's default branch is `develop`. Everything the judges need is only on `feature/20261201_Sprint_2`: the "For judges" README, the deck, the argument, the roadmap, F27 to F33 and `docs/SUBMISSION.md`. It reaches `develop` only through PR #18, which is a draft and has not had its Phase 6 review. A judge who opens the shared repository sees Sprint 1's state. CI on the branch head `482690d` was still running at 9:20 PM.
+
+**Why it matters.** The prototype is a judged deliverable. If the judges open the wrong branch, they see no deck, no results after F18 and a README that says the challenge facts are TBD.
+
+**Options.**
+
+1. Name the branch in the submission: give the judges `https://github.com/kimmeyh/qbraid2026illicithkimmey/tree/feature/20261201_Sprint_2` as the prototype link. No merge and no review is skipped. Kind: Workaround (a judge who opens the repository root still sees `develop`). Cost: none for Claude; one line in the submission.
+2. Option 1, and Claude also tags the branch head as `submission-2026-12-02` and pushes the tag, so the judged state cannot move. The link becomes `https://github.com/kimmeyh/qbraid2026illicithkimmey/tree/submission-2026-12-02`. Kind: Prevention (the judged commit is fixed and named, which F24 needs anyway). Cost: about 2 minutes; one tag; `block_frozen_history_rewrite.py` gains the tag in a later commit.
+3. The team lead merges PR #18 into `develop` tonight, without the Phase 6 review, after CI is green. Claude marks it ready first. Kind: Workaround (it skips the review the process requires). Cost: about 5 minutes of the team lead's time; Phase 6 runs after the merge.
+
+**Recommendation.** Option 2. It shows the judges the right state through a link that cannot change, it keeps the review, and the tag is what F24 needs to record the submitted commit. Option 3 skips the review to fix something a link already fixes.
+
+**Options per the answer.** None depend on another decision.
+
+## D9. The employer name in the confidentiality scanner (2026-12-02, 9:20 PM Eastern, before submission)
+
+**What.** The pre-share review (F23) found that `scripts/confidentiality_scan.py` names the team lead's employer in plain text, as one of its patterns, and four test fixtures in `experiments/src/test_confidentiality_scan.py` repeat it. Both have been tracked since the first commit (`6c1c293`, carried over from hsbc-qfraud-phase2). Sharing the repository shows them to the judges. Removing them now does not remove them from git history, which the judges can also read.
+
+**Why it matters.** Whether an employer name may be shown to the judges is the team lead's call. Any change made tonight is only partial, because history keeps the text.
+
+**Options.**
+
+1. Share as is. Kind: Workaround (nothing changes). Cost: none.
+2. Claude moves the pattern into the gitignored `.secrets-patterns.txt` (the scanner already reads it), and replaces the fixtures' employer name with a placeholder that the test plants in its own patterns file. History keeps the old text. Kind: Prevention for new readers of the current files; history unchanged. Cost: about 15 minutes; two tracked files plus the local patterns file; a gate run and a push before the submission link is sent.
+
+**Recommendation.** Option 1, unless the team lead does not want the name shown at all. Option 2 hides it only from a reader who does not open the history, and it changes a guard and its tests 3 hours before the deadline.
+
+**Options per the answer.** None depend on another decision.
