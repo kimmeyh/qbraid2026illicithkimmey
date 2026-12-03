@@ -1,0 +1,13 @@
+<section id="meaning" class="plain">
+<p class="eyebrow">WHAT IT MEANS</p>
+<h2>No advantage at 8 qubits, and we know why</h2>
+<ul class="points">
+<li><b>No quantum advantage is claimed.</b> 8 qubits run on a laptop simulator.</li>
+<li><b>The first loss was tuning.</b> Tuning one setting closed a 0.12 PR-AUC gap to the classical kernel.</li>
+<li><b>Our candidates are additive.</b> Trees did not beat an additive model on them, so an entangling kernel has little interaction to use. That is the feature-engineering target.</li>
+<li><b>A quantum model must match the process.</b> The positive control shows the edge exists for a matched model, and that a generic one misses it.</li>
+<li><b>A classical gain ships now:</b> the additive second stage beats stage 1 by about 0.025 PR-AUC (period without its final days).</li>
+</ul>
+<p class="source">Sources: experiments/results/ bandwidth_f29.json, tier1_screen_f28.json, classical_bar_f30.json, positive_control_f27.json</p>
+<aside>The interaction screen is our reconstruction of the Fourier Wall tier-1 screen; it matched the paper on one of three calibration sets, so its verdict is reported as not calibrated. The interaction measurement itself (trees 0.883 against additive 0.878 on held-out ROC-AUC) stands on its own.</aside>
+</section>
