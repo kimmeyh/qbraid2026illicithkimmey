@@ -253,3 +253,20 @@ Read as: neither option as written. Task AD sends one small job to each device l
 3. No Garnet run. Report the noiseless qBraid result and the Garnet-noise rehearsal, with the off-diagonal finding.
 
 **Answer (2026-12-04, about 12:20 PM Eastern):** "q14. 1". Card F34 is added to the master plan and committed before any F34 run; Task AE builds and rehearses it.
+
+## D15. Run F34 on IQM Garnet (1,750 credits)? (2026-12-04, about 1:20 PM Eastern, follows D14)
+
+**What:** card F34's gate to the paid run is met. On IQM's Garnet noise model (`experiments/results/hardware_kernel_f34_fake_garnet.json`, 0 credits) F34 gives "signal survives": off-diagonal MAD 0.479 against the fully depolarized 0.532. The off-diagonal ranks are kept (Spearman 0.943), but every value is about a tenth of its exact value, and the diagonal mean is 0.112. The noiseless falsifier passes (off-diagonal MAD 0.0127, `hardware_kernel_f34_aer.json`). The run: `aws:iqm:qpu:garnet`, 10 tasks, 10,000 shots, 1,750 credits at the 2026-12-04 price (30 per task, 0.145 per shot), of the team lead's 2,000.
+
+**Why it matters:** this is the only result no simulator can give: whether a real device keeps the kernel's ranking. The margin in the model is narrow (0.479 against 0.532), and the model is IQM's static calibration, not today's Garnet, so the real run can land on either side of the rule (unverified until run). Both outcomes are reportable, because F34's rule was committed before any run. The cost is 87.5 percent of the credits, and no rerun is possible after it.
+
+**Kind:** option 1 Workaround (spends the credits once, under the committed rule); option 2 Prevention (keeps the credits).
+
+**Cost:** option 1: 1,750 credits, about 15 minutes of Claude's time, and an unknown queue wait. Option 2: 0 credits, about 10 minutes to report the two rehearsals.
+
+**Recommendation:** 1. The card's gate, set before any run, is met, and a real-device answer under a preregistered rule is worth more than a third simulation. Claude runs it with the key in `.env`, reads the live price and the qBraid quote first, and stops without sending if either is above 1,750 credits.
+
+**Options:**
+
+1. Run F34 on `aws:iqm:qpu:garnet` now: `hardware_kernel.py run --reps 1 --device aws:iqm:qpu:garnet --run --confirm-tasks 10 --confirm-shots 10000`, 10 tasks, 10,000 shots, at most 1,750 credits (stop without sending if the live price or quote is higher). Claude runs it, scores it under F34's rule and commits it.
+2. No Garnet run. Report F34's noiseless and Garnet-noise results, with the narrow margin, as the hardware finding.
