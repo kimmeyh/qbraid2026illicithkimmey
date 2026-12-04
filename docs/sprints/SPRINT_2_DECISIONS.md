@@ -251,3 +251,5 @@ Read as: neither option as written. Task AD sends one small job to each device l
 1. Hold the Garnet run. Add card F34: the F25 check with the ZZ map at 1 repetition instead of 2 (about half the depth), and a rule judged on the six off-diagonal entries only (their MAD below their fully depolarized MAD). Commit F34 before any run, rehearse it on the Garnet noise model (0 credits), and ask for the Garnet run only if F34 passes there.
 2. Run F25 on Garnet as it stands: 10 tasks, 10,000 shots, 1,750 credits, after the team lead's go-ahead.
 3. No Garnet run. Report the noiseless qBraid result and the Garnet-noise rehearsal, with the off-diagonal finding.
+
+**Answer (2026-12-04, about 12:20 PM Eastern):** "q14. 1". Card F34 is added to the master plan and committed before any F34 run; Task AE builds and rehearses it.

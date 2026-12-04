@@ -38,7 +38,8 @@
       38,
       39,
       40,
-      41
+      41,
+      42
     ],
     "task_actuals": {
       "A": 3,
@@ -70,7 +71,8 @@
       "AA": 6,
       "AB": 2,
       "AB2": 1,
-      "AC": 6
+      "AC": 6,
+      "AD": 66
     },
     "task_started": {
       "A": "2026-12-01T23:19:05-05:00",
@@ -103,7 +105,8 @@
       "AB": "2026-12-04T10:56:22-05:00",
       "AB2": "2026-12-04T10:58:33-05:00",
       "AC": "2026-12-04T11:21:40-05:00",
-      "AD": "2026-12-04T11:27:34-05:00"
+      "AD": "2026-12-04T11:27:34-05:00",
+      "AE": "2026-12-04T12:35:56-05:00"
     },
     "task_issues": {
       "A": [
@@ -198,6 +201,9 @@
       ],
       "AD": [
         41
+      ],
+      "AE": [
+        42
       ]
     },
     "review_task": null,
@@ -228,7 +234,8 @@
       "AB": 15,
       "AB2": 5,
       "AC": 30,
-      "AD": 30
+      "AD": 30,
+      "AE": 45
     },
     "task_actual_method": {
       "A": "gaps over 30 min and pauses subtracted; under a fifth of its 45-minute estimate: check the timer, the parallel tasks and the activity log before using it",
@@ -260,7 +267,8 @@
       "AA": "gaps over 30 min and pauses subtracted",
       "AB": "gaps over 30 min and pauses subtracted; under a fifth of its 15-minute estimate: check the timer, the parallel tasks and the activity log before using it",
       "AB2": "gaps over 30 min and pauses subtracted",
-      "AC": "gaps over 30 min and pauses subtracted"
+      "AC": "gaps over 30 min and pauses subtracted",
+      "AD": "gaps over 30 min and pauses subtracted"
     },
     "task_elapsed": {
       "A": 3,
@@ -292,7 +300,8 @@
       "AA": 6,
       "AB": 2,
       "AB2": 1,
-      "AC": 6
+      "AC": 6,
+      "AD": 66
     },
     "task_parallel": {
       "D": [

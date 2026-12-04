@@ -6,7 +6,7 @@ Structure adapted 2026-11-24 from hsbc-qfraud-phase2's ALL_SPRINTS_MASTER_PLAN.m
 
 - **After each sprint (Phase 7.7 / 8.2)**: update "Last Completed Sprint"; add the sprint's row to "Past Sprint Summary" once its SUMMARY doc exists; prune shipped items from "Next Sprint Candidates" BY HAND (never with a script; `SPRINT_EXECUTION_WORKFLOW.md` 8.2); add retro Category-14 items with new F#s.
 - **During Sprint N+1 planning (Phase 3.2.1)**: create `docs/sprints/SPRINT_N_SUMMARY.md` for the just-finished sprint and link it here.
-- **IDs**: F# for all features/process/tech-debt items; next available number; never reuse. Next available: **F34**.
+- **IDs**: F# for all features/process/tech-debt items; next available number; never reuse. Next available: **F35**.
 - **Estimates**: minutes/hours from recorded actuals (`docs/VELOCITY_LOG.md`, including its inherited rows); `[no-history]` where uncalibrated.
 - Repo-root `CHECKLIST.md` is the LIVE deliverable ledger; this document is the sprint-scoping view over it. Keep them consistent; the checklist wins on deliverable truth, this file wins on sprint sequencing.
 
@@ -222,6 +222,21 @@ The team lead's words: "convert these to sprint cards (like in sprint planning),
 - What it cannot show: an advantage. 8 qubits are classically simulable, and 4 points train no model. It measures whether today's hardware can reproduce this kernel at all.
 - Writes `experiments/results/hardware_kernel_f25.json` through `write_result`, from the counts file the run saves.
 - Depends on: F17, F29.
+
+**F34. Shallower hardware kernel check, judged on the off-diagonal entries (~45m; the Garnet run needs the team lead's approval) Priority 58** `[no-history]`
+- Phase: Experiments
+- Platform: local Garnet noise model (`experiments/src/fake_garnet.py`) first; then, only with the team lead's approval, `aws:iqm:qpu:garnet` through qBraid.
+- Why: decision D14 (Sprint 2, answered 1). The F25 rehearsal on IQM's Garnet noise model (`experiments/results/hardware_kernel_f25_fake_garnet.json`) passed the F25 rule only through its four diagonal circuits, which compile to depth 3. Its six off-diagonal entries read 0.003 to 0.017 against exact 0.076 to 0.714.
+- Points: F25's, unchanged (`experiments/f25/points.json`: k = 4, scale 0.05, no test row).
+- Circuits: F25's, with the F17 ZZ map at **1 repetition** instead of 2. The same 10 circuits (4 diagonal, 6 off-diagonal) at 1,000 shots each: 10 tasks and 10,000 shots.
+- Exact values: the statevector fidelity of the 1-repetition map on the same inputs, computed in the scoring step.
+- Metric, on the 6 off-diagonal entries only: the MAD of the measured value from the exact value. Also reported: the F25 metric on all 10 entries, the diagonal mean, the off-diagonal Spearman rank agreement, and the depth after transpiling.
+- Rule: "signal survives" if the off-diagonal MAD is below the off-diagonal MAD of the fully depolarized reference (1/256 for every entry). Otherwise "noise dominates".
+- Falsifier, a check on the harness: the local noiseless Aer run must give "signal survives" with an off-diagonal MAD under 0.05.
+- Gate to the paid run: the Garnet run (10 tasks, 10,000 shots, 1,750 credits at the 2026-12-04 price) is asked for only if the Garnet-noise rehearsal of F34 gives "signal survives". If it does not, there is no paid run and the entry reports both rehearsals.
+- What it cannot show: an advantage, as F25. A changed map at 1 repetition is a different kernel from the F29 tuned one; F34 tests whether hardware can reproduce kernel values, not the tuned model's.
+- Writes `experiments/results/hardware_kernel_f34_<backend>.json` through `write_result`.
+- Depends on: F25, Sprint 2 Task AC (the Garnet noise model).
 
 **F32. Narrower bandwidth grid for the quantum kernel (~30m) Priority 59** `[no-history]`
 - Phase: Experiments
