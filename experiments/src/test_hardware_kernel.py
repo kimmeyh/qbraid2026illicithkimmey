@@ -108,6 +108,10 @@ def test_require_free_refuses_a_qpu_listed_at_zero(tmp_path):
     probe = tmp_path / "probe.json"
     with pytest.raises(SystemExit, match="not a simulator"):
         hk.check_free(_device(0, 0, 0, simulator=False), probe)
+    # No probe path given: the default file, and the refusal (not a
+    # TypeError) when that file does not list the device.
+    with pytest.raises(SystemExit, match="qbraid_free_probe.json"):
+        hk.check_free(_device(0, 0, 0, simulator=False))
     probe.write_text(json.dumps({"devices": {
         "dev": {"status": "COMPLETED", "cost": 0.0}}}), encoding="utf-8")
     hk.check_free(_device(0, 0, 0, simulator=False), probe)

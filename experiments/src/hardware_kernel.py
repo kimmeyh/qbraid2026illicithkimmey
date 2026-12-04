@@ -177,7 +177,8 @@ def check_free(device, probe=None) -> None:
     if not getattr(device.profile, "simulator", False) and (
             device.id not in measured_free(probe)):
         raise SystemExit(f"REFUSING: {device.id} is not a simulator and "
-                         f"{Path(probe).name} has no 0-cost job on it (D12)")
+                         f"{Path(probe or PROBE).name} has no 0-cost job "
+                         "on it (D12)")
 
 
 def is_free(entry: dict) -> bool:
