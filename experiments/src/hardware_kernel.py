@@ -154,8 +154,23 @@ def parse_sent(items, pairs_) -> dict:
     return out
 
 
+def check_free(device) -> None:
+    """Refuse unless the device's live price per task, per shot and per
+    minute are all known and zero. Claude may run only such devices (team
+    lead, 2026-12-04: "you have permission to run all jobs on qbraid
+    devices that have 0 cost"); any other run needs the team lead's
+    per-block approval (Criterion H)."""
+    pricing = getattr(device.profile, "pricing", None)
+    prices = [getattr(pricing, k, None)
+              for k in ("perTask", "perShot", "perMinute")]
+    if any(p is None or float(p) != 0 for p in prices):
+        raise SystemExit(f"REFUSING: {device.id} is not free (per task, "
+                         f"shot, minute: {prices}); --require-free allows "
+                         "only a 0-credit device")
+
+
 def run_qbraid(circuits, shots, device_id, pairs_, store_dir=None,
-               sent=None):  # pragma: no cover - device
+               sent=None, require_free=False):  # pragma: no cover - device
     """Submit through qBraid, one job at a time. Before each send,
     device_store.begin refuses a job already sent and writes its intent;
     each response is saved before it is read (require_saved), so a stopped
@@ -167,6 +182,8 @@ def run_qbraid(circuits, shots, device_id, pairs_, store_dir=None,
     hashes = job_hashes(circuits, shots, device_id)
     device = QbraidProvider().get_device(device_id)
     print("device:", device_id, "status:", device.status(), flush=True)
+    if require_free:
+        check_free(device)
     for unit, job_id in (sent or {}).items():
         device_store.mark_sent(hashes[units(pairs_).index(unit)], job_id,
                                store_dir)
@@ -241,7 +258,7 @@ def run(args) -> int:
                            args.confirm_shots)
         sent = parse_sent(args.sent, p["pairs"])
         counts = run_qbraid(p["circuits"], SHOTS, args.device, p["pairs"],
-                            sent=sent)
+                            sent=sent, require_free=args.require_free)
         name = args.device.replace(":", "_").replace("/", "_")
     out = Path(args.out) if args.out else F25_DIR / f"counts_{name}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -283,10 +300,14 @@ def score_doc(points: dict, counts_doc: dict) -> dict:
 
 
 def output_for(backend: str) -> Path:
-    """The falsifier run on Aer gets its own file, so it can never stand
-    in for the device result."""
+    """The falsifier run on Aer, and any qBraid simulator, get their own
+    file, so a simulator can never stand in for the device result. The
+    backend is the device id with ':' and '/' made '_', so a simulator's
+    holds '_sim_' (qBraid ids are provider:vendor:sim|qpu:name)."""
     if backend == "aer":
         return OUT.with_name("hardware_kernel_f25_aer_falsifier.json")
+    if "_sim_" in backend:
+        return OUT.with_name(f"hardware_kernel_f25_{backend}.json")
     return OUT
 
 
@@ -320,6 +341,9 @@ def main(argv=None) -> int:
     r.add_argument("--sent", action="append", metavar="UNIT=JOB_ID",
                    help="a job sent before its id was recorded; it is "
                         "fetched, not sent again")
+    r.add_argument("--require-free", action="store_true",
+                   help="refuse unless the device's live price is 0 "
+                        "credits (every run Claude starts passes it)")
     s = sub.add_parser("score")
     s.add_argument("counts")
     s.add_argument("--replace", metavar="REASON")

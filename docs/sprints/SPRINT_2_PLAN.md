@@ -159,6 +159,15 @@ The team lead's free run on `qbraid:qbraid:sim:qir-sv` stopped after the first j
   - [x] The intent records the job id after the send; a rerun fetches that job and never sends it again (`test_a_sent_job_is_fetched_by_its_id_not_sent_again`, proven red).
   - [x] `--sent UNIT=JOB_ID` refuses an unknown unit or an empty id (`test_sent_names_a_known_unit_and_a_job_id`, proven red).
 
+### Added at Phase 7 (team lead, 2026-12-04): Task AA
+
+The team lead's words: "can you create a re-runnable script that captures all the qbraid simulator devices with the cost for those devices, then all the real revices with all the costs for those devices", and "you have permission to run all jobs on qbraid devices that have 0 cost like qbraid:qbraid:sim:qir-sv".
+
+- **AA. qBraid device prices; free-only runs (30m, #37).**
+  - [x] `scripts/qbraid_device_prices.py` prints simulators, then real devices, each with status, qubits, per-task, per-shot and per-minute credits and the cost of a run (default F25), and writes a dated CSV (`test_qbraid_device_prices.py`).
+  - [x] `--require-free` refuses any device whose live price is not 0 on all three (`test_require_free_refuses_any_device_with_a_price`, proven red).
+  - [x] A qBraid simulator's score never takes the device result's file (`test_a_simulator_never_takes_the_device_result_file`).
+
 ## Plan-to-branch-state verification (3.2.2.1)
 
 Checked 2026-12-01 against branch head `a793576`:

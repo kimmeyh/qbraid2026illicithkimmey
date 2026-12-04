@@ -76,6 +76,7 @@ Not ported yet (master plan F3, F5): the evidence-immutability conftest guard, t
 - All PR merges are the team lead's action, at every level. Claude never merges.
 - Pushes of the sprint branch are automatic in every phase: commit, run the pre-push gate, push, without asking (`docs/SPRINT_PROCESS.md` "Branch and push model", team lead 2026-11-29).
 - Metered quantum hardware runs (and any run that spends limited credits) ALWAYS stop for explicit per-block approval with call count and expected cost stated (Criterion H).
+  - **Exception: 0-credit qBraid devices.** Team lead, 2026-12-04, verbatim: "you have permission to run all jobs on qbraid devices that have 0 cost like qbraid:qbraid:sim:qir-sv". Claude may run those itself, and every such run passes `--require-free`, which reads the device's live price and refuses unless per task, per shot and per minute are all 0 (`hardware_kernel.check_free`). A device with any price, or an unknown one, stays under Criterion H. Listing devices and prices (`scripts/qbraid_device_prices.py`) submits nothing.
 - Team-lead `0*` working files at repo root: commit with a neutral message, never read.
 - `--no-verify` is banned; the pre-commit confidentiality hook stays active.
 - Every reported number originates in a committed results file with an evidence tag.

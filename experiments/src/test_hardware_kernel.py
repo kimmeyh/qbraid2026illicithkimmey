@@ -95,6 +95,31 @@ def test_sent_names_a_known_unit_and_a_job_id():
             hk.parse_sent([bad], pairs_)
 
 
+def _device(task, shot, minute):
+    from types import SimpleNamespace as NS
+    return NS(id="dev", profile=NS(pricing=NS(
+        perTask=task, perShot=shot, perMinute=minute)))
+
+
+def test_require_free_refuses_any_device_with_a_price():
+    """Claude may run only 0-credit devices (team lead, 2026-12-04)."""
+    hk.check_free(_device(0, 0, 0))
+    for prices in ((30, 0.145, 0), (0, 0, 12000), (0, None, 0)):
+        with pytest.raises(SystemExit, match="REFUSING"):
+            hk.check_free(_device(*prices))
+    from types import SimpleNamespace as NS
+    with pytest.raises(SystemExit, match="REFUSING"):
+        hk.check_free(NS(id="dev", profile=NS()))
+
+
+def test_a_simulator_never_takes_the_device_result_file():
+    assert hk.output_for("aws_iqm_qpu_garnet") == hk.OUT
+    for sim in ("aer", "qbraid_qbraid_sim_qir-sv", "aws_aws_sim_sv1"):
+        assert hk.output_for(sim) != hk.OUT
+    assert hk.output_for("qbraid_qbraid_sim_qir-sv").name == (
+        "hardware_kernel_f25_qbraid_qbraid_sim_qir-sv.json")
+
+
 def test_zero_probability_reads_each_key_format():
     assert hk.zero_probability({"00000000": 3, "00000001": 1}) == 0.75
     assert hk.zero_probability({"0x0": 1, "0x5": 1}) == 0.5
@@ -135,6 +160,9 @@ def test_each_refusal_can_fail():
             ("        if not sep or not job_id or unit not in units(pairs_):\n",
              "        if False:\n",
              "test_sent_names_a_known_unit_and_a_job_id"),
+            ("    if any(p is None or float(p) != 0 for p in prices):\n",
+             "    if False:\n",
+             "test_require_free_refuses_any_device_with_a_price"),
             ("\"signal survives\" if mad < ref else",
              "\"signal survives\" if True else",
              "test_the_verdict_separates_signal_from_depolarized_noise")]:
