@@ -94,7 +94,10 @@ def main(argv=None) -> int:  # pragma: no cover - calls qBraid
     args = ap.parse_args(argv)
     import device_store
     from qbraid.runtime import QbraidProvider, load_job
-    from qbraid_core import QbraidClient
+    # qbraid-core 0.x: the wallet client; only the credit value is kept
+    # (the balance record also holds organization and user ids, and this
+    # repository is public).
+    from qbraid_core.client import QbraidClientV1 as QbraidClient
 
     out = Path(args.out)
     doc = load(out)
