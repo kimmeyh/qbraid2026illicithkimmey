@@ -4,6 +4,7 @@
 
 ## 2026-12-04
 
+- Sprint 2 retrospective: the team lead's feedback recorded verbatim; nine improvement items, all answered "e" (track) and listed in the master plan's "Tracked, not scheduled (Sprint 2 retrospective)". Sprint 1's i1 (local diff coverage) recurred and is noted there. One `docs/VELOCITY_LOG.md` row per Sprint 2 task, with the undercount flag where a task recorded under a fifth of its estimate.
 - The title slide byline reads "Team: JustMe · Harold Kimmey · Kimmey Consulting, LLC" (team lead, 2026-12-04), in the deck source, `docs/slides/DECK.md` and the deck artifact.
 - The title slide carries "Harold Kimmey · Kimmey Consulting, LLC" (team lead, 2026-12-04), in the deck source, `docs/slides/DECK.md` and the deck artifact. No team name is recorded in this repository.
 - The roadmap allows for the partner bank's lead time: the data agreement (about 12 weeks, a planning estimate) starts in week 0 in parallel; real-data validation moves to weeks 12 to 14 and scale to weeks 14 to 23. `ROADMAP.md`, `DECK.md`, the deck source and the artifact agree.

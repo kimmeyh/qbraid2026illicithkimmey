@@ -260,5 +260,16 @@ Written 2026-12-04 from the combined feedback, the review findings and the measu
 
 ## Improvement Decisions
 
+Team lead's answer, verbatim (2026-12-04): "e for all improvements".
+
 | # (i1-in) | Title | Alternative taken (a-z) | Effort | Decision (now/backlog/skip) |
 |---|---|---|---|---|
+| i1 | The security-guidance prompt hook does less work per prompt | e | 0 | skip, tracked (master plan "Tracked, not scheduled") |
+| i2 | The local gate runs the checks that turned CI red | e | 0 | skip, tracked (master plan "Tracked, not scheduled") |
+| i3 | The confidentiality scanner writes UTF-8 to any console | e | 0 | skip, tracked (master plan "Tracked, not scheduled") |
+| i4 | A decision about a specific value shows the value | e | 0 | skip, tracked (master plan "Tracked, not scheduled") |
+| i5 | Task actuals count the time spent in runs | e | 0 | skip, tracked (master plan "Tracked, not scheduled") |
+| i6 | Re-read the live deck file before each republish | e | 0 | skip, tracked (master plan "Tracked, not scheduled") |
+| i7 | The two latent defects from the fresh-eyes review | e | 0 | skip, tracked (master plan "Tracked, not scheduled") |
+| i8 | A finished task's timer can be reopened | e | 0 | skip, tracked (master plan "Tracked, not scheduled") |
+| i9 | The Phase 6 review of PR #18 | e | 0 | skip, tracked (master plan "Tracked, not scheduled") |

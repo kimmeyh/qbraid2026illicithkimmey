@@ -35,12 +35,26 @@ Structure adapted 2026-11-24 from hsbc-qfraud-phase2's ALL_SPRINTS_MASTER_PLAN.m
 
 Option e, "skip for this sprint, but track it, in case it recurs" (team lead, 2026-12-01). If one recurs, it comes back to a retrospective with the new occurrence as evidence. Full items: `docs/sprints/SPRINT_1_RETROSPECTIVE.md`.
 
-- i1. Run the diff-coverage refusal check in the local pre-push gate (3 occurrences in Sprint 1).
+- i1. Run the diff-coverage refusal check in the local pre-push gate (3 occurrences in Sprint 1). RECURRED in Sprint 2 (2 more; Sprint 2 retrospective i2), tracked again there.
 - i2. A missing hook file is named instead of blocking every tool silently (1, drive loss).
 - i3. The Stop hook holds back a reply that has no generated footer (2).
 - i4. A task timer is started before the task's work (1, R3).
 - i5. Push at task boundaries, not after every fix (11 gate runs in Sprint 1).
 - i6. Repository-relative paths in committed documents (2 Copilot findings, PR 8). F23's pre-share review does not check for local paths today.
+
+## Tracked, not scheduled (Sprint 2 retrospective)
+
+Option e for every item (team lead, 2026-12-04, verbatim: "e for all improvements"). Same rule: an item that recurs comes back to a retrospective with the new occurrence as evidence. Full items: `docs/sprints/SPRINT_2_RETROSPECTIVE.md`.
+
+- i1. The security-guidance prompt hook does less work per prompt (1 timeout; parts measured 2026-12-04).
+- i2. The local gate runs the checks that turned CI red (5 red pushes in Sprint 2; the class of Sprint 1 i1).
+- i3. The confidentiality scanner writes UTF-8 to any console (1 crash).
+- i4. A decision about a specific value shows the value (1; D9 to D11).
+- i5. Task actuals count the time spent in runs (9 of 21 tasks under a fifth of estimate).
+- i6. Re-read the live deck file before each republish (1).
+- i7. The two latent defects from the fresh-eyes review (2; no current number affected).
+- i8. A finished task's timer can be reopened (1; Task X).
+- i9. The Phase 6 review of PR #18 (not run).
 
 Sprint 2 scope (Sprint 1 retrospective i7): asked at Sprint 2 backlog refinement as `docs/sprints/SPRINT_2_DECISIONS.md` D1.
 
