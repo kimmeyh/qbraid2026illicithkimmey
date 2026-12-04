@@ -150,6 +150,15 @@ The team lead's words: "d11. 2" (`docs/sprints/SPRINT_2_DECISIONS.md` D11). Task
   - [x] A case asserts the entrant's company name scans clean, proven red by re-adding a matching rule (`test_the_entrant_name_case_can_fail`).
   - [x] The outward-document test also scans `docs/slides/DECK.md` and the title slide.
 
+### Added at Phase 7 (team lead's qBraid run, 2026-12-04): Task Z
+
+The team lead's free run on `qbraid:qbraid:sim:qir-sv` stopped after the first job: the stored response's file name held the job id's colons (Windows OSError 22).
+
+- **Z. F25 device store: safe names, job id at send, resume by fetch (40m, #36).**
+  - [x] A job id with colons is stored under a safe name (`test_a_job_id_with_colons_is_stored_under_a_safe_name`, proven red).
+  - [x] The intent records the job id after the send; a rerun fetches that job and never sends it again (`test_a_sent_job_is_fetched_by_its_id_not_sent_again`, proven red).
+  - [x] `--sent UNIT=JOB_ID` refuses an unknown unit or an empty id (`test_sent_names_a_known_unit_and_a_job_id`, proven red).
+
 ## Plan-to-branch-state verification (3.2.2.1)
 
 Checked 2026-12-01 against branch head `a793576`:

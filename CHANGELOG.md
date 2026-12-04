@@ -4,6 +4,7 @@
 
 ## 2026-12-04
 
+- Sprint 2 Task Z (F25, #36), found by the team lead's free qBraid simulator run: `device_store.save_response` built a file name from the qBraid job id, whose colons Windows refuses (OSError 22). Names are now made safe (`safe_name`). The intent record also gets the job id right after the send (`mark_sent`), and `hardware_kernel.py` fetches a sent job by that id (`qbraid.runtime.load_job`, checked in the installed qbraid 0.13.1) instead of sending it again (`sent_job_id`). `--sent UNIT=JOB_ID` records the id of a job sent before this fix. Tests in `test_device_store.py` and `test_hardware_kernel.py`, each rule proven red.
 - Sprint 2 retrospective: the team lead's feedback recorded verbatim; nine improvement items, all answered "e" (track) and listed in the master plan's "Tracked, not scheduled (Sprint 2 retrospective)". Sprint 1's i1 (local diff coverage) recurred and is noted there. One `docs/VELOCITY_LOG.md` row per Sprint 2 task, with the undercount flag where a task recorded under a fifth of its estimate.
 - The title slide byline reads "Team: JustMe · Harold Kimmey · Kimmey Consulting, LLC" (team lead, 2026-12-04), in the deck source, `docs/slides/DECK.md` and the deck artifact.
 - The title slide carries "Harold Kimmey · Kimmey Consulting, LLC" (team lead, 2026-12-04), in the deck source, `docs/slides/DECK.md` and the deck artifact. No team name is recorded in this repository.

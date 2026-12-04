@@ -17,6 +17,9 @@ qBraid after reading the device's price there. Three steps:
       and shot counts, and stops. With --run it also needs
       --confirm-tasks 10 --confirm-shots 10000, typed back.
       Writes experiments/f25/counts_<backend>.json.
+      Each job's id is recorded as soon as it is sent; a rerun fetches a
+      sent job by that id and never sends it again. A job sent before ids
+      were recorded is named with --sent UNIT=JOB_ID (Task Z, #36).
 
   score    (local)
       .venv\\Scripts\\python.exe experiments/src/hardware_kernel.py score \\
@@ -134,8 +137,25 @@ def job_hashes(circuits, shots, device_id) -> list[str]:
                                     f"device={device_id}") for c in circuits]
 
 
-def run_qbraid(circuits, shots, device_id, pairs_,
-               store_dir=None):  # pragma: no cover - device
+def units(pairs_) -> list[str]:
+    """The unit name of each job, in job order."""
+    return [f"pair{i}{j}" for i, j in pairs_]
+
+
+def parse_sent(items, pairs_) -> dict:
+    """--sent UNIT=JOB_ID values, refused unless each names a known unit."""
+    out = {}
+    for item in items or []:
+        unit, sep, job_id = item.partition("=")
+        if not sep or not job_id or unit not in units(pairs_):
+            raise SystemExit(f"REFUSING: --sent {item!r}; expected "
+                             f"UNIT=JOB_ID with UNIT one of {units(pairs_)}")
+        out[unit] = job_id
+    return out
+
+
+def run_qbraid(circuits, shots, device_id, pairs_, store_dir=None,
+               sent=None):  # pragma: no cover - device
     """Submit through qBraid, one job at a time. Before each send,
     device_store.begin refuses a job already sent and writes its intent;
     each response is saved before it is read (require_saved), so a stopped
@@ -143,16 +163,25 @@ def run_qbraid(circuits, shots, device_id, pairs_,
     as documented (QbraidProvider, get_device, run, result); not executed
     by Claude, because Claude never calls a device (Criterion H)."""
     import device_store
-    from qbraid.runtime import QbraidProvider
+    from qbraid.runtime import QbraidProvider, load_job
     hashes = job_hashes(circuits, shots, device_id)
     device = QbraidProvider().get_device(device_id)
     print("device:", device_id, "status:", device.status(), flush=True)
+    for unit, job_id in (sent or {}).items():
+        device_store.mark_sent(hashes[units(pairs_).index(unit)], job_id,
+                               store_dir)
     out = []
     for c, h, (i, j) in zip(circuits, hashes, pairs_):
         unit = f"pair{i}{j}"
-        device_store.begin("F25", unit, device_id, h, store_dir)
-        job = device.run(c, shots=shots)
-        print("job", job.id, unit, flush=True)
+        sent_id = device_store.sent_job_id(h, store_dir)
+        if sent_id:
+            job = load_job(sent_id)
+            print("fetching sent job", sent_id, unit, flush=True)
+        else:
+            device_store.begin("F25", unit, device_id, h, store_dir)
+            job = device.run(c, shots=shots)
+            device_store.mark_sent(h, job.id, store_dir)
+            print("job", job.id, unit, flush=True)
         counts = {str(k): int(v) for k, v in
                   job.result().data.get_counts().items()}
         saved = device_store.save_response("F25", unit, device_id, h,
@@ -210,7 +239,9 @@ def run(args) -> int:
             raise SystemExit("REFUSING: --device is required for qbraid")
         check_confirmation(p, args.run, args.confirm_tasks,
                            args.confirm_shots)
-        counts = run_qbraid(p["circuits"], SHOTS, args.device, p["pairs"])
+        sent = parse_sent(args.sent, p["pairs"])
+        counts = run_qbraid(p["circuits"], SHOTS, args.device, p["pairs"],
+                            sent=sent)
         name = args.device.replace(":", "_").replace("/", "_")
     out = Path(args.out) if args.out else F25_DIR / f"counts_{name}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -286,6 +317,9 @@ def main(argv=None) -> int:
     r.add_argument("--run", action="store_true")
     r.add_argument("--confirm-tasks", type=int)
     r.add_argument("--confirm-shots", type=int)
+    r.add_argument("--sent", action="append", metavar="UNIT=JOB_ID",
+                   help="a job sent before its id was recorded; it is "
+                        "fetched, not sent again")
     s = sub.add_parser("score")
     s.add_argument("counts")
     s.add_argument("--replace", metavar="REASON")

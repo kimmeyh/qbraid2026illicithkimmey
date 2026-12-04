@@ -84,6 +84,17 @@ def test_a_qbraid_run_without_a_device_is_refused(tmp_path):
         hk.main(["run", "--points", str(pts)])
 
 
+def test_sent_names_a_known_unit_and_a_job_id():
+    """--sent records a job sent before ids were recorded (Task Z, #36)."""
+    pairs_ = hk.plan(_points())["pairs"]
+    assert hk.parse_sent(["pair00=a:b-qjob-1"], pairs_) == {
+        "pair00": "a:b-qjob-1"}
+    assert hk.parse_sent(None, pairs_) == {}
+    for bad in ("pair99=x", "pair00", "pair00="):
+        with pytest.raises(SystemExit, match="REFUSING"):
+            hk.parse_sent([bad], pairs_)
+
+
 def test_zero_probability_reads_each_key_format():
     assert hk.zero_probability({"00000000": 3, "00000001": 1}) == 0.75
     assert hk.zero_probability({"0x0": 1, "0x5": 1}) == 0.5
@@ -121,6 +132,9 @@ def test_each_refusal_can_fail():
             ("    if tasks != p[\"tasks\"] or shots != p[\"shots\"]:\n",
              "    if False:\n",
              "test_a_device_run_with_wrong_counts_is_refused"),
+            ("        if not sep or not job_id or unit not in units(pairs_):\n",
+             "        if False:\n",
+             "test_sent_names_a_known_unit_and_a_job_id"),
             ("\"signal survives\" if mad < ref else",
              "\"signal survives\" if True else",
              "test_the_verdict_separates_signal_from_depolarized_noise")]:

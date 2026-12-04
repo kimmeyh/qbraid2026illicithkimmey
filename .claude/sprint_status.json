@@ -32,7 +32,8 @@
       32,
       33,
       34,
-      35
+      35,
+      36
     ],
     "task_actuals": {
       "A": 3,
@@ -86,7 +87,8 @@
       "V": "2026-12-02T20:44:47-05:00",
       "W": "2026-12-02T21:07:59-05:00",
       "X": "2026-12-02T21:26:02-05:00",
-      "Y": "2026-12-04T09:04:22-05:00"
+      "Y": "2026-12-04T09:04:22-05:00",
+      "Z": "2026-12-04T10:40:06-05:00"
     },
     "task_issues": {
       "A": [
@@ -163,6 +165,9 @@
       ],
       "Y": [
         35
+      ],
+      "Z": [
+        36
       ]
     },
     "review_task": null,
@@ -187,7 +192,8 @@
       "V": 30,
       "W": 60,
       "X": 15,
-      "Y": 20
+      "Y": 20,
+      "Z": 40
     },
     "task_actual_method": {
       "A": "gaps over 30 min and pauses subtracted; under a fifth of its 45-minute estimate: check the timer, the parallel tasks and the activity log before using it",

@@ -66,6 +66,31 @@ def test_require_saved_refuses_a_missing_response(tmp_path):
     assert ds.require_saved(p) == p
 
 
+QBRAID_ID = "qbraid:qbraid:sim:qir-sv-9162-qjob-6b12de6ecfa2bca91202cc7c"
+
+
+def test_a_job_id_with_colons_is_stored_under_a_safe_name(tmp_path):
+    """Sprint 2 Task Z (#36): a qBraid job id holds colons, which Windows
+    refuses in a file name; the team lead's first qBraid run failed on it."""
+    p = ds.save_response("F25", "pair00", "sim", H, QBRAID_ID, {}, tmp_path)
+    assert p.exists() and ":" not in p.name
+    assert '"job_id": "' + QBRAID_ID in p.read_text(encoding="utf-8")
+
+
+def test_a_sent_job_is_fetched_by_its_id_not_sent_again(tmp_path):
+    ds.begin("F25", "pair00", "sim", H, tmp_path)
+    assert ds.sent_job_id(H, tmp_path) is None
+    ds.mark_sent(H, QBRAID_ID, tmp_path)
+    assert ds.sent_job_id(H, tmp_path) == QBRAID_ID
+    ds.save_response("F25", "pair00", "sim", H, QBRAID_ID, {}, tmp_path)
+    assert ds.sent_job_id(H, tmp_path) is None
+
+
+def test_an_id_is_recorded_only_against_one_intent(tmp_path):
+    with pytest.raises(ValueError, match="exactly one"):
+        ds.mark_sent(H, QBRAID_ID, tmp_path)
+
+
 def test_unhashed_lists_what_lookup_cannot_match(tmp_path):
     (tmp_path / "old.json").write_text('{"job_id": "1"}', encoding="utf-8")
     assert [p.name for p in ds.unhashed(tmp_path)] == ["old.json"]
@@ -123,6 +148,14 @@ def test_each_rule_can_fail():
             (DS, "    if not path or not Path(path).exists():\n",
              "    if False:\n",
              "test_require_saved_refuses_a_missing_response"),
+            (DS, "    return _UNSAFE.sub(\"_\", str(text))\n",
+             "    return str(text)\n",
+             "test_a_job_id_with_colons_is_stored_under_a_safe_name"),
+            (DS, "    if found[\"responses\"]:\n        return None\n",
+             "    if False:\n        return None\n",
+             "test_a_sent_job_is_fetched_by_its_id_not_sent_again"),
+            (DS, "    if len(intents) != 1:\n", "    if False:\n",
+             "test_an_id_is_recorded_only_against_one_intent"),
             (SRC / "quantum_kernel.py", "import pandas as pd\n",
              "import qbraid as pd  # noqa: F401\n",
              "test_every_module_that_imports_a_device_sdk_uses_the_store")]:
