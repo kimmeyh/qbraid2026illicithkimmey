@@ -158,7 +158,9 @@ def main(argv=None) -> int:  # pragma: no cover - calls qBraid
         entry.update({"job_id": sent_id, "status": status})
         if job.is_terminal_state():
             res = job.result()
-            cost = None if res.cost is None else float(res.cost)
+            # qbraid 0.13: the cost is in Result.details, not an attribute.
+            raw = (getattr(res, "details", None) or {}).get("cost")
+            cost = None if raw is None else float(raw)
             entry["cost"] = cost
             counts = {}
             try:

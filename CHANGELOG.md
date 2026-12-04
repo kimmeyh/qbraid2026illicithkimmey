@@ -4,6 +4,7 @@
 
 ## 2026-12-04
 
+- Sprint 2 Task AD (#41) fix: the probe read `Result.cost`; qbraid 0.13 keeps the cost in `Result.details["cost"]` (the collect pass crashed before saving anything).
 - Sprint 2 Task AD (#41): the probe's first run (10 jobs sent; `openquantum:ionq:qpu:forte-1` refused 10 shots, minimum 100) led to `--only DEVICE` to retry one failed send, a sent job identified by the shots it was sent with, and only the wallet balance's change kept in the committed file (the repository is public).
 - Sprint 2 Task AD (#41) fix: the probe imported `QbraidClient` from `qbraid_core`, which the installed version does not export; it now uses `qbraid_core.client.QbraidClientV1` (nothing had been sent).
 - Sprint 2 Task AD (#41) fix: `check_free` with no probe path raised TypeError (`Path(None)`) instead of its refusal; it now names the default probe file. Found while answering an automated security review.
