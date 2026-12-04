@@ -190,3 +190,5 @@ So the paper separates two noise sources. More shots handle sampling noise, and 
 **Recommendation.** Option 2. A rule that fires on the entrant's own name on every review trains the reviewer to skip HIGH findings, which defeats the scanner. Option 2 keeps every regression case the fixtures exist for.
 
 **Options per the answer.** None depend on another decision.
+
+**Answer.** 2 (team lead, 2026-12-04, verbatim: "d11. 2"). Done as Sprint 2 Task Y (#35): the rule is retired, the fixtures carry the runtime-assembled token, a case asserts the entrant's company name scans clean (proven red by re-adding a matching rule), and the outward-document test also scans `docs/slides/DECK.md` and the title slide. The old name is in no tracked file; git history keeps it.

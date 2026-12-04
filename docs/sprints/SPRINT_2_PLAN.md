@@ -140,6 +140,16 @@ The team lead's words: "convert these to sprint cards (like in sprint planning),
 - **V. F32, narrower bandwidth grid (30m).**
 - **W. F33, learned-coupling kernel (60m).**
 
+### Added at Phase 5 (team lead, 2026-12-04): Task Y
+
+The team lead's words: "d11. 2" (`docs/sprints/SPRINT_2_DECISIONS.md` D11). Task X (#34) was the CI fix to Task P.
+
+- **Y. Retire the confidentiality scanner's employer-name rule (20m, #35).**
+  - [x] The rule is removed from `scripts/confidentiality_scan.py`, with a dated note that names no company.
+  - [x] The single-line, multi-line and UTF-16 cases carry the runtime-assembled token and stay HIGH.
+  - [x] A case asserts the entrant's company name scans clean, proven red by re-adding a matching rule (`test_the_entrant_name_case_can_fail`).
+  - [x] The outward-document test also scans `docs/slides/DECK.md` and the title slide.
+
 ## Plan-to-branch-state verification (3.2.2.1)
 
 Checked 2026-12-01 against branch head `a793576`:

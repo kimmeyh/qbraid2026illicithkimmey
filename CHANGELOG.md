@@ -7,6 +7,7 @@
 - The title slide carries "Harold Kimmey · Kimmey Consulting, LLC" (team lead, 2026-12-04), in the deck source, `docs/slides/DECK.md` and the deck artifact. No team name is recorded in this repository.
 - The roadmap allows for the partner bank's lead time: the data agreement (about 12 weeks, a planning estimate) starts in week 0 in parallel; real-data validation moves to weeks 12 to 14 and scale to weeks 14 to 23. `ROADMAP.md`, `DECK.md`, the deck source and the artifact agree.
 - D10 answered (rename to Kimmey Consulting, LLC); D11 (what the scanner's employer-name rule matches after the rename) written and asked.
+- Sprint 2 Task Y (#35, D11 option 2): `scripts/confidentiality_scan.py` no longer has the employer-name rule carried over from hsbc-qfraud-phase2; this entry is a personal submission from Kimmey Consulting, LLC. `test_confidentiality_scan.py` keeps its single-line, multi-line and UTF-16 cases with the runtime-assembled token, asserts the entrant's company name scans clean (proven red), and scans the deck text and title slide as outward documents. `docs/SUBMISSION.md` carries the rescan of the tracked files.
 
 ## 2026-12-03
 

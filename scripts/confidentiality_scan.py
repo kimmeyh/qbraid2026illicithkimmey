@@ -6,7 +6,7 @@ Scans the MARKDOWN SOURCES of an outgoing package for content that must never
 leave this repository, and reports findings with file and line so a human can
 adjudicate each one. Exits 1 on any HIGH finding.
 
-  HIGH    employer references; credential values; account identifiers;
+  HIGH    other accounts' repositories; credential values; account identifiers;
           QPU balances tied to a named account; .env content
   REVIEW  absolute local paths; personal email addresses; anything naming a
           specific machine
@@ -36,9 +36,14 @@ from pathlib import Path
 #     ("Private repo URL", r"(?i)<the Phase 1 repository's name>"),
 # (The name is not written here: F132 keeps it out of live code. CLAUDE.md's
 # boundary rule names it.)
+#
+# RETIRED 2026-12-04 (Sprint 2 D11, #35): an 'Employer name' rule carried over
+# from hsbc-qfraud-phase2. This entry is a personal submission from Kimmey
+# Consulting, LLC, so there is no employer name to keep out, and the entrant's
+# own name sits on the title slide. A rule that fires on every review trains
+# the reviewer to skip HIGH findings. No company name is written here.
 
 HIGH = [
-    ("Employer name", r"(?i)progressive"),
     ("Employer repo/remote", r"(?i)github\.com/(?!kimmeyh)[A-Za-z0-9_.-]+"),
     # PORTED 2026-11-24: the source named one quantum vendor's variables
     # (its token, API key and API URL). They are replaced by generic shapes.
@@ -66,7 +71,7 @@ def read_scannable(path: Path) -> str:
 
     `errors="replace"` silently mangled any non-UTF-8 file into replacement
     characters that match no rule, so the gate reported "0 HIGH, 0 REVIEW" on a
-    UTF-16 file containing both an employer name and an API token. UTF-16 is
+    UTF-16 file containing an API token. UTF-16 is
     what PowerShell's `>` redirection and Notepad's older "Unicode" option both
     produce, so it is a plausible way a cover note reaches this repository.
 

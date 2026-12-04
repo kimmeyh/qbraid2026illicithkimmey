@@ -6,11 +6,12 @@ A BUG WAS FOUND IN THE POWERSHELL ORIGINAL WHILE BASELINING THIS CONVERSION.
 On a SINGLE-LINE file, `Get-Content` returns a String rather than an array, so
 `$lines[0]` yields the first CHARACTER instead of the first line. Every rule
 then tests one character and matches nothing, and the script reports
-"0 HIGH, 0 REVIEW" on a file containing an employer name or an API token.
+"0 HIGH, 0 REVIEW" on a file containing a HIGH finding or an API token.
 
-Demonstrated: a file reading "Our team at Progressive built this." scanned
-clean, while the same content through the Python version returns 1 HIGH and
-exit 1.
+Demonstrated: a single-line file holding a HIGH finding scanned clean, while
+the same content through the Python version returns 1 HIGH and exit 1. (The
+original fixture used an employer name; that rule was retired on 2026-12-04,
+Sprint 2 D11, and the cases now carry the runtime-assembled token below.)
 
 The real submission was NOT affected: proposal.md, appendix.md and
 qci_cover.md are 104, 102 and 216 lines, and a multi-line read returns an
@@ -34,20 +35,20 @@ SCRIPT = ROOT / "scripts" / "confidentiality_scan.py"
 
 HIGH, CLEAN = 1, 0
 
+# Assembled at runtime. A literal token here is itself flagged by the
+# pre-commit confidentiality hook, which blocked this file on first commit
+# -- correctly, since a fixture that matches the real pattern is
+# indistinguishable from the thing it imitates.
+TOKEN = "QCI_" + "TOKEN=" + "a" * 20
+
 CASES = [
     # --- single line: the exact shape that defeated the PowerShell ---------
-    ("single-line employer name", HIGH, "Our team at Progressive built this."),
-    # Assembled at runtime. A literal token here is itself flagged by the
-    # pre-commit confidentiality hook, which blocked this file on first commit
-    # -- correctly, since a fixture that matches the real pattern is
-    # indistinguishable from the thing it imitates.
-    ("single-line api token", HIGH, "QCI_" + "TOKEN=" + "a" * 20),
+    ("single-line api token", HIGH, TOKEN),
     ("single-line dotenv", HIGH, "QCI_" + "API_URL=https://example.invalid"),
     ("single-line clean", CLEAN, "An ordinary sentence about fraud detection."),
 
     # --- multi-line, which the original handled correctly ------------------
-    ("multi-line employer name", HIGH,
-     "Intro line.\nOur team at Progressive built this.\nOutro line."),
+    ("multi-line api token", HIGH, "Intro line.\n" + TOKEN + "\nOutro line."),
     ("multi-line clean", CLEAN, "Line one.\nLine two.\nLine three."),
 
     # --- REVIEW findings do not block ---------------------------------------
@@ -64,6 +65,11 @@ CASES = [
      # Assembled, so this file does not name the Phase 1 repository (F132).
      "The repository is at github.com/kimmeyh/hsbc-quantum-fraud" + "-2026"
      " and is public."),
+    # Sprint 2 D11 (#35) retired the employer-name rule: this entry is a
+    # personal submission from Kimmey Consulting, LLC, named on the title
+    # slide. A rule that flags the entrant's own name must not come back.
+    ("entrant company name is allowed", CLEAN,
+     "Harold Kimmey · Kimmey Consulting, LLC"),
 ]
 
 
@@ -97,7 +103,11 @@ def test_the_outward_documents_still_scan_clean(tmp_path):
     If this ever fails, either a document changed or a rule did, and both are
     worth stopping for.
     """
-    docs = [ROOT / "README.md", ROOT / "docs" / "EDB_PROPOSALS.md"]
+    docs = [ROOT / "README.md", ROOT / "docs" / "EDB_PROPOSALS.md",
+            # The deck text and its title slide (Sprint 2 D11, #35).
+            ROOT / "docs" / "slides" / "DECK.md",
+            ROOT / "docs" / "slides" / "deck_source" / "slides"
+            / "cover.html"]
     for d in docs:
         assert d.exists(), f"{d} is missing"
     r = subprocess.run([sys.executable, str(SCRIPT), *[str(d) for d in docs]],
@@ -131,12 +141,12 @@ def test_an_undecodable_file_BLOCKS(tmp_path):
 
     UTF-16 is what PowerShell's `>` redirection and Notepad's older "Unicode"
     option produce. Read with errors="replace" it became replacement characters
-    matching no rule, so a file holding an employer name AND an API token
+    matching no rule, so a file holding two HIGH findings, one an API token,
     scanned as "0 HIGH, 0 REVIEW" -- the PowerShell single-line bug in new
     clothes.
     """
     f = tmp_path / "utf16.md"
-    f.write_text("Our team at Progressive built this.", encoding="utf-16")
+    f.write_text(TOKEN, encoding="utf-16")
     r = subprocess.run([sys.executable, str(SCRIPT), str(f)],
                        capture_output=True, text=True)
     assert r.returncode == 1, (
@@ -154,3 +164,18 @@ def test_a_directory_BLOCKS(tmp_path):
     assert r.returncode == 1
     assert "NOT A FILE" in r.stdout, (
         "expected a verdict naming the problem, got: " + r.stdout + r.stderr)
+
+
+def test_the_entrant_name_case_can_fail():
+    """Re-adding a rule that matches the entrant's company turns the
+    "entrant company name is allowed" case red (Sprint 2 D11, #35)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from injection import Mutation, assert_can_fail, run_pytest
+    target = (f"{Path(__file__).resolve()}::test_scan_exit_code"
+              "[entrant company name is allowed]")
+    assert_can_fail(
+        [Mutation(SCRIPT, "    (\"Employer repo/remote\",",
+                  "    (\"Employer name\", r\"(?i)kimmey\\s+consulting\"),\n"
+                  "    (\"Employer repo or remote\",",
+                  expect_occurrences=1)],
+        lambda: run_pytest(target, ROOT), "entrant company name")

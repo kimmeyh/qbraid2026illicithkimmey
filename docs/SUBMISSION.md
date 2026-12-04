@@ -16,9 +16,8 @@
 - **No team-lead `0*` file is tracked** at the repository root.
 - **Confidentiality scan, outward documents** (README, deck text and slides, argument, roadmap, learning documents): 0 HIGH, 0 REVIEW.
 - **Confidentiality scan, all tracked text files**:
-  - 7 HIGH. Each is a scanner pattern or a test fixture of the scanner, not a leak: a token path in `block_frozen_history_rewrite.py`, a fake API key in `test_confidentiality_decode.py`, and the employer pattern in `scripts/confidentiality_scan.py` with its four test fixtures in `test_confidentiality_scan.py`.
-  - **One needs your judgment:** the employer pattern names your employer in plain text, in a tracked file, since the first commit (`6c1c293`, carried over from hsbc-qfraud-phase2). A judge who opens `scripts/confidentiality_scan.py` can read it. Deleting it now does not remove it from git history.
-  - 3 REVIEW: absolute local paths (`D:\Data\Harold\...`) in `CLAUDE.md`, `docs/ALL_SPRINTS_MASTER_PLAN.md` and `docs/EDB_PROPOSALS.md`. They show a local folder name, nothing more.
+  - Rescanned 2026-12-04 after D11 (the employer-name rule retired, Task Y, #35): 203 tracked text files, 2 HIGH, 15 REVIEW. Each HIGH is a fixture, not a leak: a token path in `block_frozen_history_rewrite.py` and a fake API key in `test_confidentiality_decode.py`. The old employer name is in no tracked file; git history keeps it (D10).
+  - The 15 REVIEW are absolute local paths (`D:\Data\Harold\...`) in process documents and sprint records, and a test fixture's sample email and machine name. They show a local folder name, nothing more.
 - **Outward readability**: 20 hits, all backlog card IDs (F15 to F33), "Sprint 1", or "F1" (the F1 score, a false hit). The card IDs resolve inside the shared repository (`docs/ALL_SPRINTS_MASTER_PLAN.md`). No change made.
 
 ## Team-lead actions, in order
