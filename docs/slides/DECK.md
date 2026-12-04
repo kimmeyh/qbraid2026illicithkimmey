@@ -9,7 +9,7 @@
 ## Cover
 
 - Title: Quantum-augmented detection of illicit high-value payments.
-- Byline: Harold Kimmey · Kimmey Consulting, LLC.
+- Byline: Team: JustMe · Harold Kimmey · Kimmey Consulting, LLC.
 
 ---
 
