@@ -13,8 +13,10 @@ is 0, it:
      reports on the result and stores the response.
 It never waits for a queue: run it again to collect what has finished. A
 sent job is never sent again. It also reads the wallet balance when it
-first sends and when every job is final, so the measured costs can be
-checked against the balance.
+first sends and when every job is final, and keeps only the change
+(`balance_change`; the repository is public), so the measured costs can
+be checked against the wallet. `--only DEVICE --shots N` retries one
+device whose send failed, for example below its minimum shots.
 
 A device counts as free when its job finished and the reported cost is 0.
 `hardware_kernel.check_free` lets a QPU through only when this file says
@@ -91,6 +93,9 @@ def main(argv=None) -> int:  # pragma: no cover - calls qBraid
     ap = argparse.ArgumentParser()
     ap.add_argument("--shots", type=int, default=10)
     ap.add_argument("--out", default=str(PROBE))
+    ap.add_argument("--only", action="append", metavar="DEVICE_ID",
+                    help="probe only this device; retries a failed send "
+                         "(for example with a device's minimum --shots)")
     args = ap.parse_args(argv)
     import device_store
     from qbraid.runtime import QbraidProvider, load_job
@@ -104,11 +109,17 @@ def main(argv=None) -> int:  # pragma: no cover - calls qBraid
     provider = QbraidProvider()
     for device in provider.get_devices():
         did = device.id
+        if args.only and did not in args.only:
+            continue
         entry = doc["devices"].get(did, {})
-        h = job_hash(did, args.shots)
+        if entry.get("status") in DONE:
+            continue
+        if entry.get("status") == "SEND FAILED" and not args.only:
+            continue  # its intent blocks that shot count; retry with --only
+        # A sent job is identified by the shots it was sent with.
+        h = job_hash(did, entry["shots"] if "job_id" in entry
+                     else args.shots)
         sent_id = device_store.sent_job_id(h)
-        if entry.get("status") in DONE + ("SEND FAILED",):
-            continue  # a failed send keeps its intent; retry with --shots
         if not sent_id:
             if not listed_free(getattr(device.profile, "pricing", None)):
                 continue
@@ -164,7 +175,9 @@ def main(argv=None) -> int:  # pragma: no cover - calls qBraid
     pending = [d for d, e in doc["devices"].items()
                if e.get("status") not in DONE and "job_id" in e]
     if not pending and "balance_before" in doc:
-        doc["balance_after"] = QbraidClient().user_credits_value()
+        # Only the change is kept: the repository is public.
+        doc["balance_change"] = round(QbraidClient().user_credits_value()
+                                      - doc.pop("balance_before"), 4)
     save(doc, out)
     print("free (measured):", sorted(measured_free(out)))
     print("still running:", pending or "none")
