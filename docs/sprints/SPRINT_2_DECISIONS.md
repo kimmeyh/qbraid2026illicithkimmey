@@ -210,6 +210,10 @@ So the paper separates two noise sources. More shots handle sampling noise, and 
 1. Keep it: `--require-free` passes only simulators priced at 0. Any QPU needs the team lead's per-block approval.
 2. Remove it: Claude may run any device listed at 0, QPUs included.
 
+**Answer (2026-12-04, 11:10 AM Eastern), verbatim:** "q12. test it with a few shot item and determine the cost from the output (I am assuming any result has the total cost in credits) on each of the free hardware. If they are really free then we can consider them free and use them. You can send to any free hardware without approval. Still willing to run Garnet, but with my approval first."
+
+Read as: neither option as written. Task AD sends one small job to each device listed at 0 credits, reads the cost qBraid reports on the job, and commits the measured costs. A device whose measured cost is 0 counts as free; Claude may then use it without approval. Until a device's measured cost is committed, the simulator-only rule from Task AB stays. Garnet (`aws:iqm:qpu:garnet`) needs the team lead's approval first.
+
 ## D13. A Garnet-noise rehearsal before the paid Garnet run (2026-12-04, 11:00 AM Eastern)
 
 **What:** the recommended device is `aws:iqm:qpu:garnet` (ONLINE, 20 qubits, 1,750 credits for F25's 10 tasks and 10,000 shots; the team lead has 2,000). The free `qbraid:qbraid:sim:qir-sv` run is noiseless (MAD 0.0037, signal survives), so it proves the code and the job path, not that the signal survives Garnet's noise. The catalog has no free IQM emulator. A free noisy rehearsal is a local Aer run with IQM's published Garnet noise model and its qubit layout (IQM's Qiskit package ships a fake Garnet backend: unverified until installed and checked).
@@ -227,3 +231,5 @@ So the paper separates two noise sources. More shots handle sampling noise, and 
 1. Add Task AC: install IQM's Qiskit package in `C:\venvs\qbraid-f25` and `.venv`, add `run --backend fake-garnet` (local Aer with the Garnet noise model and layout, 10 tasks, 10,000 shots), score it into its own result file. Claude runs it (local, no qBraid call). Garnet is asked for only after that score.
 2. No rehearsal: ask for the Garnet run (1,750 credits) now.
 3. Rehearse on AWS DM1 with a generic noise model (credits per minute, not free; needs its own approval).
+
+**Answer (2026-12-04, 11:10 AM Eastern):** "d13. 1". Task AC is added.

@@ -36,7 +36,9 @@
       36,
       37,
       38,
-      39
+      39,
+      40,
+      41
     ],
     "task_actuals": {
       "A": 3,
@@ -98,7 +100,8 @@
       "Z": "2026-12-04T10:40:06-05:00",
       "AA": "2026-12-04T10:47:50-05:00",
       "AB": "2026-12-04T10:56:22-05:00",
-      "AB2": "2026-12-04T10:58:33-05:00"
+      "AB2": "2026-12-04T10:58:33-05:00",
+      "AC": "2026-12-04T11:21:40-05:00"
     },
     "task_issues": {
       "A": [
@@ -187,6 +190,12 @@
       ],
       "AB2": [
         39
+      ],
+      "AC": [
+        40
+      ],
+      "AD": [
+        41
       ]
     },
     "review_task": null,
@@ -215,7 +224,8 @@
       "Z": 40,
       "AA": 30,
       "AB": 15,
-      "AB2": 5
+      "AB2": 5,
+      "AC": 30
     },
     "task_actual_method": {
       "A": "gaps over 30 min and pauses subtracted; under a fifth of its 45-minute estimate: check the timer, the parallel tasks and the activity log before using it",

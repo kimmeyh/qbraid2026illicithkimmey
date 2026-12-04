@@ -173,6 +173,13 @@ The team lead's words: "can you create a re-runnable script that captures all th
 - **AB. `--require-free` also needs a simulator (15m, #38).** The price list shows every `openquantum:` QPU at 0 credits.
   - [x] A QPU listed at 0 is refused (`test_require_free_refuses_a_qpu_listed_at_zero`, proven red).
 
+### Added at Phase 7 (D12 and D13 answers, 2026-12-04): Tasks AC and AD
+
+- **AC. F25 rehearsal on a local Garnet noise model (30m, #40).**
+  - [x] `fake_garnet.py` holds IQM's Garnet error profile and builds the noise model as IQM's fake backend does (`test_fake_garnet.py`; the noise test proven red).
+  - [x] `run --backend fake-garnet` writes its own counts and its score never takes the device result's file.
+- **AD. Measure the real cost of each device listed at 0 credits (#41).** A few-shot job per device; the cost qBraid reports is committed; a device measured at 0 counts as free (D12 answer).
+
 ## Plan-to-branch-state verification (3.2.2.1)
 
 Checked 2026-12-01 against branch head `a793576`:

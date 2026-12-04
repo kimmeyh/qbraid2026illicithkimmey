@@ -121,7 +121,8 @@ def test_require_free_refuses_any_device_with_a_price():
 
 def test_a_simulator_never_takes_the_device_result_file():
     assert hk.output_for("aws_iqm_qpu_garnet") == hk.OUT
-    for sim in ("aer", "qbraid_qbraid_sim_qir-sv", "aws_aws_sim_sv1"):
+    for sim in ("aer", "qbraid_qbraid_sim_qir-sv", "aws_aws_sim_sv1",
+                "fake_garnet"):
         assert hk.output_for(sim) != hk.OUT
     assert hk.output_for("qbraid_qbraid_sim_qir-sv").name == (
         "hardware_kernel_f25_qbraid_qbraid_sim_qir-sv.json")

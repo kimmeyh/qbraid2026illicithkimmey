@@ -11,7 +11,9 @@ qBraid after reading the device's price there. Three steps:
       candidates with the highest stage-1 scores (no test row), their F17
       kernel inputs times F29's tuned scale 0.05, and the exact kernel.
 
-  run      (on qBraid Lab, or locally with --backend aer for the falsifier)
+  run      (from the team lead's PC with the qBraid SDK; locally with
+           --backend aer for the noiseless falsifier, or --backend
+           fake-garnet for IQM Garnet's noise model, fake_garnet.py)
       python experiments/src/hardware_kernel.py run --device DEVICE_ID
       Without --run it builds the 10 circuits, prints their size, the task
       and shot counts, and stops. With --run it also needs
@@ -258,6 +260,12 @@ def run(args) -> int:
     if args.backend == "aer":
         counts = run_aer(p["circuits"], SHOTS)
         name = "aer"
+    elif args.backend == "fake-garnet":
+        import fake_garnet
+        counts, tdepth = fake_garnet.run(p["circuits"], SHOTS, SEED)
+        print(f"Depth after transpiling to Garnet: {min(tdepth)} to "
+              f"{max(tdepth)}.", flush=True)
+        name = "fake_garnet"
     else:
         if not args.device:
             raise SystemExit("REFUSING: --device is required for qbraid")
@@ -313,7 +321,7 @@ def output_for(backend: str) -> Path:
     holds '_sim_' (qBraid ids are provider:vendor:sim|qpu:name)."""
     if backend == "aer":
         return OUT.with_name("hardware_kernel_f25_aer_falsifier.json")
-    if "_sim_" in backend:
+    if "_sim_" in backend or backend == "fake_garnet":
         return OUT.with_name(f"hardware_kernel_f25_{backend}.json")
     return OUT
 
@@ -338,7 +346,8 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("prepare")
     r = sub.add_parser("run")
-    r.add_argument("--backend", choices=("qbraid", "aer"), default="qbraid")
+    r.add_argument("--backend", choices=("qbraid", "aer", "fake-garnet"),
+                   default="qbraid")
     r.add_argument("--device")
     r.add_argument("--points", default=str(POINTS))
     r.add_argument("--out")
