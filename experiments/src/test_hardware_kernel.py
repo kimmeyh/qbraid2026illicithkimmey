@@ -143,6 +143,55 @@ def test_a_simulator_never_takes_the_device_result_file():
         "hardware_kernel_f25_qbraid_qbraid_sim_qir-sv.json")
 
 
+def test_the_exact_kernel_at_two_repetitions_is_the_f17_kernel():
+    """F34 computes its exact values itself; at reps 2 they must equal
+    quantum_kernel's, which F25's points file holds."""
+    pts = _points()
+    assert np.allclose(hk.exact_kernel(pts["angles"], hk.REPS),
+                       pts["exact_kernel"], atol=1e-9)
+
+
+def test_f34_is_the_one_repetition_map_and_halves_the_depth():
+    p25, p34 = hk.plan(_points()), hk.plan(_points(), 1)
+    assert (p25["card"], p34["card"]) == ("F25", "F34")
+    assert p34["tasks"] == 10 and p34["shots"] == 10_000
+    assert p34["circuits"][4].depth() < p25["circuits"][4].depth()
+
+
+def test_f34_is_judged_on_the_off_diagonal_entries_only():
+    """Perfect diagonals and noise-level off-diagonals: F25's rule can pass,
+    F34's must not (D14)."""
+    points = _points()
+    p = hk.plan(points, 1)
+    E = hk.exact_kernel(points["angles"], 1)
+    counts = []
+    for i, j in p["pairs"]:
+        if i == j:
+            counts.append({"00000000": 1000})
+        else:
+            counts.append({"11111111": 1000})  # P(zeros) 0, below 1/256
+    doc = hk.score_doc(points, {"backend": "x", "shots": 1000, "card": "F34",
+                                "reps": 1, "pairs": p["pairs"],
+                                "counts": counts})
+    assert doc["verdict"] == "noise dominates"
+    off = [n for n, (i, j) in enumerate(p["pairs"]) if i != j]
+    assert doc["entries"][off[0]]["exact"] == round(
+        float(E[p["pairs"][off[0]]]), 6)
+    assert hk.output_for("fake_garnet", "F34").name == (
+        "hardware_kernel_f34_fake_garnet.json")
+
+
+def test_the_f34_falsifier_passes_on_the_noiseless_simulator():
+    points = _points()
+    p = hk.plan(points, 1)
+    counts = hk.run_aer(p["circuits"], hk.SHOTS)
+    doc = hk.score_doc(points, {"backend": "aer", "shots": hk.SHOTS,
+                                "card": "F34", "reps": 1,
+                                "pairs": p["pairs"], "counts": counts})
+    assert doc["verdict"] == "signal survives"
+    assert doc["mad"] < hk.FALSIFIER_MAD
+
+
 def test_zero_probability_reads_each_key_format():
     assert hk.zero_probability({"00000000": 3, "00000001": 1}) == 0.75
     assert hk.zero_probability({"0x0": 1, "0x5": 1}) == 0.5
@@ -193,6 +242,10 @@ def test_each_refusal_can_fail():
             ("    if any(p is None or float(p) != 0 for p in prices):\n",
              "    if False:\n",
              "test_require_free_refuses_any_device_with_a_price"),
+            ("        v = verdict([measured[n] for n in off], "
+             "[exact[n] for n in off])\n",
+             "        pass\n",
+             "test_f34_is_judged_on_the_off_diagonal_entries_only"),
             ("\"signal survives\" if mad < ref else",
              "\"signal survives\" if True else",
              "test_the_verdict_separates_signal_from_depolarized_noise")]:

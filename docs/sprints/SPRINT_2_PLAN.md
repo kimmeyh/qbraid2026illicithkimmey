@@ -181,7 +181,14 @@ The team lead's words: "can you create a re-runnable script that captures all th
 - **AD. Measure the real cost of each device listed at 0 credits (30m, #41).** A few-shot job per device; the cost qBraid reports is committed; a device measured at 0 counts as free (D12 answer).
   - [x] `scripts/qbraid_free_probe.py`: a quote above 0 stops the send (`test_a_quote_above_zero_stops_the_send`, proven red).
   - [x] `check_free` passes a QPU only with a finished 0-cost probe job (`test_require_free_refuses_a_qpu_listed_at_zero`, proven red).
-  - [ ] The probe run itself (needs the qBraid API key).
+  - [x] The probe run (key in `.env`, 2026-12-04): 5 simulators measured at 0 credits; every `openquantum:` QPU job failed, "Open Quantum account not connected"; qBraid balance change 0 (`experiments/f25/qbraid_free_probe.json`).
+
+### Added at Phase 7 (D14 answer, 2026-12-04): Task AE
+
+- **AE. F34, the shallower hardware kernel check (45m, #42).** Card F34 committed first (ac50ad6).
+  - [x] `run --reps 1` and F34 scoring on the off-diagonal entries (`test_f34_is_judged_on_the_off_diagonal_entries_only`, proven red).
+  - [x] The exact kernel at 2 repetitions equals F17's (`test_the_exact_kernel_at_two_repetitions_is_the_f17_kernel`).
+  - [ ] Falsifier on Aer, then the Garnet-noise rehearsal; the Garnet run is asked for only if the rehearsal passes.
 
 ## Plan-to-branch-state verification (3.2.2.1)
 

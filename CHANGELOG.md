@@ -4,6 +4,7 @@
 
 ## 2026-12-04
 
+- Sprint 2 Task AE (#42, D14): card F34 (committed before any run) in `hardware_kernel.py`. `run --reps 1` builds the 1-repetition ZZ map; its counts and score carry card F34; `score` computes the exact values of that map (`exact_kernel`) and judges F34 on the six off-diagonal entries only, keeping the all-entry verdict beside it; the result goes to `hardware_kernel_f34_<backend>.json`. The device store records each job under its card. Tests in `test_hardware_kernel.py`; the off-diagonal rule proven red.
 - Sprint 2 Task AD (#41) fix: the probe read `Result.cost`; qbraid 0.13 keeps the cost in `Result.details["cost"]` (the collect pass crashed before saving anything).
 - Sprint 2 Task AD (#41): the probe's first run (10 jobs sent; `openquantum:ionq:qpu:forte-1` refused 10 shots, minimum 100) led to `--only DEVICE` to retry one failed send, a sent job identified by the shots it was sent with, and only the wallet balance's change kept in the committed file (the repository is public).
 - Sprint 2 Task AD (#41) fix: the probe imported `QbraidClient` from `qbraid_core`, which the installed version does not export; it now uses `qbraid_core.client.QbraidClientV1` (nothing had been sent).

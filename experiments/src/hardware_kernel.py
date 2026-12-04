@@ -71,24 +71,39 @@ def pairs(k: int = K) -> list[tuple[int, int]]:
     return [(i, i) for i in range(k)] + list(combinations(range(k), 2))
 
 
-def feature_map(x):
-    """The F17 ZZ feature map, as in quantum_kernel.feature_map."""
+def feature_map(x, reps: int = REPS):
+    """The F17 ZZ feature map, as in quantum_kernel.feature_map (F34 uses
+    reps=1)."""
     from qiskit.circuit.library import zz_feature_map
-    return zz_feature_map(QUBITS, reps=REPS).assign_parameters(list(x))
+    return zz_feature_map(QUBITS, reps=reps).assign_parameters(list(x))
 
 
-def circuit(x, y):
+def circuit(x, y, reps: int = REPS):
     """U(x) then U(y) inverse, measured: P(all zeros) = |<y|x>|^2."""
-    qc = feature_map(x).compose(feature_map(y).inverse())
+    qc = feature_map(x, reps).compose(feature_map(y, reps).inverse())
     qc.measure_all()
     return qc
 
 
-def plan(points: dict) -> dict:
+def card_for(reps: int) -> str:
+    """F25 is the 2-repetition map; F34 the 1-repetition map (D14)."""
+    return {REPS: "F25", 1: "F34"}[reps]
+
+
+def plan(points: dict, reps: int = REPS) -> dict:
     X = np.asarray(points["angles"])
     idx = pairs(len(X))
-    return {"pairs": idx, "circuits": [circuit(X[i], X[j]) for i, j in idx],
-            "tasks": len(idx), "shots": len(idx) * SHOTS}
+    return {"pairs": idx,
+            "circuits": [circuit(X[i], X[j], reps) for i, j in idx],
+            "tasks": len(idx), "shots": len(idx) * SHOTS, "reps": reps,
+            "card": card_for(reps)}
+
+
+def exact_kernel(angles, reps: int) -> np.ndarray:
+    """Statevector fidelities |<x_j|x_i>|^2 of the map at `reps`."""
+    from qiskit.quantum_info import Statevector
+    S = [Statevector(feature_map(x, reps)).data for x in np.asarray(angles)]
+    return np.array([[abs(np.vdot(b, a)) ** 2 for b in S] for a in S])
 
 
 def check_confirmation(p: dict, run: bool, tasks, shots) -> None:
@@ -196,7 +211,8 @@ def measured_free(path=None) -> set[str]:
 
 
 def run_qbraid(circuits, shots, device_id, pairs_, store_dir=None,
-               sent=None, require_free=False):  # pragma: no cover - device
+               sent=None, require_free=False,
+               card="F25"):  # pragma: no cover - device
     """Submit through qBraid, one job at a time. Before each send,
     device_store.begin refuses a job already sent and writes its intent;
     each response is saved before it is read (require_saved), so a stopped
@@ -221,13 +237,13 @@ def run_qbraid(circuits, shots, device_id, pairs_, store_dir=None,
             job = load_job(sent_id)
             print("fetching sent job", sent_id, unit, flush=True)
         else:
-            device_store.begin("F25", unit, device_id, h, store_dir)
+            device_store.begin(card, unit, device_id, h, store_dir)
             job = device.run(c, shots=shots)
             device_store.mark_sent(h, job.id, store_dir)
             print("job", job.id, unit, flush=True)
         counts = {str(k): int(v) for k, v in
                   job.result().data.get_counts().items()}
-        saved = device_store.save_response("F25", unit, device_id, h,
+        saved = device_store.save_response(card, unit, device_id, h,
                                            str(job.id), {"counts": counts},
                                            store_dir)
         device_store.require_saved(saved)
@@ -269,8 +285,11 @@ def prepare() -> int:
 
 def run(args) -> int:
     points = json.loads(Path(args.points).read_text(encoding="utf-8"))
-    p = plan(points)
+    p = plan(points, args.reps)
+    print(f"card {p['card']}: ZZ map at {p['reps']} repetition(s)",
+          flush=True)
     depth = [c.depth() for c in p["circuits"]]
+    tdepth = None
     print(f"{p['tasks']} circuits, {SHOTS} shots each: {p['tasks']} tasks, "
           f"{p['shots']} shots in all. Depth before transpiling: "
           f"{min(depth)} to {max(depth)}.", flush=True)
@@ -290,11 +309,16 @@ def run(args) -> int:
                            args.confirm_shots)
         sent = parse_sent(args.sent, p["pairs"])
         counts = run_qbraid(p["circuits"], SHOTS, args.device, p["pairs"],
-                            sent=sent, require_free=args.require_free)
+                            sent=sent, require_free=args.require_free,
+                            card=p["card"])
         name = args.device.replace(":", "_").replace("/", "_")
-    out = Path(args.out) if args.out else F25_DIR / f"counts_{name}.json"
+    stem = f"counts_{name}" if p["card"] == "F25" else (
+        f"counts_{p['card'].lower()}_{name}")
+    out = Path(args.out) if args.out else F25_DIR / f"{stem}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"backend": name, "shots": SHOTS,
+                               "card": p["card"], "reps": p["reps"],
+                               "transpiled_depth": tdepth,
                                "pairs": p["pairs"], "counts": counts,
                                "finished": time.strftime("%Y-%m-%dT%H:%M:%S")},
                               indent=1), encoding="utf-8")
@@ -303,7 +327,11 @@ def run(args) -> int:
 
 
 def score_doc(points: dict, counts_doc: dict) -> dict:
-    E = np.asarray(points["exact_kernel"])
+    card = counts_doc.get("card", "F25")
+    if card == "F25":
+        E = np.asarray(points["exact_kernel"])
+    else:  # F34: the exact values of its own map
+        E = exact_kernel(points["angles"], counts_doc["reps"])
     idx = [tuple(x) for x in counts_doc["pairs"]]
     measured = [zero_probability(c) for c in counts_doc["counts"]]
     exact = [float(E[i, j]) for i, j in idx]
@@ -311,9 +339,14 @@ def score_doc(points: dict, counts_doc: dict) -> dict:
     from scipy.stats import spearmanr
     rho = spearmanr([measured[n] for n in off], [exact[n] for n in off])[0]
     v = verdict(measured, exact)
+    extra = {}
+    if card == "F34":  # judged on the off-diagonal entries only
+        extra = {"all_entries": v, "reps": counts_doc["reps"],
+                 "transpiled_depth": counts_doc.get("transpiled_depth")}
+        v = verdict([measured[n] for n in off], [exact[n] for n in off])
     return {
-        "card": "F25", "rule": "docs/ALL_SPRINTS_MASTER_PLAN.md F25, "
-                               "committed in 7953f1a before any run",
+        "card": card, "rule": RULES[card],
+        **extra,
         "backend": counts_doc["backend"], "shots": counts_doc["shots"],
         "points": {"rows": points["rows"], "scale": points["scale"],
                    "k": points["k"]},
@@ -331,11 +364,22 @@ def score_doc(points: dict, counts_doc: dict) -> dict:
     }
 
 
-def output_for(backend: str) -> Path:
+RULES = {"F25": "docs/ALL_SPRINTS_MASTER_PLAN.md F25, committed in "
+                "7953f1a before any run",
+         "F34": "docs/ALL_SPRINTS_MASTER_PLAN.md F34, committed in "
+                "ac50ad6 before any run: off-diagonal MAD below the "
+                "fully depolarized off-diagonal MAD"}
+
+
+def output_for(backend: str, card: str = "F25") -> Path:
     """The falsifier run on Aer, and any qBraid simulator, get their own
     file, so a simulator can never stand in for the device result. The
     backend is the device id with ':' and '/' made '_', so a simulator's
-    holds '_sim_' (qBraid ids are provider:vendor:sim|qpu:name)."""
+    holds '_sim_' (qBraid ids are provider:vendor:sim|qpu:name). F34
+    always writes hardware_kernel_f34_<backend>.json (its card)."""
+    if card != "F25":
+        return OUT.with_name(f"hardware_kernel_{card.lower()}_"
+                             f"{backend}.json")
     if backend == "aer":
         return OUT.with_name("hardware_kernel_f25_aer_falsifier.json")
     if "_sim_" in backend or backend == "fake_garnet":
@@ -350,7 +394,7 @@ def score(args) -> int:
     doc = score_doc(points, counts_doc)
     print(json.dumps({k: doc[k] for k in ("backend", "mad",
                                           "depolarized_mad", "verdict")}))
-    out = output_for(doc["backend"])
+    out = output_for(doc["backend"], doc["card"])
     provenance.write_result(out, doc, __file__, seeds=[SEED],
                             run_id=provenance.new_run_id(),
                             replace=args.replace)
@@ -374,6 +418,9 @@ def main(argv=None) -> int:
     r.add_argument("--sent", action="append", metavar="UNIT=JOB_ID",
                    help="a job sent before its id was recorded; it is "
                         "fetched, not sent again")
+    r.add_argument("--reps", type=int, choices=(1, REPS), default=REPS,
+                   help="ZZ map repetitions: 2 is card F25, 1 is card "
+                        "F34 (D14)")
     r.add_argument("--require-free", action="store_true",
                    help="refuse unless the device's live price is 0 "
                         "credits (every run Claude starts passes it)")
