@@ -62,7 +62,8 @@
       "W": 5,
       "X": 1,
       "Y": 9,
-      "Z": 8
+      "Z": 8,
+      "AA": 6
     },
     "task_started": {
       "A": "2026-12-01T23:19:05-05:00",
@@ -228,7 +229,8 @@
       "W": "gaps over 30 min and pauses subtracted; under a fifth of its 60-minute estimate: check the timer, the parallel tasks and the activity log before using it",
       "X": "no activity logged during the task: elapsed less pauses; check the activity hook; under a fifth of its 15-minute estimate: check the timer, the parallel tasks and the activity log before using it",
       "Y": "gaps over 30 min and pauses subtracted",
-      "Z": "gaps over 30 min and pauses subtracted"
+      "Z": "gaps over 30 min and pauses subtracted",
+      "AA": "gaps over 30 min and pauses subtracted"
     },
     "task_elapsed": {
       "A": 3,
@@ -256,7 +258,8 @@
       "W": 5,
       "X": 1,
       "Y": 9,
-      "Z": 8
+      "Z": 8,
+      "AA": 6
     },
     "task_parallel": {
       "D": [
