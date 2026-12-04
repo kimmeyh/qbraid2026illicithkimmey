@@ -1,0 +1,9 @@
+{
+ "job_sha256": "6891b04ab8f43795ea790f1418a12e4ed3edd4bda73774f7dacdf5354867b5eb",
+ "card": "AD",
+ "unit": "bell",
+ "device": "openquantum:iqm:qpu:emerald",
+ "sending": "2026-12-04T12:11:57",
+ "job_id": "openquantum:iqm:qpu:emerald-9162-qjob-6b12f45ecfa2bca91202d39c",
+ "sent": "2026-12-04T12:12:00"
+}

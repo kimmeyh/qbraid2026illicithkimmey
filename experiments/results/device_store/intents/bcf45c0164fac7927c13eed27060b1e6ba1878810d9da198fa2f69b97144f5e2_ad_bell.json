@@ -1,0 +1,9 @@
+{
+ "job_sha256": "bcf45c0164fac7927c13eed27060b1e6ba1878810d9da198fa2f69b97144f5e2",
+ "card": "AD",
+ "unit": "bell",
+ "device": "qbraid:quobly:sim:alloy-forge",
+ "sending": "2026-12-04T12:11:46",
+ "job_id": "qbraid:quobly:sim:alloy-forge-9162-qjob-6b12f452cfa2bca91202d391",
+ "sent": "2026-12-04T12:11:47"
+}

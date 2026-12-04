@@ -1,0 +1,9 @@
+{
+ "job_sha256": "aa86ac77aa6ae8b3512a7c253d63ca264686535b010f987a3c7f0ad9a81fb9e5",
+ "card": "AD",
+ "unit": "bell",
+ "device": "openquantum:aqt:qpu:ibex-q1",
+ "sending": "2026-12-04T12:11:49",
+ "job_id": "openquantum:aqt:qpu:ibex-q1-9162-qjob-6b12f454cfa2bca91202d394",
+ "sent": "2026-12-04T12:11:50"
+}

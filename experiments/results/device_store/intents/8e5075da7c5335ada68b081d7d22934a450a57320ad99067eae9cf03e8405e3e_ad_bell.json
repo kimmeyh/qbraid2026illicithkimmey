@@ -1,0 +1,9 @@
+{
+ "job_sha256": "8e5075da7c5335ada68b081d7d22934a450a57320ad99067eae9cf03e8405e3e",
+ "card": "AD",
+ "unit": "bell",
+ "device": "openquantum:ionq:qpu:forte-enterprise",
+ "sending": "2026-12-04T12:11:53",
+ "job_id": "openquantum:ionq:qpu:forte-enterprise-9162-qjob-6b12f45acfa2bca91202d398",
+ "sent": "2026-12-04T12:11:55"
+}

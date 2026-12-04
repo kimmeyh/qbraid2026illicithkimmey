@@ -1,0 +1,16 @@
+{
+ "job_id": "qperfect:qperfect:sim:mimiq-sv-9162-qjob-6b12f469cfa2bca91202d3a7",
+ "device": "qperfect:qperfect:sim:mimiq-sv",
+ "card": "AD",
+ "unit": "bell",
+ "job_sha256": "df066c9080a38b38e6fe51da32b73bb29990aa2d40365e0e5b1ea4fc33a03b28",
+ "saved": "2026-12-04T12:29:55",
+ "response": {
+  "status": "COMPLETED",
+  "cost": 0.0,
+  "counts": {
+   "00": 5,
+   "11": 5
+  }
+ }
+}

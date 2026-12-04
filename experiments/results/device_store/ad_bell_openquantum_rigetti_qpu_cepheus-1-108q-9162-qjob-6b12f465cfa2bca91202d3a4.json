@@ -1,0 +1,13 @@
+{
+ "job_id": "openquantum:rigetti:qpu:cepheus-1-108q-9162-qjob-6b12f465cfa2bca91202d3a4",
+ "device": "openquantum:rigetti:qpu:cepheus-1-108q",
+ "card": "AD",
+ "unit": "bell",
+ "job_sha256": "74d48822f304e3fc1c236a93828564c70a8cdec66280f2ea3980bb72e1b4a605",
+ "saved": "2026-12-04T12:29:54",
+ "response": {
+  "status": "FAILED",
+  "cost": 0.0,
+  "counts": {}
+ }
+}

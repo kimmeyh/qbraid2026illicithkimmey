@@ -1,0 +1,13 @@
+{
+ "job_id": "openquantum:aqt:qpu:ibex-q1-9162-qjob-6b12f454cfa2bca91202d394",
+ "device": "openquantum:aqt:qpu:ibex-q1",
+ "card": "AD",
+ "unit": "bell",
+ "job_sha256": "aa86ac77aa6ae8b3512a7c253d63ca264686535b010f987a3c7f0ad9a81fb9e5",
+ "saved": "2026-12-04T12:29:48",
+ "response": {
+  "status": "FAILED",
+  "cost": 0.0,
+  "counts": {}
+ }
+}
