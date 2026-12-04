@@ -171,3 +171,22 @@ So the paper separates two noise sources. More shots handle sampling noise, and 
 **Recommendation.** Option 3. D9's answer says the name may be shown only if it is the team lead's own company, and option 3 is the only one where no reader can find it. The one-day extension pays for the 30 minutes. Option 2 alone leaves the name one command away.
 
 **Options per the answer.** Written for D8's answer (`main`). Option 3 replaces that link; options 1 and 2 keep it.
+
+**Origin of the name (found 2026-12-04, read-only in hsbc-qfraud-phase2).** The name entered hsbc-qfraud-phase2 in `b4e3ae7` (2026-08-30), in a sponsorship email draft. The scanner pattern was added in `d9d7dad` (2026-09-04, PowerShell) and converted to Python with the test sentence in `50a787d` (2026-09-17). This repository received both in `6c1c293` and `6553a86`. It is a guard copied from the earlier project, not a statement about this entry's registration.
+
+**Answer.** None of the numbered options (team lead, 2026-12-04, verbatim: "hsbc is all based on \"Kimmey Consulting, LLC\" as a personal submission. Can you change the name everywhere in this repo to \"Kimmey Consulting, LLC\""). The name in the current files is replaced; how the scanner rule changes is D11. History keeps the old name; option 3 stays available if the team lead asks for it.
+
+## D11. What the scanner's employer-name rule matches after the rename (2026-12-04, 8:57 AM Eastern, follows D10)
+
+**What.** The team lead asked for the old name to become "Kimmey Consulting, LLC" everywhere in this repository, and for the title slide to carry "Harold Kimmey · Kimmey Consulting, LLC" (done in the same session). The scanner's rule `("Employer name", r"(?i)<old name>")` marks any file that contains the name as HIGH, which means "must not leave the repository". If that rule matches "Kimmey Consulting", the scanner marks the title slide, `docs/slides/DECK.md` and this entry's own submission text as leaks.
+
+**Why it matters.** The pre-share review (F23) runs this scanner on the outward documents before the link is sent. A rule that fires on the entrant's own name gives a HIGH on every run, and a reviewer learns to ignore HIGH findings. This entry is a personal submission from Kimmey Consulting, LLC, so there is no employer name to keep out.
+
+**Options.**
+
+1. Rename literally: the rule matches `(?i)kimmey\s+consulting`, and the four fixtures read "Our team at Kimmey Consulting, LLC built this." The F23 review then reports the cover slide and `DECK.md` as HIGH, and each review notes them as expected. Kind: Workaround. Cost: about 10 minutes; `scripts/confidentiality_scan.py`, `experiments/src/test_confidentiality_scan.py`; one gate run.
+2. Retire the employer-name rule. The fixtures keep the same single-line, multi-line and UTF-16 cases, now carrying the runtime-assembled API token the file already uses, which stays HIGH; the docstrings name no company. The "Employer repo/remote" rule stays. The old name leaves the current files and "Kimmey Consulting, LLC" is never flagged. Kind: Prevention (no rule fires on the entrant's own name, and no company name sits in a guard). Cost: about 20 minutes; the same two files; one gate run.
+
+**Recommendation.** Option 2. A rule that fires on the entrant's own name on every review trains the reviewer to skip HIGH findings, which defeats the scanner. Option 2 keeps every regression case the fixtures exist for.
+
+**Options per the answer.** None depend on another decision.

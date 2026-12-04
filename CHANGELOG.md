@@ -2,6 +2,12 @@
 
 **Policy.** An entry is written in the SAME commit as the change it describes. `.githooks/pre-commit` blocks a commit that changes code (`*.py`, `scripts/`, `.claude/hooks/`, `.githooks/`) without changing this file. Phase 8.1.1 of `docs/SPRINT_EXECUTION_WORKFLOW.md` reconciles it against git history every delivery cycle, because a same-commit policy lapsed silently for eight days in hsbc-qfraud-phase2. Newest first. US English.
 
+## 2026-12-04
+
+- The title slide carries "Harold Kimmey · Kimmey Consulting, LLC" (team lead, 2026-12-04), in the deck source, `docs/slides/DECK.md` and the deck artifact. No team name is recorded in this repository.
+- The roadmap allows for the partner bank's lead time: the data agreement (about 12 weeks, a planning estimate) starts in week 0 in parallel; real-data validation moves to weeks 12 to 14 and scale to weeks 14 to 23. `ROADMAP.md`, `DECK.md`, the deck source and the artifact agree.
+- D10 answered (rename to Kimmey Consulting, LLC); D11 (what the scanner's employer-name rule matches after the rename) written and asked.
+
 ## 2026-12-03
 
 - Roadmap durations are in weeks, not months (team lead, 2026-12-03: "3 months becomes 3 weeks"), in `docs/slides/ROADMAP.md`, `docs/slides/DECK.md`, the deck source and the deck artifact.

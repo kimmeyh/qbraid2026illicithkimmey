@@ -30,14 +30,16 @@ Keep the classical gains now, test on hardware early and cheaply, and spend quan
 - **Cost control:** every metered block is approved in advance with its task and shot counts.
 - **Gate to Stage 3:** hardware scores stay inside the simulator's noise band.
 
-## Stage 3. Validate on real data (weeks 4 to 9)
+## Stage 3. Validate on real data (weeks 12 to 14)
+
+- **Bank lead time:** the data agreement with a partner bank starts in week 0 and runs in parallel with Stages 1 and 2. Plan about 12 weeks for it: a nondisclosure and data-sharing agreement, the bank's third-party risk review, its privacy review, and an anonymized extract. This is a planning estimate, not a measured figure. The analysis itself takes days once the data arrives; the two weeks allow for the bank's analysts to review the alerts.
 
 - **Partner data:** a bank's payments with incomplete labels and real drift. Results on synthetic data may not transfer one-to-one to real data (Altman et al. 2024, Appendix B, p. 18).
 - **Same harness:** a time-based split, a complete classical bar, a rule committed before the run, and analyst review of the alerts.
 - **Shared graph:** test across banks, where sharing the transaction graph raised F1 in the dataset authors' experiments (Altman et al. 2024, Section 4, p. 9).
 - **Gate to Stage 4:** the quantum second stage beats the bar on partner data at both seeds.
 
-## Stage 4. Scale (weeks 9 to 18)
+## Stage 4. Scale (weeks 14 to 23)
 
 - **Where the advantage could appear:** the published certified advantage is a resource-scaling claim. The only classical model that matches it pays a simulation cost that grows exponentially with width, with a measured crossover at about 13 to 19 sites (Mancilla and Tagliani 2026, Section 6.3, p. 7). Test widths across and beyond that range on hardware.
 - **Throughput:** the second stage runs only on the candidates stage 1 passes (2,000 per period here), so the quantum cost grows with the alert volume, not with the payment volume (`experiments/results/hybrid_f17.json`).
