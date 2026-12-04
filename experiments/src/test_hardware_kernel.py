@@ -95,10 +95,17 @@ def test_sent_names_a_known_unit_and_a_job_id():
             hk.parse_sent([bad], pairs_)
 
 
-def _device(task, shot, minute):
+def _device(task, shot, minute, simulator=True):
     from types import SimpleNamespace as NS
-    return NS(id="dev", profile=NS(pricing=NS(
+    return NS(id="dev", profile=NS(simulator=simulator, pricing=NS(
         perTask=task, perShot=shot, perMinute=minute)))
+
+
+def test_require_free_refuses_a_qpu_listed_at_zero():
+    """openquantum: QPUs are listed at 0 credits (catalog, 2026-12-04);
+    that is not trusted as free (Sprint 2 D12)."""
+    with pytest.raises(SystemExit, match="not a simulator"):
+        hk.check_free(_device(0, 0, 0, simulator=False))
 
 
 def test_require_free_refuses_any_device_with_a_price():
@@ -160,6 +167,9 @@ def test_each_refusal_can_fail():
             ("        if not sep or not job_id or unit not in units(pairs_):\n",
              "        if False:\n",
              "test_sent_names_a_known_unit_and_a_job_id"),
+            ("    if not getattr(device.profile, \"simulator\", False):\n",
+             "    if False:\n",
+             "test_require_free_refuses_a_qpu_listed_at_zero"),
             ("    if any(p is None or float(p) != 0 for p in prices):\n",
              "    if False:\n",
              "test_require_free_refuses_any_device_with_a_price"),

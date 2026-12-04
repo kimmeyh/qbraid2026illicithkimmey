@@ -167,6 +167,13 @@ def check_free(device) -> None:
         raise SystemExit(f"REFUSING: {device.id} is not free (per task, "
                          f"shot, minute: {prices}); --require-free allows "
                          "only a 0-credit device")
+    # The 2026-12-04 catalog lists every openquantum: QPU at 0 credits; a
+    # real QPU at 0 is more likely billed elsewhere than free (unverified),
+    # so --require-free also needs a simulator until the team lead decides
+    # (Sprint 2 D12).
+    if not getattr(device.profile, "simulator", False):
+        raise SystemExit(f"REFUSING: {device.id} is not a simulator; a "
+                         "0-credit QPU price is not trusted (D12)")
 
 
 def run_qbraid(circuits, shots, device_id, pairs_, store_dir=None,

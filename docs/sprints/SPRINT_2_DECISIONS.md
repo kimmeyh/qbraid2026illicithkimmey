@@ -192,3 +192,38 @@ So the paper separates two noise sources. More shots handle sampling noise, and 
 **Options per the answer.** None depend on another decision.
 
 **Answer.** 2 (team lead, 2026-12-04, verbatim: "d11. 2"). Done as Sprint 2 Task Y (#35): the rule is retired, the fixtures carry the runtime-assembled token, a case asserts the entrant's company name scans clean (proven red by re-adding a matching rule), and the outward-document test also scans `docs/slides/DECK.md` and the title slide. The old name is in no tracked file; git history keeps it.
+
+## D12. Trust a real QPU listed at 0 credits? (2026-12-04, 11:00 AM Eastern)
+
+**What:** the device price list (`experiments/f25/qbraid_devices_2026-12-04.csv`) lists six `openquantum:` QPUs (IBEX Q1, Forte 1, Forte Enterprise, Emerald, Garnet, Cepheus-1-108Q) at 0 credits per task, shot and minute. The same machines through `aws:` cost 30 credits a task plus a per-shot price. The team lead's permission covers "qbraid devices that have 0 cost".
+
+**Why it matters:** a real QPU at 0 is more likely billed somewhere else (an Open Quantum account, or a price qBraid does not show) than free. This is unverified: no source checked. If Claude trusted the 0, it could send real-hardware jobs with no approval. Task AB already refuses them; this decision sets whether that stays.
+
+**Kind:** option 1 Prevention; option 2 Workaround.
+
+**Cost:** option 1 none (done). Option 2: 10 minutes to remove the check; unknown billing risk.
+
+**Recommendation:** 1. A price of 0 is a claim from a catalog, not a bill. Only simulators get the free path; any QPU, at any listed price, stays under Criterion H.
+
+**Options:**
+
+1. Keep it: `--require-free` passes only simulators priced at 0. Any QPU needs the team lead's per-block approval.
+2. Remove it: Claude may run any device listed at 0, QPUs included.
+
+## D13. A Garnet-noise rehearsal before the paid Garnet run (2026-12-04, 11:00 AM Eastern)
+
+**What:** the recommended device is `aws:iqm:qpu:garnet` (ONLINE, 20 qubits, 1,750 credits for F25's 10 tasks and 10,000 shots; the team lead has 2,000). The free `qbraid:qbraid:sim:qir-sv` run is noiseless (MAD 0.0037, signal survives), so it proves the code and the job path, not that the signal survives Garnet's noise. The catalog has no free IQM emulator. A free noisy rehearsal is a local Aer run with IQM's published Garnet noise model and its qubit layout (IQM's Qiskit package ships a fake Garnet backend: unverified until installed and checked).
+
+**Why it matters:** 1,750 of 2,000 credits buys one Garnet run and no rerun. F25's circuits are 135 deep before transpiling, and Garnet's square-lattice layout adds SWAP gates, so the noise may dominate. A rehearsal predicts that at 0 credits, and the paid run can be dropped or changed if it says "noise dominates".
+
+**Kind:** option 1 Prevention; option 2 Workaround; option 3 Workaround.
+
+**Cost:** option 1: about 30 minutes, 0 credits, 3 files (`hardware_kernel.py` gets a `--backend fake-garnet`, its test, the result file). Option 2: 0 minutes, risk of 1,750 credits on a run that only shows noise. Option 3: AWS DM1 density-matrix simulator, 7.5 credits a minute, needs a hand-built noise model that is not Garnet's.
+
+**Recommendation:** 1. It is the closest free match to the hardware, and it makes the pair: noiseless qir-sv (done) shows the circuits are right; noisy fake Garnet shows what Garnet should give. The paid Garnet run then stays a separate approval with call count and cost.
+
+**Options:**
+
+1. Add Task AC: install IQM's Qiskit package in `C:\venvs\qbraid-f25` and `.venv`, add `run --backend fake-garnet` (local Aer with the Garnet noise model and layout, 10 tasks, 10,000 shots), score it into its own result file. Claude runs it (local, no qBraid call). Garnet is asked for only after that score.
+2. No rehearsal: ask for the Garnet run (1,750 credits) now.
+3. Rehearse on AWS DM1 with a generic noise model (credits per minute, not free; needs its own approval).

@@ -168,6 +168,11 @@ The team lead's words: "can you create a re-runnable script that captures all th
   - [x] `--require-free` refuses any device whose live price is not 0 on all three (`test_require_free_refuses_any_device_with_a_price`, proven red).
   - [x] A qBraid simulator's score never takes the device result's file (`test_a_simulator_never_takes_the_device_result_file`).
 
+### Added at Phase 7 (device price list, 2026-12-04): Task AB
+
+- **AB. `--require-free` also needs a simulator (15m, #38).** The price list shows every `openquantum:` QPU at 0 credits.
+  - [x] A QPU listed at 0 is refused (`test_require_free_refuses_a_qpu_listed_at_zero`, proven red).
+
 ## Plan-to-branch-state verification (3.2.2.1)
 
 Checked 2026-12-01 against branch head `a793576`:
