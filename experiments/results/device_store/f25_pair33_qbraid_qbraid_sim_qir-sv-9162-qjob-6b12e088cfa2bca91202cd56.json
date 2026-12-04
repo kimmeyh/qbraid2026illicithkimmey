@@ -1,0 +1,13 @@
+{
+ "job_id": "qbraid:qbraid:sim:qir-sv-9162-qjob-6b12e088cfa2bca91202cd56",
+ "device": "qbraid:qbraid:sim:qir-sv",
+ "card": "F25",
+ "unit": "pair33",
+ "job_sha256": "0d2778b54a9bcc6e59b0f019859be69476fcf0d762884d1161daad7f27d2faa2",
+ "saved": "2026-12-04T10:47:48",
+ "response": {
+  "counts": {
+   "00000000": 1000
+  }
+ }
+}
