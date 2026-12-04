@@ -178,7 +178,10 @@ The team lead's words: "can you create a re-runnable script that captures all th
 - **AC. F25 rehearsal on a local Garnet noise model (30m, #40).**
   - [x] `fake_garnet.py` holds IQM's Garnet error profile and builds the noise model as IQM's fake backend does (`test_fake_garnet.py`; the noise test proven red).
   - [x] `run --backend fake-garnet` writes its own counts and its score never takes the device result's file.
-- **AD. Measure the real cost of each device listed at 0 credits (#41).** A few-shot job per device; the cost qBraid reports is committed; a device measured at 0 counts as free (D12 answer).
+- **AD. Measure the real cost of each device listed at 0 credits (30m, #41).** A few-shot job per device; the cost qBraid reports is committed; a device measured at 0 counts as free (D12 answer).
+  - [x] `scripts/qbraid_free_probe.py`: a quote above 0 stops the send (`test_a_quote_above_zero_stops_the_send`, proven red).
+  - [x] `check_free` passes a QPU only with a finished 0-cost probe job (`test_require_free_refuses_a_qpu_listed_at_zero`, proven red).
+  - [ ] The probe run itself (needs the qBraid API key).
 
 ## Plan-to-branch-state verification (3.2.2.1)
 

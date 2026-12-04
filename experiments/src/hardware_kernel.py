@@ -54,6 +54,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 ROOT = Path(__file__).resolve().parents[2]
 F25_DIR = ROOT / "experiments" / "f25"
 POINTS = F25_DIR / "points.json"
+PROBE = F25_DIR / "qbraid_free_probe.json"  # scripts/qbraid_free_probe.py
 OUT = ROOT / "experiments" / "results" / "hardware_kernel_f25.json"
 K = 4
 SCALE = 0.05  # F29's tuned scale at both seeds (bandwidth_f29.json)
@@ -156,7 +157,7 @@ def parse_sent(items, pairs_) -> dict:
     return out
 
 
-def check_free(device) -> None:
+def check_free(device, probe=None) -> None:
     """Refuse unless the device's live price per task, per shot and per
     minute are all known and zero. Claude may run only such devices (team
     lead, 2026-12-04: "you have permission to run all jobs on qbraid
@@ -169,13 +170,28 @@ def check_free(device) -> None:
         raise SystemExit(f"REFUSING: {device.id} is not free (per task, "
                          f"shot, minute: {prices}); --require-free allows "
                          "only a 0-credit device")
-    # The 2026-12-04 catalog lists every openquantum: QPU at 0 credits; a
-    # real QPU at 0 is more likely billed elsewhere than free (unverified),
-    # so --require-free also needs a simulator until the team lead decides
-    # (Sprint 2 D12).
-    if not getattr(device.profile, "simulator", False):
-        raise SystemExit(f"REFUSING: {device.id} is not a simulator; a "
-                         "0-credit QPU price is not trusted (D12)")
+    # The 2026-12-04 catalog lists every openquantum: QPU at 0 credits. A
+    # listed 0 is not trusted for real hardware: a QPU passes only when
+    # scripts/qbraid_free_probe.py measured a finished job on it at 0
+    # (D12 answer, Task AD).
+    if not getattr(device.profile, "simulator", False) and (
+            device.id not in measured_free(probe)):
+        raise SystemExit(f"REFUSING: {device.id} is not a simulator and "
+                         f"{Path(probe).name} has no 0-cost job on it (D12)")
+
+
+def is_free(entry: dict) -> bool:
+    """A probe job that finished with a reported cost of 0."""
+    return entry.get("status") == "COMPLETED" and entry.get("cost") == 0
+
+
+def measured_free(path=None) -> set[str]:
+    """Device ids the free-cost probe measured at 0 credits."""
+    path = Path(path or PROBE)
+    if not path.exists():
+        return set()
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    return {d for d, e in doc.get("devices", {}).items() if is_free(e)}
 
 
 def run_qbraid(circuits, shots, device_id, pairs_, store_dir=None,

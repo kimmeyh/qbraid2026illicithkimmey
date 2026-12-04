@@ -233,3 +233,21 @@ Read as: neither option as written. Task AD sends one small job to each device l
 3. Rehearse on AWS DM1 with a generic noise model (credits per minute, not free; needs its own approval).
 
 **Answer (2026-12-04, 11:10 AM Eastern):** "d13. 1". Task AC is added.
+
+## D14. The paid Garnet run after the Garnet-noise rehearsal (2026-12-04, 11:30 AM Eastern, follows D13)
+
+**What:** the rehearsal (`experiments/results/hardware_kernel_f25_fake_garnet.json`, IQM's Garnet noise model, 0 credits) passes the F25 rule: "signal survives". The pass comes from the four diagonal circuits. Each is U(x) then U(x) inverse, which the compiler cancels to depth 3, so they read about 0.8 (readout error only). The six off-diagonal circuits compile to depths up to 681 on Garnet's layout. They read 0.003 to 0.017 against exact values of 0.076 to 0.714, near the fully depolarized 1/256. The off-diagonal entries are the kernel's information, and in the model they are gone.
+
+**Why it matters:** the Garnet run (`aws:iqm:qpu:garnet`, 10 tasks, 10,000 shots, 1,750 of the team lead's 2,000 credits, no rerun possible) would most likely give a "signal survives" verdict carried by circuits that test nothing. Reported as it stands, that result would mislead. The model is IQM's static calibration, not today's Garnet: the real device can be better or worse (unverified).
+
+**Kind:** option 1 Prevention; option 2 Workaround; option 3 Prevention.
+
+**Cost:** option 1: about 45 minutes, 0 credits, a new card committed before any run, then a second free rehearsal; the paid run is asked for again only if the off-diagonal entries survive the model. Option 2: 1,750 credits, a result whose verdict the rehearsal already predicts. Option 3: 0 minutes, 0 credits; the entry reports the noiseless qBraid run and the Garnet-noise rehearsal.
+
+**Recommendation:** 1. The rehearsal did its job: it found that the circuit, not the device, decides the result. A shallower circuit judged on its off-diagonal entries is the only version worth 1,750 credits. If the shallower circuit also fails in the model, option 3 follows at no cost.
+
+**Options:**
+
+1. Hold the Garnet run. Add card F34: the F25 check with the ZZ map at 1 repetition instead of 2 (about half the depth), and a rule judged on the six off-diagonal entries only (their MAD below their fully depolarized MAD). Commit F34 before any run, rehearse it on the Garnet noise model (0 credits), and ask for the Garnet run only if F34 passes there.
+2. Run F25 on Garnet as it stands: 10 tasks, 10,000 shots, 1,750 credits, after the team lead's go-ahead.
+3. No Garnet run. Report the noiseless qBraid result and the Garnet-noise rehearsal, with the off-diagonal finding.

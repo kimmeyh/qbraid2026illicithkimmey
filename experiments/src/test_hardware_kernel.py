@@ -101,11 +101,22 @@ def _device(task, shot, minute, simulator=True):
         perTask=task, perShot=shot, perMinute=minute)))
 
 
-def test_require_free_refuses_a_qpu_listed_at_zero():
+def test_require_free_refuses_a_qpu_listed_at_zero(tmp_path):
     """openquantum: QPUs are listed at 0 credits (catalog, 2026-12-04);
-    that is not trusted as free (Sprint 2 D12)."""
+    that is trusted only after the probe measured a 0-cost job (D12)."""
+    import json
+    probe = tmp_path / "probe.json"
     with pytest.raises(SystemExit, match="not a simulator"):
-        hk.check_free(_device(0, 0, 0, simulator=False))
+        hk.check_free(_device(0, 0, 0, simulator=False), probe)
+    probe.write_text(json.dumps({"devices": {
+        "dev": {"status": "COMPLETED", "cost": 0.0}}}), encoding="utf-8")
+    hk.check_free(_device(0, 0, 0, simulator=False), probe)
+    for entry in ({"status": "COMPLETED", "cost": 0.3},
+                  {"status": "SENT"}, {"status": "COMPLETED"}):
+        probe.write_text(json.dumps({"devices": {"dev": entry}}),
+                         encoding="utf-8")
+        with pytest.raises(SystemExit, match="not a simulator"):
+            hk.check_free(_device(0, 0, 0, simulator=False), probe)
 
 
 def test_require_free_refuses_any_device_with_a_price():
@@ -168,8 +179,12 @@ def test_each_refusal_can_fail():
             ("        if not sep or not job_id or unit not in units(pairs_):\n",
              "        if False:\n",
              "test_sent_names_a_known_unit_and_a_job_id"),
-            ("    if not getattr(device.profile, \"simulator\", False):\n",
-             "    if False:\n",
+            ("    if not getattr(device.profile, \"simulator\", False) and (\n",
+             "    if False and (\n",
+             "test_require_free_refuses_a_qpu_listed_at_zero"),
+            ("    return entry.get(\"status\") == \"COMPLETED\" and "
+             "entry.get(\"cost\") == 0\n",
+             "    return True\n",
              "test_require_free_refuses_a_qpu_listed_at_zero"),
             ("    if any(p is None or float(p) != 0 for p in prices):\n",
              "    if False:\n",
