@@ -281,7 +281,7 @@ Read as: neither option as written. Task AD sends one small job to each device l
 
 **Kind:** option 1 Workaround (keeps the run as it is); option 2 Prevention (every later device run sends its jobs together); option 3 Workaround (stops the run).
 
-**Cost:** option 1: 0 minutes now, days of wait. Option 2: about 30 minutes: `run_qbraid` sends every job not yet sent (the device store records each ID at send, as now), then collects the results; a test with a fake device; CHANGELOG; the running process is stopped and restarted, and it fetches pair00 by its recorded ID instead of sending it again. At most 1,750 credits, as approved in D15. Option 3: cancel pair00, about 5 minutes; whether a cancelled queued job costs credits is unverified (qBraid normally charges when a job runs).
+**Cost:** option 1: 0 minutes now, days of wait. Option 2: about 30 minutes: `run_qbraid` sends every job not yet sent (the device store records each ID at send, as now), then collects the results; a test with a fake device; CHANGELOG; the running process is stopped and restarted, and it fetches pair00 by its recorded ID instead of sending it again. At most 1,750 credits, as approved in D15. Option 3: cancel pair00, about 5 minutes; whether a canceled queued job costs credits is unverified (qBraid normally charges when a job runs).
 
 **Recommendation:** 2. Same jobs, same cost and the same guard against a second send, and the wait is about one queue time instead of ten.
 
