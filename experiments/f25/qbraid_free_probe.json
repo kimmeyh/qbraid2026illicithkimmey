@@ -1,0 +1,108 @@
+{
+ "balance_change": 0.0,
+ "card": "AD",
+ "circuit": "2-qubit Bell",
+ "devices": {
+  "azure:ionq:sim:simulator": {
+   "status": "not sent: OFFLINE"
+  },
+  "azure:quantinuum:sim:h2-1e": {
+   "status": "not sent: OFFLINE"
+  },
+  "azure:quantinuum:sim:h2-1sc": {
+   "status": "not sent: OFFLINE"
+  },
+  "azure:rigetti:sim:qvm": {
+   "status": "not sent: OFFLINE"
+  },
+  "ionq:ionq:sim:simulator": {
+   "cost": 0.0,
+   "job_id": "ionq:ionq:sim:simulator-9162-qjob-6b12f44bcfa2bca91202d389",
+   "kind": "simulator",
+   "quote": "quoted 0 credits",
+   "shots": 10,
+   "status": "COMPLETED"
+  },
+  "openquantum:aqt:qpu:ibex-q1": {
+   "cost": 0.0,
+   "job_id": "openquantum:aqt:qpu:ibex-q1-9162-qjob-6b12f454cfa2bca91202d394",
+   "kind": "QPU",
+   "quote": "quoted 0 credits",
+   "shots": 10,
+   "status": "FAILED"
+  },
+  "openquantum:ionq:qpu:forte-1": {
+   "cost": 0.0,
+   "job_id": "openquantum:ionq:qpu:forte-1-9162-qjob-6b12f6f7cfa2bca91202d48c",
+   "kind": "QPU",
+   "quote": "quoted 0 credits",
+   "shots": 100,
+   "status": "FAILED"
+  },
+  "openquantum:ionq:qpu:forte-enterprise": {
+   "cost": 0.0,
+   "job_id": "openquantum:ionq:qpu:forte-enterprise-9162-qjob-6b12f45acfa2bca91202d398",
+   "kind": "QPU",
+   "quote": "quoted 0 credits",
+   "shots": 10,
+   "status": "FAILED"
+  },
+  "openquantum:iqm:qpu:emerald": {
+   "cost": 0.0,
+   "job_id": "openquantum:iqm:qpu:emerald-9162-qjob-6b12f45ecfa2bca91202d39c",
+   "kind": "QPU",
+   "quote": "quoted 0 credits",
+   "shots": 10,
+   "status": "FAILED"
+  },
+  "openquantum:iqm:qpu:garnet": {
+   "cost": 0.0,
+   "job_id": "openquantum:iqm:qpu:garnet-9162-qjob-6b12f461cfa2bca91202d39f",
+   "kind": "QPU",
+   "quote": "quoted 0 credits",
+   "shots": 10,
+   "status": "FAILED"
+  },
+  "openquantum:rigetti:qpu:cepheus-1-108q": {
+   "cost": 0.0,
+   "job_id": "openquantum:rigetti:qpu:cepheus-1-108q-9162-qjob-6b12f465cfa2bca91202d3a4",
+   "kind": "QPU",
+   "quote": "quoted 0 credits",
+   "shots": 10,
+   "status": "FAILED"
+  },
+  "qbraid:qbraid:sim:qir-sv": {
+   "cost": 0.0,
+   "job_id": "qbraid:qbraid:sim:qir-sv-9162-qjob-6b12f44ecfa2bca91202d38d",
+   "kind": "simulator",
+   "quote": "quoted 0 credits",
+   "shots": 10,
+   "status": "COMPLETED"
+  },
+  "qbraid:quobly:sim:alloy-forge": {
+   "cost": 0.0,
+   "job_id": "qbraid:quobly:sim:alloy-forge-9162-qjob-6b12f452cfa2bca91202d391",
+   "kind": "simulator",
+   "quote": "quoted 0 credits",
+   "shots": 10,
+   "status": "COMPLETED"
+  },
+  "qperfect:qperfect:sim:mimiq-mps": {
+   "cost": 0.0,
+   "job_id": "qperfect:qperfect:sim:mimiq-mps-9162-qjob-6b12f46dcfa2bca91202d3ab",
+   "kind": "simulator",
+   "quote": "quoted 0 credits",
+   "shots": 10,
+   "status": "COMPLETED"
+  },
+  "qperfect:qperfect:sim:mimiq-sv": {
+   "cost": 0.0,
+   "job_id": "qperfect:qperfect:sim:mimiq-sv-9162-qjob-6b12f469cfa2bca91202d3a7",
+   "kind": "simulator",
+   "quote": "quoted 0 credits",
+   "shots": 10,
+   "status": "COMPLETED"
+  }
+ },
+ "updated": "2026-12-04T12:29:57"
+}

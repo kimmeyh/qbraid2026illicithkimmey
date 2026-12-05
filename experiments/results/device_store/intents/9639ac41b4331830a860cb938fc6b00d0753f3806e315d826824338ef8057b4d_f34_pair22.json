@@ -1,0 +1,9 @@
+{
+ "job_sha256": "9639ac41b4331830a860cb938fc6b00d0753f3806e315d826824338ef8057b4d",
+ "card": "F34",
+ "unit": "pair22",
+ "device": "aws:iqm:qpu:garnet",
+ "sending": "2026-12-05T11:47:47",
+ "job_id": "aws:iqm:qpu:garnet-9162-qjob-6b144033cfa2bca912037bcd",
+ "sent": "2026-12-05T11:47:49"
+}

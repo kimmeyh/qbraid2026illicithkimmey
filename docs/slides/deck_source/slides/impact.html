@@ -1,0 +1,12 @@
+<section id="impact" class="alt">
+<p class="eyebrow">JUDGING QUESTION 2</p>
+<h2>Real-world impact</h2>
+<div class="cols">
+<div class="card"><h3>Fits existing monitoring</h3><p>Stage 1 is a standard gradient-boosted model. The second stage re-ranks only its alerts, so nothing upstream changes.</p></div>
+<div class="card"><h3>A better alert queue now</h3><p>The classical additive second stage beats stage 1 by about 0.025 PR-AUC on the test period without its final days.</p></div>
+<div class="card"><h3>Bounded quantum cost</h3><p>Quantum calls grow with the alert volume, not the payment volume: what makes a hardware second stage affordable at bank scale.</p></div>
+<div class="card"><h3>Cross-bank layering</h3><p>Sharing the transaction graph across banks raised F1 (Altman et al. 2024). Multi-account features are where any quantum gain would live.</p></div>
+</div>
+<p class="source">Sources: experiments/results/classical_bar_f30.json, docs/slides/ROADMAP.md. Caveat: results on synthetic data may not transfer one-to-one to real data (Altman et al. 2024).</p>
+<aside>The impact claim we can measure today is classical. The quantum impact is conditional on the roadmap gates.</aside>
+</section>

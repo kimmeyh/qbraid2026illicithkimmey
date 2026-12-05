@@ -25,6 +25,18 @@ import provenance as pv  # noqa: E402
 COUNTS = {"tp": 3, "fp": 1, "tn": 90, "fn": 6}
 
 
+def _full():
+    """A complete confusion block: both test sets, both operating points.
+    Literal names, not pv.TEST_SETS or pv.POINTS, so a proof that edits
+    those constants changes the check and not this fixture."""
+    return {s: {p: dict(COUNTS) for p in ("t=0.5", "t=validation")}
+            for s in ("test", "test_without_tail")}
+
+
+def _scored(conf):
+    return {"test_metrics": {"f1": 0.5}, "confusion": conf}
+
+
 @pytest.fixture
 def no_replace(monkeypatch):
     """A refusal test must not reach the write it refuses: the final
@@ -74,16 +86,59 @@ def test_a_scored_result_without_confusion_is_refused(tmp_path, no_replace):
 
 
 def test_a_confusion_entry_missing_a_count_is_refused(tmp_path, no_replace):
-    partial = {k: v for k, v in COUNTS.items() if k != "fn"}
+    conf = _full()
+    del conf["test"]["t=0.5"]["fn"]
     with pytest.raises(ValueError, match="tp, fp, tn, fn"):
-        _write(tmp_path / "r.json", {"test_metrics": {"f1": 0.5},
-                                     "confusion": {"t=0.5": partial}})
+        _write(tmp_path / "r.json", _scored(conf))
+
+
+# One test per required test set and per required operating point, in each
+# of which only that one is missing (Sprint 2 Task B, F15).
+@pytest.mark.parametrize("name", ["test", "test_without_tail"])
+def test_a_missing_test_set_is_refused(tmp_path, no_replace, name):
+    conf = _full()
+    del conf[name]
+    with pytest.raises(ValueError, match=f"lacks test set '{name}'"):
+        _write(tmp_path / "r.json", _scored(conf))
+    assert not (tmp_path / "r.json").exists()
+
+
+@pytest.mark.parametrize("point", ["t=0.5", "t=validation"])
+def test_a_missing_operating_point_is_refused(tmp_path, no_replace, point):
+    conf = _full()
+    del conf["test_without_tail"][point]
+    with pytest.raises(ValueError, match=f"lacks operating point '{point}'"):
+        _write(tmp_path / "r.json", _scored(conf))
+    assert not (tmp_path / "r.json").exists()
 
 
 def test_a_scored_result_with_its_counts_is_written(tmp_path):
-    doc = {"test_metrics": {"f1": 0.5}, "confusion": {"t=0.5": COUNTS}}
-    out = _write(tmp_path / "r.json", doc)
-    assert out["confusion"] == {"t=0.5": COUNTS}
+    out = _write(tmp_path / "r.json", _scored(_full()))
+    assert out["confusion"] == _full()
+
+
+# Sprint 2 Task K (F27): a result on other data names its own test sets.
+def _one_set():
+    return {"test": {p: dict(COUNTS) for p in ("t=0.5", "t=validation")}}
+
+
+def test_a_protocols_own_test_sets_are_accepted_and_recorded(tmp_path):
+    out = _write(tmp_path / "r.json", _scored(_one_set()),
+                 test_sets=("test",))
+    assert out["provenance"]["test_sets"] == ["test"]
+
+
+def test_a_protocols_own_test_set_is_still_required(tmp_path, no_replace):
+    conf = {"holdout": _one_set()["test"]}
+    with pytest.raises(ValueError, match="lacks test set 'test'"):
+        _write(tmp_path / "r.json", _scored(conf), test_sets=("test",))
+    assert not (tmp_path / "r.json").exists()
+
+
+def test_an_empty_test_set_list_is_refused(tmp_path, no_replace):
+    with pytest.raises(ValueError, match="at least one test set"):
+        _write(tmp_path / "r.json", _scored(_full()), test_sets=())
+    assert not (tmp_path / "r.json").exists()
 
 
 def test_another_runs_result_is_refused_without_a_reason(tmp_path, monkeypatch):
@@ -184,19 +239,53 @@ def test_each_field_and_refusal_can_fail():
                               expect_occurrences=1)],
                     test("test_a_scored_result_without_confusion_is_refused"),
                     "a scored result with no confusion counts")
-    assert_can_fail([Mutation(PROV, "                not isinstance(counts"
-                              ".get(k), int) for k in COUNTS):\n",
-                              "                False for k in COUNTS):\n",
+    assert_can_fail([Mutation(PROV, "                    not isinstance("
+                              "counts.get(k), int) for k in COUNTS):\n",
+                              "                    False for k in COUNTS):\n",
                               expect_occurrences=1)],
                     test("test_a_confusion_entry_missing_a_count_is_refused"),
                     "a confusion entry missing a count")
+    # Each required test set and operating point, one at a time (F15).
+    for line, new, target in [
+            ('TEST_SETS = ("test", "test_without_tail")\n',
+             'TEST_SETS = ("test_without_tail",)\n',
+             "test_a_missing_test_set_is_refused[test]"),
+            ('TEST_SETS = ("test", "test_without_tail")\n',
+             'TEST_SETS = ("test",)\n',
+             "test_a_missing_test_set_is_refused[test_without_tail]"),
+            ('POINTS = ("t=0.5", "t=validation")\n',
+             'POINTS = ("t=validation",)\n',
+             "test_a_missing_operating_point_is_refused[t=0.5]"),
+            ('POINTS = ("t=0.5", "t=validation")\n',
+             'POINTS = ("t=0.5",)\n',
+             "test_a_missing_operating_point_is_refused[t=validation]")]:
+        assert_can_fail([Mutation(PROV, line, new, expect_occurrences=1)],
+                        test(target), f"{target} not checked")
+    # A protocol's own test sets (Sprint 2 Task K, F27).
+    own = "test_a_protocols_own_test_sets_are_accepted_and_recorded"
+    for line, new in [
+            ("    for name in test_sets:\n", "    for name in TEST_SETS:\n"),
+            ("    missing = confusion_problems(doc, test_sets)\n",
+             "    missing = confusion_problems(doc)\n"),
+            ('        block["test_sets"] = list(test_sets)\n', "")]:
+        assert_can_fail([Mutation(PROV, line, new, expect_occurrences=1)],
+                        test(own), "a protocol's own test sets ignored")
+    assert_can_fail([Mutation(PROV, "    if not test_sets:\n",
+                              "    if False:\n", expect_occurrences=1)],
+                    test("test_an_empty_test_set_list_is_refused"),
+                    "an empty test set list")
+    assert_can_fail([Mutation(PROV, "        if not isinstance(conf.get(name)"
+                              ", dict):\n", "        if False:\n",
+                              expect_occurrences=1)],
+                    test("test_a_protocols_own_test_set_is_still_required"),
+                    "a protocol's own test set not required")
     assert_can_fail([Mutation(PROV, "            if replace is None:\n",
                               "            if False:\n",
                               expect_occurrences=1)],
                     test("test_another_runs_result_is_refused_without_a_reason"),
                     "another run's result replaced with no reason")
-    assert_can_fail([Mutation(PROV, "        elif run_id not in _ISSUED:\n",
-                              "        elif False:\n", expect_occurrences=1)],
+    assert_can_fail([Mutation(PROV, "            if run_id not in _ISSUED:\n",
+                              "            if False:\n", expect_occurrences=1)],
                     test("test_a_copied_run_id_is_refused"),
                     "a copied run id")
     assert_can_fail([Mutation(PROV, "    if replace is not None and not "
