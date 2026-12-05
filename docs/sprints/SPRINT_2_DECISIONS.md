@@ -272,3 +272,25 @@ Read as: neither option as written. Task AD sends one small job to each device l
 2. No Garnet run. Report F34's noiseless and Garnet-noise results, with the narrow margin, as the hardware finding.
 
 **Answer (2026-12-04, about 2:55 PM Eastern):** 1. Run F34 on `aws:iqm:qpu:garnet`, at most 1,750 credits.
+
+## D16. The Garnet run waits one job at a time (2026-12-05, about 10:30 AM Eastern, follows D15)
+
+**What:** the F34 run on `aws:iqm:qpu:garnet` sent its first job (pair00, `aws:iqm:qpu:garnet-9162-qjob-6b13961dcfa2bca9120316a1`) at about 3:00 PM on 2026-12-04. At 11:51 PM and again at 10:27 AM on 2026-12-05 it was QUEUED at queue position 10. `run_qbraid` sends a job only after the previous one has its result, so the 9 jobs not yet sent each join the back of the queue in turn.
+
+**Why it matters:** at this pace, 10 jobs in turn can take many days. Sending all 10 now puts them in the queue together, so the run waits about one queue time, not ten. The cost stays the same (at most 1,750 credits, 2026-12-04 quote). Why the queue does not move is unverified: qBraid shows only the position.
+
+**Kind:** option 1 Workaround (keeps the run as it is); option 2 Prevention (every later device run sends its jobs together); option 3 Workaround (stops the run).
+
+**Cost:** option 1: 0 minutes now, days of wait. Option 2: about 30 minutes: `run_qbraid` sends every job not yet sent (the device store records each ID at send, as now), then collects the results; a test with a fake device; CHANGELOG; the running process is stopped and restarted, and it fetches pair00 by its recorded ID instead of sending it again. At most 1,750 credits, as approved in D15. Option 3: cancel pair00, about 5 minutes; whether a cancelled queued job costs credits is unverified (qBraid normally charges when a job runs).
+
+**Recommendation:** 2. Same jobs, same cost and the same guard against a second send, and the wait is about one queue time instead of ten.
+
+**Options:**
+
+1. Keep the run as it is: one job at a time, starting with pair00.
+2. Change `run_qbraid` to send all 9 remaining jobs now and then collect all 10 results; restart the run, which fetches pair00 by its recorded ID. At most 1,750 credits in all.
+3. Cancel pair00 and stop F34 on Garnet. Report F34's two simulator results as the hardware finding.
+
+**Answer (2026-12-05, about 10:40 AM Eastern):** 2. Send the 9 remaining jobs together, then collect all 10; restart fetches pair00 by its recorded ID.
+
+**D16 changed since asked (2026-12-05, about 11:10 AM Eastern):** pair00 was sent at 11:42 PM on 2026-12-04, not about 3:00 PM (its intent record: sending 23:42:04, sent 23:42:06, local time). The run started at about 3:00 PM; why the send came about 8.7 hours later is unverified (the run printed nothing between the device status line and the job line). So at the 11:51 PM reading pair00 had been queued about 9 minutes, not 9 hours, and at 10:27 AM about 10.75 hours. The answer and its option are unchanged.

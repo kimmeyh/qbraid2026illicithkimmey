@@ -213,7 +213,8 @@ def measured_free(path=None) -> set[str]:
 def run_qbraid(circuits, shots, device_id, pairs_, store_dir=None,
                sent=None, require_free=False,
                card="F25"):  # pragma: no cover - device
-    """Submit through qBraid, one job at a time. Before each send,
+    """Submit through qBraid: all jobs first, then the results
+    (send_then_collect). Before each send,
     device_store.begin refuses a job already sent and writes its intent;
     each response is saved before it is read (require_saved), so a stopped
     run is never resent by accident. Written against the qbraid runtime API
@@ -229,7 +230,18 @@ def run_qbraid(circuits, shots, device_id, pairs_, store_dir=None,
     for unit, job_id in (sent or {}).items():
         device_store.mark_sent(hashes[units(pairs_).index(unit)], job_id,
                                store_dir)
-    out = []
+    return send_then_collect(device, device_id, load_job, circuits, shots,
+                             hashes, pairs_, card, store_dir)
+
+
+def send_then_collect(device, device_id, load_job, circuits, shots, hashes,
+                      pairs_, card, store_dir=None):
+    """Send every job not yet sent, then wait for the results in order
+    (D16): all jobs join the queue together, so a run waits about one queue
+    time, not one per job. A job already sent is fetched by its recorded id,
+    never sent again."""
+    import device_store
+    jobs = []
     for c, h, (i, j) in zip(circuits, hashes, pairs_):
         unit = f"pair{i}{j}"
         sent_id = device_store.sent_job_id(h, store_dir)
@@ -241,6 +253,9 @@ def run_qbraid(circuits, shots, device_id, pairs_, store_dir=None,
             job = device.run(c, shots=shots)
             device_store.mark_sent(h, job.id, store_dir)
             print("job", job.id, unit, flush=True)
+        jobs.append((unit, h, job))
+    out = []
+    for unit, h, job in jobs:
         counts = {str(k): int(v) for k, v in
                   job.result().data.get_counts().items()}
         saved = device_store.save_response(card, unit, device_id, h,

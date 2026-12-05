@@ -216,6 +216,34 @@ def test_the_falsifier_passes_on_the_noiseless_simulator():
     assert doc["diagonal_mean"] == 1.0
 
 
+def test_every_job_is_sent_before_the_first_result_is_read(tmp_path):
+    """D16: the jobs join the queue together; a job already sent is fetched
+    by its recorded id and never sent again."""
+    from types import SimpleNamespace as NS
+    import device_store as ds
+    events = []
+
+    def job(jid):
+        def result():
+            events.append(("result", jid))
+            return NS(data=NS(get_counts=lambda: {"00000000": 1}))
+        return NS(id=jid, result=result)
+
+    def send(c, shots):
+        events.append(("send", f"j{len(events)}"))
+        return job(events[-1][1])
+
+    p = hk.plan(_points(), 1)
+    hashes = hk.job_hashes(p["circuits"], 1000, "dev")
+    ds.begin("F34", "pair00", "dev", hashes[0], tmp_path)
+    ds.mark_sent(hashes[0], "old-0", tmp_path)
+    out = hk.send_then_collect(NS(run=send), "dev", job, p["circuits"],
+                               1000, hashes, p["pairs"], "F34", tmp_path)
+    kinds = [k for k, _ in events]
+    assert kinds == ["send"] * 9 + ["result"] * 10
+    assert events[9] == ("result", "old-0") and len(out) == 10
+
+
 def test_each_refusal_can_fail():
     from injection import Mutation, assert_can_fail, run_pytest
     src = SRC / "hardware_kernel.py"
@@ -246,6 +274,12 @@ def test_each_refusal_can_fail():
              "[exact[n] for n in off])\n",
              "        pass\n",
              "test_f34_is_judged_on_the_off_diagonal_entries_only"),
+            ("        jobs.append((unit, h, job))\n",
+             "        jobs.append((unit, h, job)); job.result()\n",
+             "test_every_job_is_sent_before_the_first_result_is_read"),
+            ("        if sent_id:\n            job = load_job(sent_id)\n",
+             "        if False:\n            job = load_job(sent_id)\n",
+             "test_every_job_is_sent_before_the_first_result_is_read"),
             ("\"signal survives\" if mad < ref else",
              "\"signal survives\" if True else",
              "test_the_verdict_separates_signal_from_depolarized_noise")]:

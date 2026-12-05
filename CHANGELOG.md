@@ -2,6 +2,10 @@
 
 **Policy.** An entry is written in the SAME commit as the change it describes. `.githooks/pre-commit` blocks a commit that changes code (`*.py`, `scripts/`, `.claude/hooks/`, `.githooks/`) without changing this file. Phase 8.1.1 of `docs/SPRINT_EXECUTION_WORKFLOW.md` reconciles it against git history every delivery cycle, because a same-commit policy lapsed silently for eight days in hsbc-qfraud-phase2. Newest first. US English.
 
+## 2026-12-05
+
+- Sprint 2 Task AE (#42, D16 answer): `hardware_kernel.run_qbraid` sent a job only after the previous one returned, so each job waited its own turn in the device queue (pair00 on `aws:iqm:qpu:garnet` was still queued 11 hours after its send). The new `send_then_collect` sends every job not yet sent, then reads the results in order; a job already sent is fetched by its recorded id, never sent again. Test `test_every_job_is_sent_before_the_first_result_is_read`, proven red twice (a result read inside the send loop; a sent job sent again).
+
 ## 2026-12-04
 
 - Sprint 2 Task AE (#42, D14): card F34 (committed before any run) in `hardware_kernel.py`. `run --reps 1` builds the 1-repetition ZZ map; its counts and score carry card F34; `score` computes the exact values of that map (`exact_kernel`) and judges F34 on the six off-diagonal entries only, keeping the all-entry verdict beside it; the result goes to `hardware_kernel_f34_<backend>.json`. The device store records each job under its card. Tests in `test_hardware_kernel.py`; the off-diagonal rule proven red.
