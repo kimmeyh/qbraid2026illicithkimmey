@@ -270,3 +270,5 @@ Read as: neither option as written. Task AD sends one small job to each device l
 
 1. Run F34 on `aws:iqm:qpu:garnet` now: `hardware_kernel.py run --reps 1 --device aws:iqm:qpu:garnet --run --confirm-tasks 10 --confirm-shots 10000`, 10 tasks, 10,000 shots, at most 1,750 credits (stop without sending if the live price or quote is higher). Claude runs it, scores it under F34's rule and commits it.
 2. No Garnet run. Report F34's noiseless and Garnet-noise results, with the narrow margin, as the hardware finding.
+
+**Answer (2026-12-04, about 2:55 PM Eastern):** 1. Run F34 on `aws:iqm:qpu:garnet`, at most 1,750 credits.
