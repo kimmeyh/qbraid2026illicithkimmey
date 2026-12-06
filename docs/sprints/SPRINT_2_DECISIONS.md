@@ -313,3 +313,22 @@ Read as: neither option as written. Task AD sends one small job to each device l
 
 1. Check `aws:rigetti:qpu:cepheus-1-108q` now (status, price and quote, 0 credits). If it is ONLINE and the price is still 30 per task and 0.0425 per shot, send one F34 pair00 job of 100 shots (34.25 credits) and report its queue position over time and its result. Stop without sending otherwise.
 2. No more hardware. Report F34's noiseless and Garnet-noise results, with the narrow margin and the canceled Garnet run, as the hardware finding.
+
+**Answer (2026-12-05, about 8:35 PM Eastern):** 1. Check Cepheus; if ONLINE at the same price, send one F34 pair00 job of 100 shots (34.25 credits).
+
+## D18. Run F34 in full on Rigetti Cepheus (725 credits)? (2026-12-05, about 8:55 PM Eastern, follows D17)
+
+**What:** the D17 probe (`experiments/f25/cepheus_queue_probe.json`) sent one F34 pair00 job of 100 shots to `aws:rigetti:qpu:cepheus-1-108q` at 8:39 PM. It was INITIALIZING at 8:39 and COMPLETED at the 8:49 reading, cost 34.25 credits (qBraid's result), and read P(all zeros) 0.93 against the exact 1. The full F34 run is 10 tasks and 10,000 shots: 725 credits at the 2026-12-05 price (30 per task, 0.0425 per shot).
+
+**Why it matters:** Cepheus's queue moved in under 10 minutes, where Garnet's did not move in 20 hours. A full run gives F34 its real-device answer, judged by the rule committed before any run (off-diagonal MAD below 1/256's depolarized MAD). Two limits: (1) F34's noise rehearsal was on IQM Garnet's model, not on Cepheus; no Rigetti noise model is in this repository. (2) The 0.93 is a diagonal circuit, U(x) followed by its inverse; a compiler can cancel it to almost nothing, so it may show only readout error and does not predict the off-diagonal entries (unverified; F34 judges the off-diagonal entries only, so its verdict does not use it).
+
+**Kind:** option 1 Workaround (spends the credits once, under the committed rule); option 2 Prevention (keeps the credits).
+
+**Cost:** option 1: 725 credits, about 20 minutes of Claude's time plus the queue wait. Option 2: 0 credits, about 10 minutes.
+
+**Recommendation:** 1. The queue is measured, the cost is less than half of Garnet's, and the rule was committed before any run, so either outcome is reportable.
+
+**Options:**
+
+1. Run F34 on `aws:rigetti:qpu:cepheus-1-108q` now: `hardware_kernel.py run --reps 1 --device aws:rigetti:qpu:cepheus-1-108q --run --confirm-tasks 10 --confirm-shots 10000`, 10 tasks, 10,000 shots, at most 725 credits (stop without sending if the live price or quote is higher). Claude scores it under F34's rule and commits it.
+2. No full run. Report F34's two simulator results, the canceled Garnet run and the Cepheus probe as the hardware finding.
