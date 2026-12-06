@@ -294,3 +294,22 @@ Read as: neither option as written. Task AD sends one small job to each device l
 **Answer (2026-12-05, about 10:40 AM Eastern):** 2. Send the 9 remaining jobs together, then collect all 10; restart fetches pair00 by its recorded ID.
 
 **D16 changed since asked (2026-12-05, about 11:10 AM Eastern):** pair00 was sent at 11:42 PM on 2026-12-04, not about 3:00 PM (its intent record: sending 23:42:04, sent 23:42:06, local time). The run started at about 3:00 PM; why the send came about 8.7 hours later is unverified (the run printed nothing between the device status line and the job line). So at the 11:51 PM reading pair00 had been queued about 9 minutes, not 9 hours, and at 10:27 AM about 10.75 hours. The answer and its option are unchanged.
+
+**Team lead direction after D16 (2026-12-05, about 8:10 PM Eastern), verbatim:** "Lets cancel all the Garnet runs as anything that doesn't move even on position in a queue is unreliable and I couldn't use it again." All 10 F34 jobs on `aws:iqm:qpu:garnet` were canceled; the outcome per job is in `experiments/f25/garnet_f34_canceled.json`.
+
+## D17. The next device for F34 after Garnet (2026-12-05, about 8:15 PM Eastern, follows D16)
+
+**What:** the team lead asked which hardware or simulator to use next. From the 2026-12-04 price list (`experiments/f25/qbraid_devices_2026-12-04.csv`), for F34's 10 tasks and 10,000 shots: the only gate-model QPU under 2,000 credits besides Garnet is `aws:rigetti:qpu:cepheus-1-108q` (Rigetti Cepheus-1-108Q through AWS), 725 credits (30 per task, 0.0425 per shot), listed UNAVAILABLE that day. `aws:iqm:qpu:emerald` is 1,900 and was OFFLINE. `aws:quera:qpu:aquila` is analog and cannot run F34's gate circuits. `aws:aqt:qpu:ibex-q1` (23,800) and the IonQ Forte devices (80,300) are far above the credits. `rigetti:rigetti:qpu:cepheus-1-108q` bills 12,000 per minute. The `openquantum:` QPUs listed at 0 need a linked Open Quantum account, which bills on its side (its prices unverified). The free simulators (`qbraid:qbraid:sim:qir-sv`, `ionq:ionq:sim:simulator`, the QPerfect MIMIQ pair) are noiseless and would only repeat the falsifier that already passed.
+
+**Why it matters:** Garnet's queue did not move for at least 20 hours, so a device's queue must be measured before the full run is paid for. A 1-task probe on Cepheus costs 34.25 credits at the 2026-12-04 price (30 + 100 x 0.0425) and shows whether the queue moves. F34's rehearsal was on IQM's Garnet noise; Cepheus has different gates and noise, so a Cepheus result is not covered by that rehearsal (a Rigetti noise model is not in this repository; building one from published calibration data is unverified work).
+
+**Kind:** option 1 Prevention (measures the queue before the full spend, for this and later device runs); option 2 Workaround (ends the hardware attempt).
+
+**Cost:** option 1: 0 credits for the live status, price and quote; then, only if Cepheus is ONLINE and the price is unchanged, 34.25 credits for one F34 job (pair00, 100 shots), about 20 minutes of Claude's time plus its queue wait. The full Cepheus run (725 credits) is a later decision with its own approval. Option 2: 0 credits, about 10 minutes.
+
+**Recommendation:** 1. It is the only affordable gate-model QPU left, and 34.25 credits buys a measured answer about its queue before 725 are committed.
+
+**Options:**
+
+1. Check `aws:rigetti:qpu:cepheus-1-108q` now (status, price and quote, 0 credits). If it is ONLINE and the price is still 30 per task and 0.0425 per shot, send one F34 pair00 job of 100 shots (34.25 credits) and report its queue position over time and its result. Stop without sending otherwise.
+2. No more hardware. Report F34's noiseless and Garnet-noise results, with the narrow margin and the canceled Garnet run, as the hardware finding.
