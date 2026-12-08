@@ -332,3 +332,5 @@ Read as: neither option as written. Task AD sends one small job to each device l
 
 1. Run F34 on `aws:rigetti:qpu:cepheus-1-108q` now: `hardware_kernel.py run --reps 1 --device aws:rigetti:qpu:cepheus-1-108q --run --confirm-tasks 10 --confirm-shots 10000`, 10 tasks, 10,000 shots, at most 725 credits (stop without sending if the live price or quote is higher). Claude scores it under F34's rule and commits it.
 2. No full run. Report F34's two simulator results, the canceled Garnet run and the Cepheus probe as the hardware finding.
+
+**Answer (2026-12-08, about 6:10 PM Eastern):** 1. Run F34 on `aws:rigetti:qpu:cepheus-1-108q`, at most 725 credits.
