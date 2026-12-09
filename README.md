@@ -45,7 +45,7 @@ The positive control also needs the SPECTRA Energy file in `data/raw/spectra/` (
 
 A script refuses to replace a committed result unless given `--replace REASON`. Tests: `.venv\Scripts\python.exe -m pytest experiments/src -q`.
 
-**Hardware check on qBraid** (F25): `experiments/src/hardware_kernel.py`. Its docstring gives the three steps. It submits nothing unless given `--run` and the task and shot counts.
+**Hardware check on qBraid** (F25, and the shallower F34 with `--reps 1`): `experiments/src/hardware_kernel.py`. Its docstring gives the three steps. It submits nothing unless given `--run` and the task and shot counts. F25 was checked on simulators only (`experiments/results/hardware_kernel_f25_aer_falsifier.json`, `experiments/results/hardware_kernel_f25_fake_garnet.json`). F34 ran on Rigetti Cepheus through qBraid and passed its rule by a thin margin, near the noise floor (`experiments/results/hardware_kernel_f34_aws_rigetti_qpu_cepheus-1-108q.json`).
 
 **The rest of this repository** is development tooling: the sprint process, hooks and their tests. It is not part of the entry.
 

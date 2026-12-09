@@ -3,6 +3,7 @@
 **Purpose**: What is ready to submit, what the pre-share review found, and the steps only the team lead takes (master plan F23 and F24).
 **Audience**: The team lead.
 **Status**: Written 2026-12-02, 8:25 PM Eastern, Sprint 2 Tasks T and U. The submission closes December 3, 11:59 PM CT (December 4, 12:59 AM Eastern), after a one-day extension (team lead, 2026-12-03; originally December 2). Claude does not submit, share or post anything outward.
+**Update, 2026-12-08 (Sprint 2 D19):** the entry is not being submitted (team lead, 2026-12-08; master plan F24). The team-lead actions below are kept as written. The hardware steps are now the run guide, and the F34 check has run on Rigetti Cepheus (`experiments/results/hardware_kernel_f34_aws_rigetti_qpu_cepheus-1-108q.json`).
 
 ## Ready
 
@@ -29,9 +30,12 @@
 5. Submit the deck and give the judges read access to this repository, as the instructions say.
 6. Tell Claude the submitted file and commit, so the hashes are recorded and the commit is tagged (F24).
 
-## F25 hardware check: steps on qBraid
+## F25 and F34 hardware checks: steps on qBraid
 
-Claude never calls a device. Run these in a qBraid Lab terminal, from a clone of this repository. Each line is 80 characters or fewer.
+Written for the team lead on 2026-12-02. Since 2026-12-04, Claude also runs 0-credit qBraid devices itself, and priced devices with the team lead's per-run approval (`CLAUDE.md`, standing rules). Run these in a qBraid Lab terminal, from a clone of this repository. Each line is 80 characters or fewer.
+
+- **F34** (the shallower check, 1 repetition of the feature map) is the same commands with `--reps 1` added. It is the check that ran on hardware: Rigetti Cepheus (`aws:rigetti:qpu:cepheus-1-108q`), 10 tasks, 10,000 shots, 2026-12-08. It passed its rule by 0.009 (off-diagonal error 0.523 against 0.532 for fully depolarized noise), near the noise floor (`experiments/results/hardware_kernel_f34_aws_rigetti_qpu_cepheus-1-108q.json`).
+- **Send all jobs first** (Sprint 2 D16): the run sends every job before it reads the first result, so a long queue on one job does not hold back the others.
 
 ```
 git clone -b main https://github.com/kimmeyh/qbraid2026illicithkimmey.git
@@ -53,4 +57,4 @@ python experiments/src/hardware_kernel.py run --device DEVICE_ID \
 - Each job's id is recorded as soon as it is sent. If a run stops, running the same command again fetches the jobs already sent by their ids and sends only the rest (Task Z, #36).
 - It writes `experiments/f25/counts_<device>.json`, and one record per job in `experiments/results/device_store/`. Before each send it refuses a job that was already sent, so a rerun after a stop never pays twice. Bring the counts file and that folder back to this clone, and Claude scores it with `hardware_kernel.py score`.
 - Each circuit is 224 CNOTs deep in 8 qubits before transpiling, so device noise may dominate; that is what the check measures.
-- The qBraid submit code follows the qbraid runtime API as documented (`QbraidProvider`, `get_device`, `run`, `result`); it was not executed here, so a first run may need a small fix.
+- The qBraid submit code follows the qbraid runtime API (`QbraidProvider`, `get_device`, `run`, `result`). It was written before any device run; it has since run on qBraid's free simulator and on Rigetti Cepheus (`experiments/results/hardware_kernel_f25_qbraid_qbraid_sim_qir-sv.json`, `experiments/results/hardware_kernel_f34_aws_rigetti_qpu_cepheus-1-108q.json`).

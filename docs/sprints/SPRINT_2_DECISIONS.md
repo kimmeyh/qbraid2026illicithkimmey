@@ -334,3 +334,28 @@ Read as: neither option as written. Task AD sends one small job to each device l
 2. No full run. Report F34's two simulator results, the canceled Garnet run and the Cepheus probe as the hardware finding.
 
 **Answer (2026-12-08, about 6:10 PM Eastern):** 1. Run F34 on `aws:rigetti:qpu:cepheus-1-108q`, at most 725 credits.
+
+## D19. Update the explanation documents with the Cepheus result? (2026-12-08, about 8:15 PM Eastern)
+
+**What:** the team lead asked which explanation documents should carry the F34 Rigetti Cepheus result (`experiments/results/hardware_kernel_f34_aws_rigetti_qpu_cepheus-1-108q.json`: "signal survives" by 0.009, off-diagonal MAD 0.5229 against 0.5319; off-diagonal values 1 to 4 percent of exact; Spearman 0.667). Five documents still describe the hardware check as not yet run:
+- `docs/slides/ROADMAP.md` lines 16 and 28: "A hardware check is ready to run on qBraid", and the Stage 2 go rule with no result.
+- `docs/slides/DECK.md` line 88: "a 10-circuit qBraid kernel check is ready (its simulator check passed)".
+- `README.md` line 48: names only F25 and its steps; no F34 and no result.
+- `docs/adr/0014-quantum-approach.md` line 31: "qBraid: not a dependency in Sprint 2 ... added when a hardware run (F25, HOLD) is approved".
+- `docs/SUBMISSION.md` lines 28 to 54: F25 steps for the team lead; since F24 is not submitted, it is the run guide only.
+Not changed: `docs/sprints/SPRINT_2_RETROSPECTIVE.md` is a dated record ("No metered run was made by Claude" was true when written); the Sprint 2 summary, when written, carries the result.
+
+**Why it matters:** a reader of the roadmap or deck now gets a stale, more hopeful picture: "ready to run" where the run is done and the signal is close to the noise floor. The roadmap's own stop rule ("hardware values at the depolarized level ... wait for better hardware") is now the closest description of the result.
+
+**Kind:** option 1 Prevention (the documents match the evidence); option 2 Workaround (leaves them stale).
+
+**Cost:** option 1: about 30 minutes, 5 files, docs only (each number cited to the result file; the ADR gets a dated note below its decision, not an edit of it). Option 2: 0 minutes.
+
+**Recommendation:** 1. The roadmap and deck are the documents a reader opens first, and both now say the opposite of the evidence's state.
+
+**Options:**
+
+1. Update the 5 documents: ROADMAP.md and DECK.md state the F34 Cepheus result and that it sits just above the depolarized level; README.md adds F34 beside F25 with both result files; ADR-0014 gets a dated note that qBraid became a dependency for the device runs; SUBMISSION.md's steps name F34 (`--reps 1`) and the send-together run.
+2. Leave them as they are.
+
+**Answer (2026-12-08, about 8:20 PM Eastern):** 1. Update the 5 documents.

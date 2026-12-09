@@ -85,9 +85,9 @@ Sources: `experiments/results/classical_bar_f30.json`, `docs/slides/ROADMAP.md`.
 ## Slide 7. Roadmap: develop, validate, scale, with stop rules
 
 - **Develop (weeks 0 to 3):** ship the classical gain; build multi-account interaction features; screen each feature set; learn the circuit's couplings.
-- **Validate on hardware (weeks 2 to 6):** a 10-circuit qBraid kernel check is ready (its simulator check passed); then 8 to 16 qubits with error mitigation.
+- **Validate on hardware (weeks 2 to 6):** a 10-circuit qBraid kernel check ran on Rigetti Cepheus and passed its rule only just (off-diagonal error 0.523 against 0.532 for full noise; measured values 1 to 4 percent of exact); then 8 to 16 qubits with error mitigation.
 - **Validate on real data (weeks 12 to 14):** the bank data agreement starts in week 0 and runs in parallel (about 12 weeks: legal, vendor risk and privacy review, an anonymized extract); then partner payments with incomplete labels, same harness and rules.
 - **Scale (weeks 14 to 23):** widths across the 13 to 19 qubit crossover, where exact simulation becomes costly.
 - **Stop rules:** no interaction found, so stop the classifier path and move to quantum subgraph search; hardware at noise level, so wait and keep the classical gain; classical matches quantum at equal cost, so stop.
 
-Sources: `docs/slides/ROADMAP.md`, `experiments/results/hardware_kernel_f25_aer_falsifier.json`.
+Sources: `docs/slides/ROADMAP.md`, `experiments/results/hardware_kernel_f25_aer_falsifier.json`, `experiments/results/hardware_kernel_f34_aws_rigetti_qpu_cepheus-1-108q.json`.

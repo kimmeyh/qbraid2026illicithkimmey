@@ -13,7 +13,7 @@ Keep the classical gains now, test on hardware early and cheaply, and spend quan
 - A two-stage pipeline runs end to end on a laptop: gradient-boosted trees on graph features score every payment, and a second stage re-scores the 2,000 most suspicious (`experiments/results/hybrid_f17.json`).
 - A fair test harness: a time-based split, two seeds, a noise band from retrained baselines, and a rule committed before each run (`docs/ALL_SPRINTS_MASTER_PLAN.md`).
 - Measured: a tuned 8-qubit quantum kernel ties a tuned classical kernel and beats stage 1 alone, but loses to a classical additive model (`experiments/results/bandwidth_f29.json`, `experiments/results/classical_bar_f30.json`).
-- A hardware check is ready to run on qBraid: 10 circuits, 10,000 shots. Its noiseless-simulator check passed (`experiments/results/hardware_kernel_f25_aer_falsifier.json`).
+- A first hardware check ran on qBraid, on Rigetti Cepheus: 10 circuits, 10,000 shots, a shallower 1-repetition kernel (card F34). By the rule committed before the run it passed, but only just: the off-diagonal error was 0.523 against 0.532 for fully depolarized noise. The measured off-diagonal values were 1 to 4 percent of the exact ones (`experiments/results/hardware_kernel_f34_aws_rigetti_qpu_cepheus-1-108q.json`). The same check on a noiseless simulator gave an error of 0.013 (`experiments/results/hardware_kernel_f34_aer.json`). Today's hardware is close to the noise floor for this kernel.
 
 ## Stage 1. Develop (weeks 0 to 3)
 
@@ -25,7 +25,7 @@ Keep the classical gains now, test on hardware early and cheaply, and spend quan
 
 ## Stage 2. Validate on hardware (weeks 2 to 6)
 
-- **First block, ready now:** the F25 kernel check on a qBraid device. Go if the hardware values sit closer to the exact kernel than to fully depolarized noise.
+- **First block, done (December 2026):** the F34 kernel check on Rigetti Cepheus through qBraid. Go if the hardware values sit closer to the exact kernel than to fully depolarized noise. Result: a pass by 0.009, with the off-diagonal values near the noise floor (`experiments/results/hardware_kernel_f34_aws_rigetti_qpu_cepheus-1-108q.json`). This is a thin pass, not evidence of a useful kernel. The next hardware block needs error mitigation or better hardware before it can show more; the stop rule "hardware at noise level, so wait" stays close.
 - **Then:** the Stage 1 winner on hardware at 8 to 16 qubits, with error mitigation, re-scoring a few hundred candidates, under the same rule as on the simulator.
 - **Cost control:** every metered block is approved in advance with its task and shot counts.
 - **Gate to Stage 3:** hardware scores stay inside the simulator's noise band.
