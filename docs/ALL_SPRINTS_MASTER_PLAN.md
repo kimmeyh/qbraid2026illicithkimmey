@@ -297,6 +297,7 @@ The team lead's words: "convert these to sprint cards (like in sprint planning),
 - Platform: docs
 - Per the Discord instructions: submit the slides, give the judges read access to this repository, record the submitted file hashes, and add a protected tag for the submitted commit to `block_frozen_history_rewrite.py`. Sharing and submitting are outward-facing: each step waits for the team lead's go-ahead.
 - Depends on: F23; the submission instructions (A3).
+- **Status (team lead, 2026-12-08): not submitting.** No hashes or tag are recorded; F5 and F26, whose triggers depend on a submission, stay on HOLD.
 
 ### HOLD Items (trigger not reached yet)
 
