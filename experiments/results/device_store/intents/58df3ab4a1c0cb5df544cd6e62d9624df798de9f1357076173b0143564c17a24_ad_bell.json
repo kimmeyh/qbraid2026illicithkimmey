@@ -1,0 +1,9 @@
+{
+ "job_sha256": "58df3ab4a1c0cb5df544cd6e62d9624df798de9f1357076173b0143564c17a24",
+ "card": "AD",
+ "unit": "bell",
+ "device": "openquantum:iqm:qpu:garnet",
+ "sending": "2026-12-04T12:12:01",
+ "job_id": "openquantum:iqm:qpu:garnet-9162-qjob-6b12f461cfa2bca91202d39f",
+ "sent": "2026-12-04T12:12:03"
+}

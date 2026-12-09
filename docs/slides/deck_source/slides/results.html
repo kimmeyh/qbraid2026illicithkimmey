@@ -1,0 +1,18 @@
+<section id="results" class="alt">
+<p class="eyebrow">WHAT WE MEASURED</p>
+<h2>Test PR-AUC on the same 2,000 candidates</h2>
+<table>
+<tr><th style="width:58%">Second stage</th><th style="width:21%; text-align:right">Seed 0</th><th style="width:21%; text-align:right">Seed 1</th></tr>
+<tr><td>Stage 1 alone (no second stage)</td><td style="text-align:right">0.575</td><td style="text-align:right">0.586</td></tr>
+<tr><td>Quantum kernel, untuned</td><td style="text-align:right">0.464</td><td style="text-align:right">0.473</td></tr>
+<tr><td>Quantum kernel, angle scale tuned</td><td style="text-align:right">0.581</td><td style="text-align:right">0.593</td></tr>
+<tr><td>Classical kernel, tuned</td><td style="text-align:right">0.586</td><td style="text-align:right">0.594</td></tr>
+<tr><td>Classical additive model (chosen on validation)</td><td style="text-align:right">0.593</td><td style="text-align:right">0.600</td></tr>
+</table>
+<ul class="points">
+<li><b>Tuned quantum ties tuned classical</b> and beats stage 1; the additive model beats it by 0.013 (period without its final days).</li>
+<li><b>Positive control:</b> on data with a known quantum edge, a kernel given the true process scored 0.895 (ROC-AUC) against 0.799 classical; ours, guessing the process, 0.776.</li>
+</ul>
+<p class="source">Sources: experiments/results/ benchmark_f18.json, bandwidth_f29.json, classical_bar_f30.json, positive_control_f27.json</p>
+<aside>Untuned, the quantum kernel saw nearly every pair of payments as unrelated (mean similarity 0.006); tuning one setting fixed that. Verdicts are under a rule committed before each run, with a seed noise band; on the full test set the PR-AUC verdicts for the tuned runs are unreadable because the noise check fired, so the stated verdicts are for the test period without its final days. The published decisive gate refuses the tuned quantum kernel at both seeds.</aside>
+</section>

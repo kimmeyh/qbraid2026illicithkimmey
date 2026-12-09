@@ -1,0 +1,9 @@
+{
+ "job_sha256": "df066c9080a38b38e6fe51da32b73bb29990aa2d40365e0e5b1ea4fc33a03b28",
+ "card": "AD",
+ "unit": "bell",
+ "device": "qperfect:qperfect:sim:mimiq-sv",
+ "sending": "2026-12-04T12:12:08",
+ "job_id": "qperfect:qperfect:sim:mimiq-sv-9162-qjob-6b12f469cfa2bca91202d3a7",
+ "sent": "2026-12-04T12:12:11"
+}

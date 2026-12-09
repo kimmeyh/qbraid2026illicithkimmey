@@ -1,0 +1,13 @@
+{
+ "job_id": "openquantum:ionq:qpu:forte-enterprise-9162-qjob-6b12f45acfa2bca91202d398",
+ "device": "openquantum:ionq:qpu:forte-enterprise",
+ "card": "AD",
+ "unit": "bell",
+ "job_sha256": "8e5075da7c5335ada68b081d7d22934a450a57320ad99067eae9cf03e8405e3e",
+ "saved": "2026-12-04T12:29:50",
+ "response": {
+  "status": "FAILED",
+  "cost": 0.0,
+  "counts": {}
+ }
+}

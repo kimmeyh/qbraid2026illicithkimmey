@@ -1,0 +1,179 @@
+{
+ "card": "F33",
+ "rule": "docs/ALL_SPRINTS_MASTER_PLAN.md F33 (F27's g6 unchanged), committed in 7953f1a before this run",
+ "source": "Mancilla and Tagliani 2026, arXiv:2607.15815, p. 8 Section 6.4; alignment: Cortes, Mohri and Rostamizadeh 2012",
+ "sources": {
+  "f27_scores_sha256": "60bbb695e990e6cfa19af127aec0a1df9fd5f8816281371fc22ebb09dc48f1c1"
+ },
+ "fit": {
+  "rows": 800,
+  "from": "training rows only, seeded subsample",
+  "J_bounds": [
+   0.0,
+   2.0
+  ],
+  "t_bounds": [
+   0.5,
+   4.0
+  ],
+  "start_J": [
+   1.011822,
+   1.450464,
+   0.64416,
+   1.448649,
+   0.811831,
+   0.923326
+  ],
+  "start_t": 1.0,
+  "learned_J": [
+   0.854888,
+   0.375592,
+   0.486552,
+   0.626784,
+   0.420674,
+   0.31972
+  ],
+  "learned_t": 1.946306,
+  "start_alignment": 0.026742,
+  "end_alignment": 0.039589,
+  "iterations": 37,
+  "converged": true,
+  "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+  "seconds": 31.0
+ },
+ "chosen": {
+  "setting": "learned",
+  "C": 10.0
+ },
+ "kernel_mean_off_diagonal": 0.010589,
+ "test_point": {
+  "learned": {
+   "roc_auc": 0.761653,
+   "pr_auc": 0.752721
+  },
+  "q1_off": {
+   "roc_auc": 0.831117,
+   "pr_auc": 0.840973
+  },
+  "q1_matched_f27": {
+   "roc_auc": 0.775725,
+   "pr_auc": 0.757907
+  },
+  "logreg": {
+   "roc_auc": 0.527483,
+   "pr_auc": 0.51997
+  },
+  "gam": {
+   "roc_auc": 0.552347,
+   "pr_auc": 0.551908
+  },
+  "ga2m": {
+   "roc_auc": 0.633256,
+   "pr_auc": 0.615746
+  },
+  "hgb": {
+   "roc_auc": 0.799053,
+   "pr_auc": 0.790265
+  },
+  "joint": {
+   "roc_auc": 0.6929,
+   "pr_auc": 0.672542
+  },
+  "oracle_diagnostic_f27": {
+   "roc_auc": 0.895339,
+   "pr_auc": 0.894757
+  }
+ },
+ "best_bar_member_on_test": "hgb",
+ "bootstrap": {
+  "kind": "paired stratified bootstrap over test rows",
+  "replicates": 1000,
+  "seed": 0,
+  "level": 0.95
+ },
+ "g6_certificate": {
+  "delta_vs_bar_max": -0.0374,
+  "ci95": [
+   -0.064511,
+   -0.010617
+  ],
+  "verdict": "refuse"
+ },
+ "mechanism": {
+  "learned_minus_q1_off": -0.069464,
+  "ci95": [
+   -0.094331,
+   -0.04496
+  ],
+  "holds": false
+ },
+ "falsifier": {
+  "mae_learned": 0.471096,
+  "mae_seed1_draw": 0.471999,
+  "fired": false,
+  "rule": "fires unless the learned J's mean absolute error against the generator's J is below the seed-1 draw's"
+ },
+ "reported_arm": "learned (Platt-scaled on validation)",
+ "test_metrics": {
+  "test": {
+   "f1_at_0.5": 0.699254,
+   "f1_at_validation_threshold": 0.735967,
+   "pr_auc": 0.752721,
+   "rows": 1200,
+   "illicit": 600
+  }
+ },
+ "confusion": {
+  "test": {
+   "t=0.5": {
+    "tp": 422,
+    "fp": 185,
+    "tn": 415,
+    "fn": 178
+   },
+   "t=validation": {
+    "tp": 531,
+    "fp": 312,
+    "tn": 288,
+    "fn": 69
+   }
+  }
+ },
+ "per_row_scores": {
+  "path": "data/processed/f33_scores.parquet",
+  "sha256": "8e9ff5c2d6cc6449c0a2c42def8ebe5d3c33916365cfdec3a0e6fe4ff57a5210"
+ },
+ "not_an_advantage": "7 qubits: an exact classical simulation",
+ "not_a_finding": "semi-synthetic labels; nothing here is a finding about energy or payments",
+ "runtime_seconds": 46,
+ "provenance": {
+  "generator": "experiments/src/learned_coupling.py",
+  "generator_commit": "6c36ac8238b9da5837c1f91d48ddd64adb9fd695",
+  "generator_clean": true,
+  "seeds": [
+   0,
+   0,
+   1
+  ],
+  "versions": {
+   "python": "3.14.10",
+   "pytest": "9.2.0",
+   "pytest-xdist": "3.8.0",
+   "coverage": "7.18.0",
+   "diff-cover": "11.0.5",
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "pyarrow": "26.0.1",
+   "networkx": "3.7",
+   "xgboost": "3.4.1",
+   "scikit-learn": "1.9.1",
+   "qiskit": "2.6.2",
+   "qiskit-aer": "0.18.4"
+  },
+  "written_utc": "2026-12-03T02:09:49+00:00",
+  "run_id": "7b2e6fe218f34622abbb0b34435003e5",
+  "test_sets": [
+   "test"
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "job_sha256": "7a3860c29dacb7671b29fa28971da0874bc702878299a3f1944364ac0c9e3614",
+ "card": "AD",
+ "unit": "bell",
+ "device": "qbraid:qbraid:sim:qir-sv",
+ "sending": "2026-12-04T12:11:42",
+ "job_id": "qbraid:qbraid:sim:qir-sv-9162-qjob-6b12f44ecfa2bca91202d38d",
+ "sent": "2026-12-04T12:11:43"
+}
