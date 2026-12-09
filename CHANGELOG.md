@@ -2,6 +2,10 @@
 
 **Policy.** An entry is written in the SAME commit as the change it describes. `.githooks/pre-commit` blocks a commit that changes code (`*.py`, `scripts/`, `.claude/hooks/`, `.githooks/`) without changing this file. Phase 8.1.1 of `docs/SPRINT_EXECUTION_WORKFLOW.md` reconciles it against git history every delivery cycle, because a same-commit policy lapsed silently for eight days in hsbc-qfraud-phase2. Newest first. US English.
 
+## 2026-12-08
+
+- `hardware_kernel.py` docstring: "Claude never calls a device" was stale since 2026-12-04. It now states the run rules: a priced device only with the team lead's per-run approval (Criterion H), a 0-credit device with `--require-free`. Docstring only; no behavior change. `README.md` now calls the remote public (it was public by 2026-12-04).
+
 ## 2026-12-05
 
 - Sprint 2 Task AE (#42, D16 answer): `hardware_kernel.run_qbraid` sent a job only after the previous one returned, so each job waited its own turn in the device queue (pair00 on `aws:iqm:qpu:garnet` was still queued 11 hours after its send). The new `send_then_collect` sends every job not yet sent, then reads the results in order; a job already sent is fetched by its recorded id, never sent again. Test `test_every_job_is_sent_before_the_first_result_is_read`, proven red twice (a result read inside the send loop; a sent job sent again).

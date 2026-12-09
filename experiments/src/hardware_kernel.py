@@ -2,8 +2,10 @@
 The card in docs/ALL_SPRINTS_MASTER_PLAN.md fixes the points, circuits,
 metric and rule; it was committed (7953f1a) before any run.
 
-Claude never calls a device (Criterion H). The TEAM LEAD runs `run` on
-qBraid after reading the device's price there. Three steps:
+A priced device runs only with the team lead's approval of that run, with
+its task count and cost stated (Criterion H). A 0-credit device may be run
+without approval, always with --require-free (CLAUDE.md standing rules,
+since 2026-12-04). Three steps:
 
   prepare  (local, needs the AML data and baseline.py's scores)
       .venv\\Scripts\\python.exe experiments/src/hardware_kernel.py prepare

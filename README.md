@@ -49,7 +49,7 @@ A script refuses to replace a committed result unless given `--replace REASON`. 
 
 **The rest of this repository** is development tooling: the sprint process, hooks and their tests. It is not part of the entry.
 
-Remote: https://github.com/kimmeyh/qbraid2026illicithkimmey (private).
+Remote: https://github.com/kimmeyh/qbraid2026illicithkimmey (public).
 
 ## How work is run
 
