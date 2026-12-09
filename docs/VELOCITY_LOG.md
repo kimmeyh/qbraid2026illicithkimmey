@@ -16,6 +16,31 @@
 | 1 | R (PR 8 review: CI refusal fix) | code | 15m | 3m | 0.20 | |
 | 1 | R2 (PR 8 review: CI refusal fix) | code | 20m | 4m | 0.20 | |
 | 1 | R3 (PR 8 review: toolkit and Copilot) | code | 30m | 2m (timer) | n/a | timer started after the work; about 40m reconstructed from tool times, not measured (retrospective i4) |
+| 2 | A (F16 quantum approach ADR) | docs | 45m | 3m | 0.07 | under a fifth of its estimate; timer undercount suspected, true time not measured (retrospective i5) |
+| 2 | B (F15 classical baseline) | code+analysis | 110m | 12m | 0.11 | under a fifth of its estimate; timer undercount suspected, true time not measured (retrospective i5) |
+| 2 | C (F17 quantum prototype) | code+analysis | 120m | 38m | 0.32 |  |
+| 2 | D (F18 hybrid benchmark) | code+analysis | 60m | 90m | 1.5 |  |
+| 2 | E (F19 advantage argument) | docs | 45m | 2m | 0.04 | under a fifth of its estimate; timer undercount suspected, true time not measured (retrospective i5) |
+| 2 | F (F3 evidence-immutability guard) | code | 45m | 21m | 0.47 |  |
+| 2 | G (F6 results store, part 2) | code | 75m | 22m | 0.29 |  |
+| 2 | H (F7 learning documents and guard) | docs+code | 60m | 13m | 0.22 |  |
+| 2 | I (score-scale fix (review)) | code | 40m | 25m | 0.62 |  |
+| 2 | J (citations (V1, D6, D7)) | docs | 45m | 10m | 0.22 |  |
+| 2 | K (F27 positive control) | code+analysis | 90m | 28m | 0.31 |  |
+| 2 | L (F28 tier-1 screen) | code+analysis | 60m | 5m | 0.08 | under a fifth of its estimate; timer undercount suspected, true time not measured (retrospective i5) |
+| 2 | M (F29 bandwidth) | code+analysis | 45m | 24m | 0.53 |  |
+| 2 | N (F30 classical bar) | code+analysis | 45m | 30m | 0.67 |  |
+| 2 | O (F19 fold in F27 to F30) | docs | 30m | 6m | 0.2 |  |
+| 2 | P (F25 hardware check script) | code | 40m | 4m | 0.1 | under a fifth of its estimate; timer undercount suspected, true time not measured (retrospective i5) |
+| 2 | Q (F21 roadmap) | docs | 30m | 2m | 0.07 | under a fifth of its estimate; timer undercount suspected, true time not measured (retrospective i5) |
+| 2 | R (F20 slide deck) | docs | 90m | 3m | 0.03 | under a fifth of its estimate; timer undercount suspected, true time not measured (retrospective i5) |
+| 2 | S (F22 judge README) | docs | 30m | 1m | 0.03 | under a fifth of its estimate; timer undercount suspected, true time not measured (retrospective i5) |
+| 2 | T (F23 pre-share review) | docs | 20m | 4m | 0.2 |  |
+| 2 | U (F24 submission checklist) | docs | 10m | 7m | 0.7 |  |
+| 2 | V (F32 narrow bandwidth) | code+analysis | 30m | 24m | 0.8 |  |
+| 2 | W (F33 learned coupling) | code+analysis | 60m | 5m | 0.08 | under a fifth of its estimate; timer undercount suspected, true time not measured (retrospective i5) |
+| 2 | X (F25 device-store fix (CI)) | code | 15m | 1m | 0.07 | under a fifth of its estimate; timer undercount suspected, true time not measured (retrospective i5) |
+| 2 | Y (scanner rule retired (D11)) | code | 20m | 9m | 0.45 |  |
 
 ## Inherited calibration rows (hsbc-qfraud-phase2, Sprints 2-34)
 

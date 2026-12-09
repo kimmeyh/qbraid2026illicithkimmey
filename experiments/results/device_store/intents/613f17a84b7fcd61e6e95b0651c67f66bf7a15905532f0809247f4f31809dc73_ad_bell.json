@@ -1,0 +1,7 @@
+{
+ "job_sha256": "613f17a84b7fcd61e6e95b0651c67f66bf7a15905532f0809247f4f31809dc73",
+ "card": "AD",
+ "unit": "bell",
+ "device": "openquantum:ionq:qpu:forte-1",
+ "sending": "2026-12-04T12:11:51"
+}

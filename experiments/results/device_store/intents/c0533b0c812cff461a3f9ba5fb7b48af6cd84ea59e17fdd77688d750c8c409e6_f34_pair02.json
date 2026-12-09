@@ -1,0 +1,9 @@
+{
+ "job_sha256": "c0533b0c812cff461a3f9ba5fb7b48af6cd84ea59e17fdd77688d750c8c409e6",
+ "card": "F34",
+ "unit": "pair02",
+ "device": "aws:rigetti:qpu:cepheus-1-108q",
+ "sending": "2026-12-08T18:12:54",
+ "job_id": "aws:rigetti:qpu:cepheus-1-108q-9162-qjob-6b188ef7844ff531c8b98619",
+ "sent": "2026-12-08T18:12:56"
+}

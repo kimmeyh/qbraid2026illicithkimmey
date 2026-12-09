@@ -1,0 +1,48 @@
+{
+ "card": "F34",
+ "decision": "D17 answer 1",
+ "device": "aws:rigetti:qpu:cepheus-1-108q",
+ "unit": "pair00",
+ "shots": 100,
+ "cap_credits": 34.25,
+ "generator": "scratchpad cepheus_probe.py (hardware_kernel.circuit, device_store)",
+ "readings": [
+  {
+   "at": "2026-12-05T20:39:48",
+   "status": "INITIALIZING",
+   "queue": null
+  },
+  {
+   "at": "2026-12-05T20:49:50",
+   "status": "COMPLETED",
+   "queue": null
+  }
+ ],
+ "check": {
+  "at": "2026-12-05T20:39:45",
+  "status": "ONLINE",
+  "price": [
+   30.0,
+   0.0425,
+   0.0
+  ],
+  "quote": 34.25
+ },
+ "sent": true,
+ "job_id": "aws:rigetti:qpu:cepheus-1-108q-9162-qjob-6b14bce3cfa2bca91203dba6",
+ "sent_at": "2026-12-05T20:39:47",
+ "counts": {
+  "00000000": 93,
+  "00000001": 1,
+  "00000100": 1,
+  "00001000": 1,
+  "00010000": 1,
+  "00100000": 1,
+  "01000000": 1,
+  "10000000": 1
+ },
+ "cost": 34.25,
+ "p_zeros": 0.93,
+ "exact": 1.0,
+ "finished": "2026-12-05T20:49:50"
+}

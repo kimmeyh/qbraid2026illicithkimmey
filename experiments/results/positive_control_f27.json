@@ -1,0 +1,275 @@
+{
+ "card": "F27",
+ "rule": "docs/ALL_SPRINTS_MASTER_PLAN.md F27, committed in 4923809 before this run",
+ "source": "Mancilla and Tagliani 2026, The Fourier Wall, arXiv:2607.15815, p. 8 Section 6.4 (dense substrate)",
+ "data": {
+  "file": "data/raw/spectra/spectra_energy_steel.csv",
+  "sha256": "b07007b5db6b619b31073e46ea802dc575f6eb617d71a048a2775ad481020142",
+  "rows_sampled": 6000,
+  "sample_seed": 0,
+  "label": "rebuilt: 7-site Heisenberg chain on whitened phases, t=3.0, 3 Trotter steps, generator seed 0; the released `target` column is not used"
+ },
+ "split": {
+  "train": 3600,
+  "validation": 1200,
+  "test": 1200,
+  "positives_test": 600
+ },
+ "chosen": {
+  "q1_matched": {
+   "setting": 1.0,
+   "C": 10.0
+  },
+  "q1_off": {
+   "setting": 1.0,
+   "C": 1.0
+  },
+  "oracle_diagnostic": {
+   "setting": 3.0,
+   "C": 10.0
+  },
+  "q0_zz": {
+   "setting": "reps=2",
+   "C": 10.0
+  },
+  "logreg": {
+   "setting": 0.01
+  },
+  "gam": {
+   "setting": 10.0
+  },
+  "ga2m": {
+   "setting": 0.01
+  },
+  "hgb": {
+   "setting": [
+    63,
+    0.1
+   ]
+  },
+  "joint": {
+   "setting": 0.01,
+   "joint_terms": [
+    {
+     "subset": [
+      0,
+      1,
+      3
+     ],
+     "freqs": [
+      0.25,
+      2.15,
+      -2.05
+     ]
+    },
+    {
+     "subset": [
+      1,
+      3,
+      4
+     ],
+     "freqs": [
+      2.1,
+      -1.95,
+      0.25
+     ]
+    },
+    {
+     "subset": [
+      1,
+      3,
+      5
+     ],
+     "freqs": [
+      2.15,
+      -0.25,
+      -2.0
+     ]
+    },
+    {
+     "subset": [
+      1,
+      2,
+      3
+     ],
+     "freqs": [
+      2.2,
+      -0.25,
+      -2.0
+     ]
+    },
+    {
+     "subset": [
+      1,
+      3,
+      6
+     ],
+     "freqs": [
+      2.1,
+      -1.95,
+      0.25
+     ]
+    },
+    {
+     "subset": [
+      1,
+      2,
+      5
+     ],
+     "freqs": [
+      2.05,
+      0.25,
+      -1.95
+     ]
+    }
+   ]
+  }
+ },
+ "kernel_mean_off_diagonal": {
+  "q1_matched": 0.016322,
+  "q1_off": 0.009343,
+  "oracle_diagnostic": 0.009057,
+  "q0_zz": 0.007983
+ },
+ "kernel_couplings_seed": 1,
+ "oracle_diagnostic": "the generator's own couplings, time chosen on validation: a LEAKED ceiling for a fidelity-kernel SVM at this size, outside the certificate; not a contestant",
+ "test_point": {
+  "q1_matched": {
+   "roc_auc": 0.775725,
+   "pr_auc": 0.757907
+  },
+  "q1_off": {
+   "roc_auc": 0.831117,
+   "pr_auc": 0.840973
+  },
+  "oracle_diagnostic": {
+   "roc_auc": 0.895339,
+   "pr_auc": 0.894757
+  },
+  "q0_zz": {
+   "roc_auc": 0.537414,
+   "pr_auc": 0.535769
+  },
+  "logreg": {
+   "roc_auc": 0.527483,
+   "pr_auc": 0.51997
+  },
+  "gam": {
+   "roc_auc": 0.552347,
+   "pr_auc": 0.551908
+  },
+  "ga2m": {
+   "roc_auc": 0.633256,
+   "pr_auc": 0.615746
+  },
+  "hgb": {
+   "roc_auc": 0.799053,
+   "pr_auc": 0.790265
+  },
+  "joint": {
+   "roc_auc": 0.6929,
+   "pr_auc": 0.672542
+  }
+ },
+ "bootstrap": {
+  "kind": "paired stratified bootstrap over test rows",
+  "replicates": 1000,
+  "seed": 0,
+  "level": 0.95
+ },
+ "best_bar_member_on_test": "hgb",
+ "g6_certificate": {
+  "q1_matched": {
+   "delta_vs_bar_max": -0.023328,
+   "ci95": [
+    -0.046093,
+    -0.000937
+   ],
+   "verdict": "refuse"
+  },
+  "q0_zz": {
+   "delta_vs_bar_max": -0.261639,
+   "ci95": [
+    -0.302933,
+    -0.219757
+   ],
+   "verdict": "refuse"
+  }
+ },
+ "mechanism": {
+  "q1_matched_minus_q1_off": -0.055392,
+  "ci95": [
+   -0.07758,
+   -0.034372
+  ],
+  "holds": false
+ },
+ "reported_arm": "q1_matched (Platt-scaled on validation)",
+ "test_metrics": {
+  "test": {
+   "f1_at_0.5": 0.693172,
+   "f1_at_validation_threshold": 0.726713,
+   "pr_auc": 0.757907,
+   "rows": 1200,
+   "illicit": 600
+  }
+ },
+ "confusion": {
+  "test": {
+   "t=0.5": {
+    "tp": 401,
+    "fp": 156,
+    "tn": 444,
+    "fn": 199
+   },
+   "t=validation": {
+    "tp": 472,
+    "fp": 227,
+    "tn": 373,
+    "fn": 128
+   }
+  }
+ },
+ "per_row_scores": {
+  "path": "data/processed/f27_scores.parquet",
+  "sha256": "60bbb695e990e6cfa19af127aec0a1df9fd5f8816281371fc22ebb09dc48f1c1"
+ },
+ "not_an_advantage": "7 qubits: every q lane is an exact classical simulation; a certify verdict is about inductive bias, not quantum hardware (F27)",
+ "not_a_finding": "semi-synthetic labels; nothing here is a finding about energy or payments",
+ "timing_seconds": {
+  "chain_lanes_s": 18.1,
+  "zz_lane_s": 29.5,
+  "bar_s": 14.6,
+  "total_s": 77.3
+ },
+ "provenance": {
+  "generator": "experiments/src/positive_control.py",
+  "generator_commit": "a0ab6099c61d16824ca26bd85aed0358659e23d6",
+  "generator_clean": true,
+  "seeds": [
+   0,
+   0,
+   1
+  ],
+  "versions": {
+   "python": "3.14.10",
+   "pytest": "9.2.0",
+   "pytest-xdist": "3.8.0",
+   "coverage": "7.18.0",
+   "diff-cover": "11.0.5",
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "pyarrow": "26.0.1",
+   "networkx": "3.7",
+   "xgboost": "3.4.1",
+   "scikit-learn": "1.9.1",
+   "qiskit": "2.6.2",
+   "qiskit-aer": "0.18.4"
+  },
+  "written_utc": "2026-12-02T20:09:08+00:00",
+  "run_id": "dd1c170edfb249608297dd4ee3400862",
+  "test_sets": [
+   "test"
+  ]
+ }
+}

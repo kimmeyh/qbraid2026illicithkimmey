@@ -1,0 +1,9 @@
+{
+ "job_sha256": "6243a37f27e8f2ca3d7aef4f5ba38ce177e589b3c379fc803498474e328a03d6",
+ "card": "AD",
+ "unit": "bell",
+ "device": "ionq:ionq:sim:simulator",
+ "sending": "2026-12-04T12:11:37",
+ "job_id": "ionq:ionq:sim:simulator-9162-qjob-6b12f44bcfa2bca91202d389",
+ "sent": "2026-12-04T12:11:40"
+}

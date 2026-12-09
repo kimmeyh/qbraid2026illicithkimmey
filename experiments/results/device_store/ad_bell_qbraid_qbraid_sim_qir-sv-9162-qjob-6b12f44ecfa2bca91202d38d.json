@@ -1,0 +1,16 @@
+{
+ "job_id": "qbraid:qbraid:sim:qir-sv-9162-qjob-6b12f44ecfa2bca91202d38d",
+ "device": "qbraid:qbraid:sim:qir-sv",
+ "card": "AD",
+ "unit": "bell",
+ "job_sha256": "7a3860c29dacb7671b29fa28971da0874bc702878299a3f1944364ac0c9e3614",
+ "saved": "2026-12-04T12:29:44",
+ "response": {
+  "status": "COMPLETED",
+  "cost": 0.0,
+  "counts": {
+   "00": 5,
+   "11": 5
+  }
+ }
+}

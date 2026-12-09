@@ -1,0 +1,130 @@
+{
+ "card": "F25",
+ "rule": "docs/ALL_SPRINTS_MASTER_PLAN.md F25, committed in 7953f1a before any run",
+ "backend": "aer",
+ "shots": 1000,
+ "points": {
+  "rows": [
+   1928508,
+   3664344,
+   3035782,
+   3162513
+  ],
+  "scale": 0.05,
+  "k": 4
+ },
+ "entries": [
+  {
+   "pair": [
+    0,
+    0
+   ],
+   "exact": 1.0,
+   "measured": 1.0
+  },
+  {
+   "pair": [
+    1,
+    1
+   ],
+   "exact": 1.0,
+   "measured": 1.0
+  },
+  {
+   "pair": [
+    2,
+    2
+   ],
+   "exact": 1.0,
+   "measured": 1.0
+  },
+  {
+   "pair": [
+    3,
+    3
+   ],
+   "exact": 1.0,
+   "measured": 1.0
+  },
+  {
+   "pair": [
+    0,
+    1
+   ],
+   "exact": 0.120137,
+   "measured": 0.132
+  },
+  {
+   "pair": [
+    0,
+    2
+   ],
+   "exact": 0.076494,
+   "measured": 0.067
+  },
+  {
+   "pair": [
+    0,
+    3
+   ],
+   "exact": 0.713941,
+   "measured": 0.721
+  },
+  {
+   "pair": [
+    1,
+    2
+   ],
+   "exact": 0.213384,
+   "measured": 0.207
+  },
+  {
+   "pair": [
+    1,
+    3
+   ],
+   "exact": 0.169774,
+   "measured": 0.154
+  },
+  {
+   "pair": [
+    2,
+    3
+   ],
+   "exact": 0.173159,
+   "measured": 0.176
+  }
+ ],
+ "diagonal_mean": 1.0,
+ "off_diagonal_spearman": 1.0,
+ "mad": 0.005341,
+ "depolarized_mad": 0.542783,
+ "verdict": "signal survives",
+ "falsifier_threshold_mad": 0.05,
+ "cannot_show": "an advantage: 8 qubits are classically simulable and 4 points train no model",
+ "provenance": {
+  "generator": "experiments/src/hardware_kernel.py",
+  "generator_commit": "bbcd71a845ec1bc983758ea7f8511082fac831c3",
+  "generator_clean": true,
+  "seeds": [
+   0
+  ],
+  "versions": {
+   "python": "3.14.10",
+   "pytest": "9.2.0",
+   "pytest-xdist": "3.8.0",
+   "coverage": "7.18.0",
+   "diff-cover": "11.0.5",
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "pyarrow": "26.0.1",
+   "networkx": "3.7",
+   "xgboost": "3.4.1",
+   "scikit-learn": "1.9.1",
+   "qiskit": "2.6.2",
+   "qiskit-aer": "0.18.4"
+  },
+  "written_utc": "2026-12-03T01:17:31+00:00",
+  "run_id": "001ea5e5698d4adc9a44a5eb09e0ca0c"
+ }
+}

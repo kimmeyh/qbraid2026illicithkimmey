@@ -1,0 +1,10 @@
+<section id="approach" class="alt">
+<p class="eyebrow">OUR APPROACH</p>
+<h2>Quantum only where the rarity is concentrated</h2>
+<div class="cols">
+<div class="card"><h3>Stage 1 · classical</h3><p>Gradient-boosted trees on graph features score every payment. The 2,000 highest-scored payments per period become candidates.</p><p class="big">1,027 of 2,000</p><p>test candidates are illicit (seed 0): about 1 in 2, up from 1 in 1,000.</p></div>
+<div class="card"><h3>Stage 2 · quantum</h3><p>A support vector machine with an 8-qubit quantum kernel re-scores only the candidates. Its cost grows with the alert volume, not the payment volume.</p><p><b>Fair test:</b> the same candidates are re-scored by a tuned classical kernel and five classical models, on a time-based split, at two seeds, with each decision rule committed before its run.</p></div>
+</div>
+<p class="source">Sources: experiments/results/hybrid_f17.json, experiments/results/data_profile.json</p>
+<aside>The quantum stage sits after a strong classical filter. That keeps quantum calls bounded and puts the quantum model on a dense, hard subset, where any extra signal would matter most.</aside>
+</section>

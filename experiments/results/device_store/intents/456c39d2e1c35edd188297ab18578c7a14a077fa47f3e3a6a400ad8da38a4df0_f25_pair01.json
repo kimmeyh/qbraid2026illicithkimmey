@@ -1,0 +1,9 @@
+{
+ "job_sha256": "456c39d2e1c35edd188297ab18578c7a14a077fa47f3e3a6a400ad8da38a4df0",
+ "card": "F25",
+ "unit": "pair01",
+ "device": "qbraid:qbraid:sim:qir-sv",
+ "sending": "2026-12-04T10:47:48",
+ "job_id": "qbraid:qbraid:sim:qir-sv-9162-qjob-6b12e0a4cfa2bca91202cd5f",
+ "sent": "2026-12-04T10:47:49"
+}
