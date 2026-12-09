@@ -188,7 +188,8 @@ The team lead's words: "can you create a re-runnable script that captures all th
 - **AE. F34, the shallower hardware kernel check (45m, #42).** Card F34 committed first (ac50ad6).
   - [x] `run --reps 1` and F34 scoring on the off-diagonal entries (`test_f34_is_judged_on_the_off_diagonal_entries_only`, proven red).
   - [x] The exact kernel at 2 repetitions equals F17's (`test_the_exact_kernel_at_two_repetitions_is_the_f17_kernel`).
-  - [ ] Falsifier on Aer, then the Garnet-noise rehearsal; the Garnet run is asked for only if the rehearsal passes.
+  - [x] Falsifier on Aer, then the Garnet-noise rehearsal; the Garnet run is asked for only if the rehearsal passes. Both passed (`hardware_kernel_f34_aer.json`, `hardware_kernel_f34_fake_garnet.json`); D15 approved Garnet, whose queue did not move for 20 hours, so all 10 jobs were canceled (D16, `experiments/f25/garnet_f34_canceled.json`); D17's probe and D18's run moved F34 to `aws:rigetti:qpu:cepheus-1-108q` (`experiments/f25/cepheus_queue_probe.json`, `experiments/results/hardware_kernel_f34_aws_rigetti_qpu_cepheus-1-108q.json`).
+  - [x] `run_qbraid` sends every job before reading the first result (D16, `test_every_job_is_sent_before_the_first_result_is_read`, proven red).
 
 ## Plan-to-branch-state verification (3.2.2.1)
 
