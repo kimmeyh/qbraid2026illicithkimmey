@@ -72,7 +72,8 @@
       "AB": 2,
       "AB2": 1,
       "AC": 6,
-      "AD": 66
+      "AD": 66,
+      "AE": 252
     },
     "task_started": {
       "A": "2026-12-01T23:19:05-05:00",
@@ -268,7 +269,8 @@
       "AB": "gaps over 30 min and pauses subtracted; under a fifth of its 15-minute estimate: check the timer, the parallel tasks and the activity log before using it",
       "AB2": "gaps over 30 min and pauses subtracted",
       "AC": "gaps over 30 min and pauses subtracted",
-      "AD": "gaps over 30 min and pauses subtracted"
+      "AD": "gaps over 30 min and pauses subtracted",
+      "AE": "gaps over 30 min and pauses subtracted; over half the elapsed time had no tool call, and a background wait with none counts as idle"
     },
     "task_elapsed": {
       "A": 3,
@@ -301,7 +303,8 @@
       "AB": 2,
       "AB2": 1,
       "AC": 6,
-      "AD": 66
+      "AD": 66,
+      "AE": 6182
     },
     "task_parallel": {
       "D": [
@@ -318,5 +321,5 @@
     "main_merge_pr": 9,
     "docs_triad_complete": false
   },
-  "updated": "2026-12-04"
+  "updated": "2026-12-08"
 }
